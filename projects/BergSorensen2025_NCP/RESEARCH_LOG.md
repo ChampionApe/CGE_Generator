@@ -86,3 +86,23 @@ Update 06:30: SENS8 (Danish path) finished at 06:18 and is valid (optimum beats 
 and Appendix F (optimal paths for SENS5/7/8); results paragraph in section 5 complete. Nothing left running; the
 07:55 suspension job was cancelled. Open item: the SENS6 optimum (n.c.); candidates for the weekend are a
 scaled-path homotopy (one scale factor on the whole path with the budget closing it) or CONOPT option tuning.
+
+## 2026-09-11 (morning)
+Figures and tables for the sensitivity analysis in `local/NCP_0909_0826`. Table 3 is now one block (dropped the
+"Alternative intertemporal assumptions and carbon budgets" separator; n.c. note relettered e, target note f).
+Old Figures 5.4/5.5 (optimal paths across calibrations, with/without H2M) replaced by a single Figure 5.4 with all
+optimal paths: 3x2 grid (tax, emissions) with rows technology (SENS1/2), markets and interest rate (SENS3/4/5) and
+emission target (SENS7/8), baseline in black in every row, Okabe-Ito colours plus line styles, x-axis to 2065 so
+the post-2060 SENS7 tax is visible. Tried a baseline-plus-min/max-band version (then split into calibrations vs
+targets, with thin unlabelled lines) but RKB preferred the grouped version. Section 5 references updated; new
+summary paragraph (2019 tax 89-138 EUR/ton across calibrations, 83-109 across targets; every path starts 20-55 %
+above its low in the following decade; emission paths within 6 % of 2019 emissions for a given budget; numbers from
+`results/optpaths_sens_Uhat.csv`). Appendix F dropped from `main.tex` (its figure moved to section 5); `placeins` +
+`\FloatBarrier` at the end of section 5. Draft builds to 70 pages, no undefined references.
+
+Scripts: `py/make_figures.py` (Figure 5.4 now the grouped figure; Figure55/FigureF1 no longer produced; paths
+dumped to `results/optpaths_sens_Uhat.csv`), `py/make_tables.py`. Stale files: `results/Figure55.pdf` (tracked,
+unused) and `Figs/Figure55.pdf`, `Figs/FigureF1.pdf` in the draft.
+
+Next: SENS6 optimum (still n.c.); if it converges it drops into the middle row of Figure 5.4 and Table 3 automatically.
+Response letter.

@@ -1,5 +1,6 @@
-""" Regenerate Figures 5.1-5.5 from stored solutions, with the optimal-policy scenario read from
-    results/<model>_EB_OPT_<suffix>. Mirrors Main_4A_Plots (Figures 51-53) and Main_5_SENS (Figures 54-55).
+""" Regenerate Figures 5.1-5.4 from stored solutions, with the optimal-policy scenario read from
+    results/<model>_EB_OPT_<suffix>. Figures 51-53 mirror Main_4A_Plots; Figure 54 (optimal paths in every
+    sensitivity analysis, grouped in rows) replaces the old Figures 54-55 from Main_5_SENS.
     Usage (GAMS46 env, cwd = CGE_Generator/py): python make_figures.py <suffix|none> [outdir]
     Default outdir = results/. Pass 'none' as suffix to reproduce the figures from the original EB_OPT solutions. """
 import os, sys
@@ -32,7 +33,6 @@ states = ['Baseline', 'LRP', 'EB_HR', optKey]
 labels3 = ['Linear reduction', 'Hotelling (CB)', 'Optimal (CB)']
 def loadSols(name): return {k: GpyDB(os.path.join(d, "results", f"{name}_{k}")) for k in states}
 sols = loadSols(nameMain)
-solsS = {k: loadSols(f"{sensName}_SENS{k}CGE") for k in ('1', '2', '3', '4')}
 
 def twoPanel(dfL, dfR, titleL, titleR, ylabL, ylabR, fname, ylim=None):
     mult_graphs()
@@ -80,38 +80,54 @@ dfCap = pd.concat([adj.rc_pd(sols[s]('qD'), sols[s]('dur_p')).groupby('t').sum()
 dfCap = adj.rc_pd(dfCap.div(dfCap.iloc[0], axis=1), tPlot)
 twoPanel(dfP, dfCap, 'Average export price', 'Aggregate capital stock', '', '', "Figure53.pdf")
 
-# Figures 5.4 / 5.5: optimal tax paths across calibrations
-allSols = [sols, solsS['1'], solsS['2'], solsS['3'], solsS['4']]
-cols = ['Baseline calibra-\ntion', 'Faster decline in\nBAU emission in-\ntensity', 'Faster decline in\nabatement costs', 'Zero markups', 'No credit con-\nstrains']
-dfτS = pd.concat([adj.rc_pd(si[optKey]('tauCO2agg') * fCO2, tPlot) for si in allSols], axis=1); dfτS.columns = cols
-dfqS = pd.concat([adj.rc_pd(si[optKey]('qCO2agg') * growthAdj, tPlot) for si in allSols], axis=1); dfqS.columns = cols
-dfqS = dfqS / float((sols['Baseline']('qCO2agg') * growthAdj).loc[t0])   # relative to 2019 baseline emissions, as stated in the figure notes
-twoPanel(dfτS[cols[:4]], dfqS[cols[:4]], 'Tax rates', 'Emissions', '€/ton CO2', '$M/M_0$', "Figure54.pdf")
-twoPanel(dfτS[[cols[0], cols[4]]], dfqS[[cols[0], cols[4]]], 'Tax rates', 'Emissions', '€/ton CO2', '$M/M_0$', "Figure55.pdf")
-
-# Appendix figure: optimal tax paths under the additional robustness checks (SENS5-8), when available.
-# The new chains export the optimal scenario under EB_OPT with the new objective, so fall back to that name.
+# Figure 5.4: optimal paths in every sensitivity analysis, grouped in rows. SENS1-4 were re-solved under EB_OPT_<suffix>; the SENS5-8 chains export the
+# optimal scenario under EB_OPT with the new objective, so fall back to that name. SENS6 has no valid optimum (n.c.).
 def loadOpt(name):
     for key in (optKey, "EB_OPT"):
         p = os.path.join(d, "results", f"{name}_{key}")
-        if os.path.exists(p): return GpyDB(p), key
-    return None, None
-extra = {'5': 'Real interest\nrate 4.5%', '6': 'Adjustment costs\ndoubled', '7': 'Net zero\nin 2060', '8': 'Danish path\n(-70% in 2030)'}
-avail = {k: loadOpt(f"{sensName}_SENS{k}CGE") for k in extra}
-avail = {k: v for k, v in avail.items() if v[0] is not None}
-if avail:
-    tPlotL = M.db('t')[0:52]   # to 2070, so that the 2060 target is visible
-    dfτX = pd.concat([adj.rc_pd(sols[optKey]('tauCO2agg') * fCO2, tPlotL).rename('Baseline calibra-\ntion')] +
-                     [adj.rc_pd(v[0]('tauCO2agg') * fCO2, tPlotL).rename(extra[k]) for k, v in avail.items()], axis=1)
-    q0 = float((sols['Baseline']('qCO2agg') * growthAdj).loc[t0])
-    dfqX = pd.concat([adj.rc_pd(sols[optKey]('qCO2agg') * growthAdj, tPlotL).rename('Baseline calibra-\ntion')] +
-                     [adj.rc_pd(v[0]('qCO2agg') * growthAdj, tPlotL).rename(extra[k]) for k, v in avail.items()], axis=1) / q0
-    twoPanel(dfτX, dfqX, 'Tax rates', 'Emissions', '€/ton CO2', '$M/M_0$', "FigureF1.pdf")
-    dfτX.to_csv(os.path.join(outdir, f"taxpaths_extra_{suffix}.csv"))
-    print("appendix figure with", list(avail))
-else:
-    print("no SENS5-8 optimal solutions found; appendix figure skipped")
+        if os.path.exists(p): return GpyDB(p)
+    return None
+sensLabels = {'1': 'Faster decline in BAU\nemission intensity', '2': 'Faster decline in\nabatement costs',
+              '3': 'Zero mark-ups', '4': 'No credit constraints', '5': 'Real interest rate 4.5%',
+              '6': 'Adjustment costs doubled', '7': 'Net zero in 2060', '8': 'Danish path\n(-70% in 2030)'}
+optS = {k: loadOpt(f"{sensName}_SENS{k}CGE") for k in sensLabels}
+missing = [k for k, v in optS.items() if v is None]
+optS = {k: v for k, v in optS.items() if v is not None}
+print("optimal paths found for SENS", list(optS), "; missing (not in figures):", missing)
+tPlotS = M.db('t')[0:47]   # to 2065, so that the tax path after the 2060 target (SENS7) is visible
+q0 = float((sols['Baseline']('qCO2agg') * growthAdj).loc[t0])   # relative to 2019 baseline emissions, as stated in the figure notes
+base = 'Baseline calibration'
+dfτS = pd.concat([adj.rc_pd(sols[optKey]('tauCO2agg') * fCO2, tPlotS).rename(base)] +
+                 [adj.rc_pd(v('tauCO2agg') * fCO2, tPlotS).rename(k) for k, v in optS.items()], axis=1)
+dfqS = pd.concat([adj.rc_pd(sols[optKey]('qCO2agg') * growthAdj, tPlotS).rename(base)] +
+                 [adj.rc_pd(v('qCO2agg') * growthAdj, tPlotS).rename(k) for k, v in optS.items()], axis=1) / q0
+cSens = ['#0072B2', '#D55E00', '#009E73']   # Okabe-Ito; colour-blind safe with the line styles
+lsSens = ['--', ':', '-.']
 
-# Dump the plotted tax paths for the record
-pd.concat({'main': dfτ, 'sens_opt': dfτS}, axis=1).to_csv(os.path.join(outdir, f"taxpaths_{suffix}.csv"))
+# Figure 5.4: all optimal paths, one row per group of sensitivity analyses, baseline repeated in each row
+groups = [('Technology', ['1', '2']), ('Markets and interest rate', ['3', '4', '5']), ('Emission target', ['7', '8'])]
+groups = [(g, [k for k in ks if k in optS]) for g, ks in groups]
+groups = [(g, ks) for g, ks in groups if ks]
+mult_graphs()
+fig, axes = plt.subplots(len(groups), 2, figsize=(14, 3.6 * len(groups)), sharex=True, sharey='col', squeeze=False)
+for i, (g, ks) in enumerate(groups):
+    for j, df in enumerate((dfτS, dfqS)):
+        ax = axes[i, j]
+        ax.plot(df.index, df[base], color='k', linewidth=2.5, label='Baseline calibration')
+        for c, ls, k in zip(cSens, lsSens, ks):
+            ax.plot(df.index, df[k], color=c, linestyle=ls, linewidth=2.5, label=sensLabels[k])
+        ax.set_xlabel(''); ax.set_xticks(range(2020, 2070, 10))
+        if i == 0: ax.set_title(('Tax rates', 'Emissions')[j], fontsize=18)
+        ax.set_ylabel(('€/ton CO2', '$M/M_0$')[j])
+    handles, labels = axes[i, 0].get_legend_handles_labels()
+    axes[i, 1].legend(handles, labels, loc='center left', bbox_to_anchor=(1.04, 0.5), fontsize=15, frameon=True,
+                      title=g, title_fontsize=16, alignment='left')
+fig.tight_layout(); fig.subplots_adjust(right=0.72)
+fig.savefig(os.path.join(outdir, "Figure54.pdf"), edgecolor='k'); plt.close(fig); print("wrote Figure54.pdf with groups", groups)
+
+# Dump the plotted paths for the record
+pd.concat({'main': dfτ}, axis=1).to_csv(os.path.join(outdir, f"taxpaths_{suffix}.csv"))
+pd.concat({'tax': dfτS.rename(columns=lambda k: k if k == base else f"SENS{k}"),
+           'emissions': dfqS.rename(columns=lambda k: k if k == base else f"SENS{k}")}, axis=1).to_csv(
+    os.path.join(outdir, f"optpaths_sens_{suffix}.csv"))
 print("done")
