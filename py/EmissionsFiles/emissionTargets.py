@@ -160,3 +160,18 @@ def targetsFromSYT_xt0(targets, tIdx, q0):
 	[d.__setitem__(k,adj.rc_pd(d[k], removeT0, pm = False)) for k in ('t_SYT_NB','qCO2_LRP', 't_LRP', 't2tt_EB', 't_EB_NB')];
 	d['qCO2_EB'] = adjMultiIndex.applyMult(d['qCO2_LRP'], d['t2tt_EB'].rename(['tt','t'])).groupby('tt').sum().rename_axis('t') # recompute the emission budget without t0
 	return d
+
+def singleBudget(d, tIdx, T):
+	""" Collapse the emission-budget structure returned by targetsFromSYT to a single cumulative budget over tIdx[0]..T.
+		Use with several single-year targets (e.g. an interim 2030 target and net zero in 2050): the linear reduction path
+		qCO2_LRP stays piecewise linear through all targets, but the 'EB' regulations impose one carbon budget equal to the
+		cumulative emissions of that path up to T, with net zero from T+1 onwards, instead of one budget per sub-period. """
+	t0 = tIdx[0]
+	yrs = pd.Index(range(t0, T+1), name = 't')
+	d['t_EB'] = pd.Index([T], name = 't')
+	d['t2tt_EB'] = pd.MultiIndex.from_arrays([np.full(len(yrs), T), yrs], names = ['t','tt'])
+	d['qCO2_EB'] = pd.Series(float(d['qCO2_LRP'].loc[t0:T].sum()), index = pd.Index([T], name = 't'))
+	d['t_EB_NB'] = pd.Index(range(t0, T), name = 't')
+	d['qCO2_EB_SYT'] = pd.Series(0.0, index = pd.Index(range(T+1, tIdx.max()+1), name = 't'))
+	d['t_EB_SYT'] = d['qCO2_EB_SYT'].index
+	return d

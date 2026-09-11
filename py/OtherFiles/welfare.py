@@ -185,6 +185,21 @@ $ENDBLOCK
 		return text if not self.CGE.opt else text+self.groups[f'{self.name}_endoWhenActive'].unfix(db=self.db)
 
 
+class HouseholdWelfareUhat(HouseholdWelfare):
+	""" Welfare objective defined over consumption-equivalent lifetime utility, Uhat = ((1-crra)*vU)**(1/(1-crra)).
+		Uhat is homogeneous of degree one in consumption, so summing over household sectors (whose consumption is
+		the sector total, i.e. population share times per-capita consumption) yields the population-weighted average
+		of per-capita Uhat without additional weights. With a common intertemporal price index P^u, the equivalent
+		variation at baseline prices, EV_s = P^u0 * (Uhat0_s - Uhat_s), is exactly linear in this objective. """
+	@property
+	def equationText(self):
+		return f"""
+$BLOCK B_{self.name}
+	E_{self.name}_obj..	Welfare =E= sum([t,s]$(t0[t] and s_HH[s]), welWeights[s]*((1-crra[s])*vU[t,s])**(1/(1-crra[s])));
+$ENDBLOCK
+"""
+
+
 class HW_propPolicy(HouseholdWelfare):
 	def __init__(self, *args, policy = None, sumOuts = None, **kwargs):
 		super().__init__(*args, **kwargs)
