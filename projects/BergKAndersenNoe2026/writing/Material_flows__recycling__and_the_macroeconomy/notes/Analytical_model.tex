@@ -1,0 +1,223 @@
+\documentclass[12pt,a4paper,twoside]{article}
+\input{0_preamble/packages}
+\input{0_preamble/citations}
+\input{0_preamble/hyperlinks}
+\input{0_preamble/layout}
+\input{0_preamble/notes}
+\input{0_preamble/ref_commands}
+
+%---------------------------------------------------------------
+%-------- TITLE PAGE AND TABLE OF CONTENTS ---------------------
+%---------------------------------------------------------------
+\input{sections/title_page}
+\begin{document}
+
+\section{The Material Rebound Effect}
+\label{s:analytical}
+This section develops a simple analytical model. First, the model is used to illustrate the \textit{material rebound effect}. In particular, it is shown that increasing the share of materials that can be recycled, increases the use of virgin natural resources. Likewise, a better utilization of waste increases the virgin materials input. Secondly, it is shown that the first-best allocation can be obtained using a tax on natural resource use.
+%
+\subsection{Overview of analytical model}
+\label{s:analytical:overview}
+We consider a small open market economy. Final goods are produced from labor services and a natural resource input. Parts on the resource input can be recycled. Hence, the resource input consists of both virgin natural resources and recycled materials. Final goods are aggregated to a consumption good which is either consumed domestically by households or exported. For simplicity, the virgin natural resource input is imported from abroad. This is, however, not a crucial assumption.
+%
+\subsection{Final goods sectors}
+\label{s:analytical:finalGoods}
+There is a set of final goods sectors, $i \in \mathcal{I}$, all operating under perfect competition. A representative firm in sector $i \in \mathcal{I}$ solves the problem
+%
+\begin{subequations}\label{eq:analytical:finalGoods}
+\begin{align}
+    \max_{L_i, R_i} \pi_i &= p_i f_i (L_i, R_i) - w L_i - p^R R_i + R^W_i p^W \\
+    \text{st.} \quad R_i^W &= \mu_i \beta_i R_i, \quad 0<\mu_i<1 \quad \text{and} \quad 0<\beta_i<1,
+\end{align}
+%
+where $\pi_i$ is profits, $L_i$ measures the labor input, $R_i$ measures the resource input, $p_i$ is the price of final goods produced by sector $i$, $f_i(\cdot)$ measures the output of final goods of type $i$, $w$ is the wage rate, $p^R$ is the resource price, $R^W_i$ measures the waste output from production which may be recycled and used in the production process again (e.g. scrap metals), and $p^W$ is the price of the waste output.\par
+%
+It is only physically possible to recycle a fraction $\mu_i$ of the resource input. The parameter $\beta_i$ reflects how effective sector $i$ recycles waste materials. We abstract from non-recyclable waste, as this is inconsequential to the material rebound effect.
+%
+The first-order conditions associated with this problem are
+%
+\begin{align}
+    p_i f_{iL}'(L_i,R_i) = w \quad \text{and} \quad  p_i f_{iR}'(L_i,R_i) + \mu_i \beta_i p^W = p^R,
+\end{align}
+%
+where $f_{iL}'(\cdot)$ and $f_{iR}'(\cdot)$ are the partial derivatives of $f_i(\cdot)$ with respect to $L_i$ and $R_i$.\par 
+%
+The intuition is standard: the marginal revenue of a production factor must equal its marginal cost. However, in contrast to typical economic models, valuable waste is now part of the marginal revenue of the natural resource input. As a consequence, more effective recycling implies that the natural resource input becomes cheaper to use.  
+\end{subequations}
+
+\subsection{Aggregation sector}
+\label{s:analytical:aggregation}
+Final goods are aggregated into a consumption good. This task is conducted by a representative aggregation firm operating under perfect competition. The firm solves the problem
+%
+\begin{subequations}\label{eq:analytical:aggregation}
+\begin{align}
+    \max_{(y_i)_{i \in \mathcal{I}}} \pi^A = Y - \sum_{i \in \mathcal{I}} p_i y_i \quad \text{st.} \quad Y = F(\bm{y}),
+\end{align}
+%
+where $\pi^A$ is profits, $Y$ measures the output of consumption goods, the price of the consumption good is set to one, $y_i$ measures the input of consumption good $i$, $\bm{y}$ is a vector containing all $y_i$, and $F$ is increasing and concave in all inputs individually and exhibits constant returns to scale to all inputs jointly.\par
+%
+The first-order conditions are given by
+%
+\begin{align}
+    p_i = F'_i (\bm{y}),
+\end{align}
+%
+where $F'_i(\cdot)$ is the partial derivative of $F(\cdot)$ with respect to $y_i$.
+\end{subequations}
+    
+\subsection{Natural resource sector}
+\label{s:analytical:resource}
+The aggregate natural resource supply, $\bar{R}$, is given by 
+%
+\begin{subequations}\label{eq:analytical:resource}
+\begin{align}
+    \bar{R} = R^V + \alpha R^W, \quad 0<\alpha \leq 1,
+\end{align}
+%
+where $R^V$ measures the aggregate virgin natural resource mass, and $R^W$ measures the aggregate recyclable waste mass. The parameter $\alpha$ reflects to what extent recycled materials may substitute virgin materials. For instance, a ton of scrap metal contains impurities that cannot be used in the production process.\par
+%
+A representative resource supplier purchases virgin resources and waste materials to produce and sell the final resource input. The supplier maximizes profits, $\pi^R$, taking market prices as given:
+%
+\begin{align}
+    \max_{R^V,R^W} \pi^R = p^R \bar{R} - p^V R^V - p^W R^W \quad \text{st.} \quad \bar{R} = R^V + \alpha R^W.
+\end{align}
+\par
+%
+We consider an equilibrium where the resource supplier uses both virgin natural resources and recycled materials. Consequently, the following first-order conditions must apply:
+%
+\begin{align}\label{eq:analytical:resource:prices}
+    \alpha p^R = p^W \quad \text{and} \quad p^R = p^V.
+\end{align}
+%
+For simplicity, we assume that the virgin natural resource price $p^R$ is exogenous.
+This can be motivated in two ways. Either the economy is small and virgin resources are purchased at the global market, or the economy is closed and virgin resources are extracted domestically at a constant marginal cost. For expositional purposes, we take the open-economy interpretation.
+\end{subequations}
+
+\subsection{Households}
+\label{s:analytical:households}
+A representative household solves the problem
+%
+\begin{subequations}\label{eq:analytical:households}
+\begin{align}
+    \max_{C} u(C) \quad \text{st.} \quad w \bar{L} + \sum_{i\in \mathcal{I}} \pi_i + \pi^A + \pi^R = C,
+\end{align}
+%
+where $C$ measures consumption of the aggregate good, $\bar{L}$ measures the (exogenous) labor supply, and the utility function $u(\cdot)$ is increasing and concave.\par
+%
+The representative household spent all its income on consumption, implying that
+%
+\begin{align}
+    C = w \bar{L} + \sum_{i\in \mathcal{I}} \pi_i + \pi^A + \pi^R.
+\end{align}
+\end{subequations}
+
+\subsection{Market clearing conditions}
+\label{s:analytical:clearing}
+There are four market clearing conditions. First, the supply and demand of final good $i$ must equal:
+%
+\begin{subequations}\label{eq:analytical:clearing}
+\begin{align}
+    \label{eq:analytical:clearing:finalGoods}
+    y_i = f_i (L_i, R_i) \quad \forall i \in \mathcal{I}.
+\end{align}
+%
+Second, the aggregate resource demand must equal the aggregate resource supply:
+%
+\begin{align}\label{eq:analytical:clearing:resource}
+    \bar{R} = \sum_{i\in \mathcal{I}} R_i.
+\end{align}
+%
+Third, the supply of waste materials must equal the demand:
+%
+\begin{align}\label{eq:analytical:clearing:waste}
+    R^W = \sum_{i\in \mathcal{I}} R^W_i.
+\end{align}
+%
+Finally, aggregate labor supply must equal aggregate labor demand:
+%
+\begin{align}\label{eq:analytical:clearing:labor}
+    \bar{L} = \sum_{i\in \mathcal{I}} L_i.
+\end{align}
+\end{subequations}
+
+\subsection{Solving the model}
+\label{s:analytical:Cobb-Douglas}
+To solve the model and obtain a prediction, we assume the following functional forms:
+%
+\begin{align}\label{eq:analytical:Cobb-Douglas}
+    f_i(L_i, R_i) = A_i L_i^{1-\gamma} R_i^{\gamma}, \quad 0<\gamma<1, \quad A_i >0, \quad \text{and} \quad Y = \left( \sum_{i\in \mathcal{I}} y_i^{\frac{\epsilon-1}{\epsilon}}\right)^{\frac{\epsilon}{\epsilon-1}}, \quad \epsilon>0, \quad \epsilon \neq 1.
+\end{align}
+%
+\subsection{Effect of improved recycling}
+\label{s:analytical:effect}
+Solving the model implies that
+%
+\begin{subequations}\label{eq:analytical:effect}
+\begin{align}
+    R^V = \frac{p^V}{\gamma}  \left( \sum_{i\in \mathcal{I}} \Omega_i^{\epsilon-1}\right)^{\frac{1-\gamma}{\epsilon-1}} \bar{L}, \quad \Omega_i \equiv (1-\gamma)^\gamma \left( \frac{\gamma}{1-\gamma} \cdot \frac{1}{p^V (1-\alpha \mu_i \beta_i)} \right)^{\frac{\gamma}{1-\gamma}} A_i
+\end{align}
+%
+The following proposition follows almost directly from the above expression:
+%
+\begin{proposition}
+    \label{prop:beta}
+    Improving the recycling possibilities in sector $i \in \mathcal{I}$ increases aggregate virgin material use of the domestic economy:
+    \begin{align}
+        \frac{\text{d}}{\text{d} \beta_i} R^V > 0. 
+    \end{align}
+\end{proposition}
+%
+The intuition behind this material rebound effect is as follows. As a higher fraction of the resource input can be recycled in sector $i$, it becomes cheaper to use resources in sector $i$. The sector, therefore, demands more resources. This demand is only partially meet by an increase in the supply of recycled materials for two reasons. Firstly, a unit increase in resource use, results in less than one unit of recyclable waste. Secondly, it takes more than one unit of recyclable waste to substitute for one unit of virgin natural resources.\par
+%
+Improving the utilization of recycled waste also results in a material rebound effect:
+%
+\begin{proposition}
+    Improving the utilization of the recycled waste increases aggregate virgin material use of the domestic economy:
+    \begin{align}
+        \frac{\text{d}}{\text{d} \alpha} R^V > 0. 
+    \end{align}
+\end{proposition}
+%
+Intuitively, as recycled waste is utilized to a higher degree, the price of recyclable waste increases. This follows from the conditions \eqref{eq:analytical:resource:prices} where
+\begin{align}
+    p^W = \alpha p^V = \alpha p^R.
+\end{align}
+Consequently, it becomes cheaper to use resources in production. This increases aggregate resource use. As only a fraction of the resources entering production can be recycled, and since the utilization of recyclable waste is not perfect, the increased resource demand is partly met by an increase in virgin material supply.
+\end{subequations}
+
+\subsection{Cost-effective regulation}
+\label{s:analytical:regulation}
+A key policy question is: how can the market economy be regulated effectively? To answer this question, we need to explicitly account for the negative externalities associated with material use. Here, it is natural to think about two externalities. Firstly, it has an environmental cost to extract natural resources in the foreign economy. Assuming that this environmental cost has not been fully internalized by foreign regulation, the domestic government might want to account for this. Secondly, a fraction of the natural resource input used in production ends up as non-recyclable waste. In the end, both externalities are proportional to virgin natural resource use. The objective function of the government is therefore assumed to be
+%
+\begin{subequations}\label{eq:analytical:regulation}
+\begin{align}
+    SW =  u(C) - \eta R^V, \quad \eta \geq 0.
+\end{align}
+%
+In words, the government's objective is to maximize household welfare subtracting the social cost of virgin natural resource use. The unit cost of virgin natural resource use is $\eta$ in utils, and we allow the possibility that the government do not assign any cost to virgin natural resource use.\par
+%
+The following proposition shows how the government can obtain the first-best allocation:
+%
+\begin{proposition}
+    The first-best allocation can be obtained by laying a uniform tax on virgin natural resource use in the final goods sector. The tax rate is increasing in $\eta$, and the tax rate is zero in the special case $\eta=0$.
+\end{proposition}
+%
+Intuitively, both externalities discussed above stem from virgin natural resource use. Hence, a tax on virgin natural resource use can ensure that final goods firms indirectly takes the social cost of virgin material use into account.\par
+%
+As stated in the following proposition, a tax on virgin natural resource use implies that fewer virgin natural resources are used, and that the relative price of recyclable waste increases.
+%
+\begin{proposition}
+    Imposing a uniform tax on virgin natural resource use in the final goods sector, $\tau>0$, reduces aggregate virgin natural resource use:
+    \begin{align}
+        \frac{\text{d}}{\text{d} \tau} R^V < 0.
+    \end{align}
+    In addition, the tax increases the relative price of recyclable waste:
+    \begin{align}
+        \frac{\text{d}}{\text{d} \tau} \left( \frac{p^W}{p^V}\right) > 0.
+    \end{align}
+\end{proposition}
+%
+The intuition is straight forward: a higher tax implies that virgin natural resources become more expensive to use, reducing the demand for these resources. As recyclable waste is not taxed, the relative price of recyclable waste increases.
+\end{subequations}
+
+\end{document}

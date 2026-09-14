@@ -1,0 +1,39 @@
+\documentclass[12pt,a4paper,twoside]{article}
+\input{0_preamble/packages}
+\input{0_preamble/citations}
+\input{0_preamble/hyperlinks}
+\input{0_preamble/layout}
+\input{0_preamble/notes}
+\input{0_preamble/ref_commands}
+
+%---------------------------------------------------------------
+%-------- TITLE PAGE AND TABLE OF CONTENTS ---------------------
+%---------------------------------------------------------------
+\input{sections/title_page}
+\begin{document}
+
+\section{Scrap generation}
+Since recycled materials are worth less than inputs of virgin materials and final goods, it might be more intuitive to model generation of recycled materials as a by-products from processing of other inputs, similar to waste generation (replacing equation 9a in the MEEM note).
+
+Consider a scrap material output nest $Y^{WR}$ generated proportionally to the total use of waste-generating inputs $n\in\Omega_i^W$. This nest is split into output of waste $W_{t,i,m}^{out}$ and recycled materials $R_{t,i,m}^{out}$
+\begin{align*}
+    R_{t,i,m}^{out} &= \sum_{n\in\Omega_i^W} \mu_{t,i,n,m}^R \mu_{t,i,n,m}^{WR} q_{t,i,n}^{in}\\
+    W_{t,i,m}^{out} &= \sum_{n\in\Omega_i^W} (1-\mu_{t,i,n,m}^R) \mu_{t,i,n,m}^{WR} q_{t,i,n}^{in}
+\end{align*}
+This directly replicates the dynamics of the analytical model, since increasing $\mu_{t,i,n,m}^R$ would be equivalent to increasing $\beta_i$ in the analytical model, letting us assess \textbf{proposition 1} empirically.
+
+Like the current equation 9a in the MEEM note, this formulation allows general waste intensities over time, industry, goods and waste type.
+
+As a baseline, we assume that (i) a few types of inputs (labor, energy, and durables) do not generate any waste and (ii) the scrap rates and the recycling intensities are constant across years and type of inputs $n\in\Omega_i^W$.
+
+Doing so, we can calibrate the scrap rate $\mu_{i,m}^{WR}$ by dividing tonnes of scrap material by the sum of inputs:
+\begin{align*}
+    \mu_{i,m}^{WR} &= \frac{\overline{W}_{t_0,i,m}^{out}+\overline{R}_{t_0,i,m}^{out}}{\sum_{n\in\Omega_i^W}\overline{q}_{t_0,i,n}},
+\end{align*}
+and the recycling intensity $\mu_{t,i,n,m}^{R}$ as the share of scrap materials that the industry $i$ recovers to sell on the market at recycled materials:
+\begin{align*}
+    \mu_{i,m}^{R} &= \frac{\overline{R}_{t_0,i,m}^{out}}{\overline{W}_{t_0,i,m}^{out}+\overline{R}_{t_0,i,m}^{out}}.
+\end{align*}
+Scrap materials $\overline{W}_{t_0,i,m}^{out}+\overline{R}_{t_0,i,m}^{out}$ and recycling intensities $\mu_{t,i,n,m}^{R}$ are found in \href{https://github.com/thornoe/MaterialFlows/raw/refs/heads/main/python/Scrap.xlsx}{Scrap.xlsx}. Note that \href{https://github.com/thornoe/MaterialFlows/blob/main/python/Mapping.py}{Mapping.py} reveals that only a few industries recycle materials directly, $\mu_{i,m}^{R}>0$, and they only recycle metal (12 industries), paper (1 industry), and plastic (2 industries).
+
+\end{document}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}
+
+\node [align=center] (Z) {$Z$};
+
+% Stuff above Z:
+\node [align=center, above of=Z, yshift = -\vertshft cm, xshift = -3cm] (Y) {$Y$};
+\node [align=center, above of=Z, yshift = -\vertshft cm, xshift = 2cm] (ZW) {$Z^W$};
+\draw (Z) -- (Y);
+\draw (Z) -- (ZW);
+
+    % Landfill:
+    \node [align=center, above of=ZW, yshift = -\vertshft cm, xshift = -3cm] (Daux) {};
+    \node [align=center, above of=Daux, yshift = -.1\vertshft cm, xshift = -1cm] (D1) {$\cdots$};
+    \node [align=center, above of=Daux, yshift = -.1\vertshft cm, xshift = 0cm] (Di) {$D_m$};
+    \node [align=center, above of=Daux, yshift = -.1\vertshft cm, xshift = 1cm] (Dn) {$\cdots$};
+    \draw (ZW) -- (Daux.center);
+    \draw (Daux.center) -| (D1);
+    \draw (Daux.center) -| (Di);
+    \draw (Daux.center) -| (Dn);
+
+    % Energy
+    \node [align=center, above of=ZW, yshift = -\vertshft cm, xshift = 0cm] (Eaux) {};
+    \node [align=center, above of=Eaux, yshift = -.1\vertshft cm, xshift = -1cm] (E1) {$\cdots$};
+    \node [align=center, above of=Eaux, yshift = -.1\vertshft cm, xshift = 0cm] (Ei) {$E_m$};
+    \node [align=center, above of=Eaux, yshift = -.1\vertshft cm, xshift = 1cm] (En) {$\cdots$};
+    \draw (ZW) -- (Eaux.center);
+    \draw (Eaux.center) -| (E1);
+    \draw (Eaux.center) -| (Ei);
+    \draw (Eaux.center) -| (En);
+
+    % Recycling
+    \node [align=center, above of=ZW, yshift = -\vertshft cm, xshift = 3cm] (Raux) {};
+    \node [align=center, above of=Raux, yshift = -.1\vertshft cm, xshift = -1cm] (R1) {$\cdots$};
+    \node [align=center, above of=Raux, yshift = -.1\vertshft cm, xshift = 0cm] (Ri) {$R_m$};
+    \node [align=center, above of=Raux, yshift = -.1\vertshft cm, xshift = 1cm] (Rn) {$\cdots$};
+    \draw (ZW) -- (Raux.center);
+    \draw (Raux.center) -| (R1);
+    \draw (Raux.center) -| (Ri);
+    \draw (Raux.center) -| (Rn);
+\end{tikzpicture}

@@ -1,0 +1,63 @@
+\documentclass[12pt,a4paper,twoside]{article}
+\input{0_preamble/packages}
+\input{0_preamble/citations}
+\input{0_preamble/hyperlinks}
+\input{0_preamble/layout}
+\input{0_preamble/notes}
+
+%---------------------------------------------------------------
+%-------- TITLE PAGE AND TABLE OF CONTENTS ---------------------
+%---------------------------------------------------------------
+\input{sections/title_page}
+\begin{document}
+\pdfbookmark[0]{Is Recycling Wasted? Circular Economy and the Material Rebound Effect}{article}
+\begin{titlingpage}
+    \maketitle
+    % \vspace{-12pt}
+    \input{sections/abstract}
+    % \tableofcontents
+\end{titlingpage}
+
+%---------------------------------------------------------------
+%-------- SECTIONS ---------------------------------------------
+%---------------------------------------------------------------
+\input{sections/intro}
+%\input{sections/literature}
+\input{sections/analytical}
+\input{sections/numerical}
+\input{sections/data}
+\input{sections/results}
+\input{sections/conclusion}
+\input{sections/acknowledgments}
+% \clearpage
+\printbibliography[heading=bibintoc] % add to table of contents
+
+%---------------------------------------------------------------
+%-------- APPENDIX ---------------------------------------------
+%---------------------------------------------------------------
+\clearpage
+\appendix
+\setcounter{page}{1}\pagenumbering{roman}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\part*{Online appendix} % show text
+\pdfbookmark[0]{Online appendix}{appendix}
+
+\setcounter{equation}{0}
+\input{sections/app_proof}
+% \clearpage
+\setcounter{equation}{0}
+\input{sections/app_recycling}
+% \clearpage
+\setcounter{equation}{0}
+\input{sections/app_calibration}
+% \clearpage
+\setcounter{equation}{0}
+\input{sections/app_data}
+% \clearpage
+\setcounter{equation}{0}
+\input{sections/app_shocks}
+% \clearpage
+\setcounter{equation}{0}
+\input{sections/app_robust}
+
+\end{document}

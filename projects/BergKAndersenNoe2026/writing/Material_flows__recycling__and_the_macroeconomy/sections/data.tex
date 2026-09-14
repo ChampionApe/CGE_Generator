@@ -1,0 +1,107 @@
+\section{Data}
+\label{s:data}
+This section describes the data sources and methods used to aggregate the high-resolution 
+physical supply-use tables (PSUTs) and estimate material prices for virgin and recycled materials, respectively.
+
+First, we use Danish national accounts and material flow accounts (\sref{s:data:PSUTs}) to calibrate our numerical model in \sref{s:CGE:calibration} to market values and physical quantities in the base year 2020.
+Then, we develop a method to compute material prices from trade statistics (\sref{s:data:prices}). 
+%Substitution between virgin and recycled materials in the materials aggregate branch $Z^M$ of \fref{fig:CGE:nestZYM} in \sref{s:CGE:production} depends on material prices, which we approximate from data on international commodity trade between Denmark and abroad \citep{Anbro2021}.
+
+\subsection{Detailed material flow accounts}
+\label{s:data:PSUTs}
+To identify the supply and demand for materials, we utilize Danish material flow accounts in the form of highly detailed PSUTs for 2020, comprising 1,947 different commodities, indexed by $h$, supplied and used by 120 industries $i$,\footnote{
+  The 120 industries of the PSUTs follow the national accounts' standard grouping at 117-industry level as classified by \citet[chapter 9. pp. 221--224]{Thomsen2016}, except for '383900 Waste management and materials recovery', which is split into 4 industries, letting us identify the waste mass balance \eqref{eq:WTD:WasteBalance} in the base year for each material group $m$, i.e., the amounts of waste that are incinerated $(E_{m,2020})$ and recycled $(R_{m,2020})$, respectively \citep{Pedersen2025}.\label{fn:data:SWM}
+}
+households, and the government within the Danish economy, as well as imports and exports.\footnote{
+  This comprehensive resolution of PSUTs by 1,947 commodities × 120 industries is not publicly available but can be provided by Statistics Denmark \citep{Pedersen2014} who also provides us with a classification of all commodities within the 6-digit Harmonized System (HS) of the World Customs Organization as either services, raw materials, semi-finished products, or final goods—enabling identification of which HS commodities to include as virgin materials $V$. Furthermore, \citet{Pedersen2025} has kindly updated the classification of 'residuals' (i.e., outputs other than conventional goods) for the 2020 PSUTs, allowing us to identify recycled materials $R$ as all secondary raw materials recovered from external (i.e., SWM) or internal recycling (i.e., scrapping of production processes or physical capital stock) before re-entering production, as well as primary waste $W$ as materials that have been collected for domestic or foreign SWM according to the \emph{waste accounts} \citep{Svantesson2022}.\label{fn:data:HS-commodities}
+}
+
+To simplify the application of our numerical model in \sref{s:CGE}, we focus on a set of five fairly homogeneous material groups $\mathcal{M}=\{\text{metal, paper, plastic, rubber, textile}\}$, for which open-loop recycling can be both feasible and valuable.
+We consider commodities belonging to the set of sources $\mathcal{S}=\{V,\ R,\ W\}$ where virgin materials $V$ include raw materials and semi-finished products, recycled materials $R$ are secondary raw materials recovered from scrap (internal recycling) or primary waste (external recycling), and primary waste $W$ comprises materials collected for external treatment by domestic or foreign solid waste management (SWM).
+Ignoring services, final goods, and the more heterogeneous material groups ($\notin\mathcal{M}$), we identify 134 different commodities $h$ belonging to the material group-source intersection $\mathcal{M}\cap\mathcal{S}$.\footnote{
+  Our 134 commodities $h_{m,s}$ (see \fnref{fn:data:noble} and \ref{fn:data:sample-selection} in \sref{s:data:prices} for sample-selection robustness) consist of 102 virgin material commodities $h_{m,V}$ (16 raw materials and 86 semi-finished products), 21 recycled material commodities $h_{m,R}$, and 11 primary waste fractions $h_{m,W}$.
+  Danish manufacturing relies heavily on foreign prefabrication due to specialization and limited domestic resource extraction. Thus, in 2020, raw materials constituted only 0.26\% of the total weight of virgin materials, which we classify as 'virgin' to maintain the distinction between virgin and recycled materials, even though some semi-finished products may already contain some recycled content (e.g., metallic alloys).
+}
+
+Furthermore, to simplify the model to a comprehensible number of production sectors while capturing the dynamics of material demand and waste generation, we demarcate our manufacturing sectors to focus on the main users of total domestic material use ($M_m^D = V_m^D + R_m^D$) and service sectors that supply the most domestic waste ($W_m^D$) for each material group $m$ according to our identification rules in \aref{a:data:sectorIdentification}.
+
+Thus, we aggregate the 120 industries of the material flow accounts into 10 production sectors besides SWM and the 134 commodities ($h_{m,s}$) into 15 material group-source pairs ($m,s$), as shown in \tref{t:data:PSUT:plastic} for plastic (while \aref{a:data:PSUTs} shows the corresponding PSUTs for metal, paper, rubber, and textile respectively).
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Aggregate physical supply-use table for plastic (in kt), Denmark 2020}
+    \label{t:data:PSUT:plastic}
+    \footnotesize
+    \input{1_tables/PSUT_Plastic}
+    \begin{tablenotes}
+      \footnotesize
+      \item[a] Physical supply is mass output of virgin plastic $V$, recycled plastic $R$, primary plastic waste $W$.
+      \item[b] Physical use is the mass input of virgin plastic $V$, recycled plastic $R$, primary plastic waste $W$.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+From \tref{t:data:PSUT:plastic}, we see that every manufacturing sector used substantial amounts of virgin plastic $V$. However, only the plastic manufacturing sector was able to utilize recycled plastic $R$ in its production of final goods in 2020. By definition, primary waste $W$ is only used in domestic and foreign SWM. Notably, plastic waste exports are 4 times higher than plastic waste imports, indicating a limited ability to treat the generated plastic waste in accordance with regulation \citep[cf.][]{EP2025}.
+
+The supply-side is dominated by large imports of virgin plastic followed by a small amount of virgin plastic from 'other manufacturing' (specifically from the industry '200010 Manufacture of basic chemicals') and an even smaller amount of recycled plastic from SWM. Internal recycling of plastic is almost non-existent. Instead, the plastic manufacturing sector sends a large amount of plastic scrap to SWM for external recycling, only surpassed by the amounts of primary plastic waste from consumption and imports.
+
+We note that only materials in the set $\mathcal{M}\cap\mathcal{S}$ are necessary to calibrate the numerical model (see \sref{s:CGE:calibration:SWM}). Remaining materials of groups $\mathcal{M}$ are embodied in final goods. We also have data on these embodied materials, as the dataset includes final goods that are classified as belonging to each material group $m$ by Statistics Denmark \citep{Pedersen2025}. As an example, \tref{t:data:balance:plastic} in \aref{a:data:balance} shows a supply-use table for plastic, extended with final goods and material balance at industry level. For the numerical model, embodied materials can be computed as residuals following the principle of material balance.
+
+\subsection{Material prices}
+\label{s:data:prices}
+To identify the mean price of traded commodities as shown in \tref{t:data:prices},\footnote{
+  \Tref{t:data:prices} only shows material prices for virgin $(V)$ and recycled materials $(R)$, since the material-specific treatment fee $p_{W,m}^D$ is determined endogenously as the price of external waste treatment in equation \eqref{eq:WTD:opt:p} given the optimal recycling rate in equation \eqref{eq:WTD:opt:r} for each material group $m$.
+}
+we first map the 134 commodities of the PSUTs (see \sref{s:data:PSUTs})\footnote{
+  Initial classification yielded 138 commodities, yet we excluded noble metals (gold, platinum, and silver) to justify our assumption of a common price $(p_{m,s})$ for each material group-source pair ($m,s$).\label{fn:data:noble}
+}
+to their 630 subgroups for which we can scrape data on commodity trade between Denmark and abroad.\footnote{
+  International commodity trade data \citep{Anbro2021} is based on EU's 8-digit Combined Nomenclature (CN), which is a subdivision of the 6-digit HS codes (see \fnref{fn:data:HS-commodities}). We scrape the value and quantity of imports and exports of each of the 630 CN commodities from \href{https://statbank.dk/KN8Y}{StatBank.dk/KN8Y}, using the \Verb"PyDST" package by \citet{Larsen2020} to call Statistics Denmark's API.\label{fn:data:CN-commodities}
+}
+Then, we estimate the common material price $(p_{m,s})$ for each material group-source pair $(m,s)$ as the average price of traded commodities weighted by trade volume and total throughput.\footnote{
+  Material prices $p_{m,s}$ in \tref{t:data:prices} and panel (b) of \fref{fig:data:prices:plastic} are derived from \eqref{eq:data:prices:h}--\eqref{eq:data:prices:m_s} of \aref{a:data:prices:formulas}.
+}
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Material prices in Danish foreign trade}
+    \label{t:data:prices}
+    \input{1_tables/Prices}
+    \caption*{
+      Note: Weighted mean price (DKK/kg), 2020.
+    }
+  \end{threeparttable}
+\end{table}
+
+Prices imply lower quality of recycled materials than virgin materials. On average, this even holds for metal that is less prone to quality degradation from open-loop recycling.
+
+\begin{figure}
+    \centering
+    \caption{Variation in plastic prices in Danish foreign trade}
+    \label{fig:data:prices:plastic}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/CDF_Plastic}
+    \caption{CDF over mass share of commodities, 2020}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Price_Plastic}
+    \caption{Weighted mean price by year, 2016-2024}
+    \end{subfigure}
+\end{figure}
+
+\Fref{fig:data:prices:plastic} illustrates prices variance for virgin and recycled plastic by plotting the \emph{cumulative distribution function} (CDF) of commodity prices over corresponding mass shares in panel (a) and the yearly-mean price over a 9-year period in panel (b).
+
+The heterogeneity in the prices of the 630 subgroups of commodities is expressed at the tails of each material group-source pair ($m,s$) where a very small share of virgin materials are traded at significantly different prices. For plastic, a few very expensive semi-finished commodities ($h_{\text{plastic},V}$) imply that panel (a) of \fref{fig:data:prices:plastic} needs a log scale to visualize the skewed price distribution. Still, panel (a) shows that the large bulk of the distribution is concentrated around the weighted mean price,\footnote{
+  75\% of the mass of $h \in \mathcal{H}_{\text{plastic},V}$ is within $\pm5$ DKK of the gray dotted line, $p_{\text{plastic},V}=13$ DKK/kg.
+}
+which is also fairly stable over time as shown in panel (b), matching the price pattern of plastic scrap in the EU as a whole \citep[cf.][]{EEA2024}.
+
+Similar patterns are observed for the other material groups in \fref{fig:data:prices:m} of \aref{a:data:prices:m}. Despite tail variance, each material price ($p_{m,s}$) is quite robust to the sample selection of commodities ($h_{m,s}$) that are included in its material group-source pair ($m,s$).\footnote{
+  Virgin material prices are very robust to potential omission of the most expensive commodities to reduce heterogeneity. 
+  To some extent, this even holds for our previous exclusion of noble metals (see \fnref{fn:data:noble}), even though they are not only expensive but also amount to a substantial mass share of total throughput of metal. That is, jointly omitting the three commodities gold, platinum, and silver from our analysis only reduced the weighted mean price $p_{\text{metal},V}$ by 3\% (from 4.92 to 4.78 DKK/kg). If we were to further narrow our analysis to 100 virgin commodities by again omitting the two most expensive commodities, it would only reduce material prices by 0.2\% for $p_{\text{metal},V}$ and $p_{\text{textile},V}$ due to the negligible quantities of these more expensive commodities. Since trade data only covers 16 recycled commodities, recycled material prices $p_{m,R}$ are naturally more sensitive to the omission of any single commodity (particularly for $p_{\text{rubber},R}$, which is based on a single commodity only). Thus, omitting 'scrap of noble metals' reduced $p_{\text{metal},R}$ by 15\% (from 3.40 to 2.88 DKK/kg), which corresponds to the mass share of noble metals being 5 times higher for recycled metal than for virgin metal.\label{fn:data:sample-selection}
+}
+
+%\subsection{Calibrating the numerical model}
+

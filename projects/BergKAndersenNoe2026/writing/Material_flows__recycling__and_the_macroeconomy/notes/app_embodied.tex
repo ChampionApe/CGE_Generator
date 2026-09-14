@@ -1,0 +1,176 @@
+\section{Embodied materials and material balances}
+\label{a:embodied_balance}
+
+\subsection{Materials embodied in other goods}
+\label{a:embodied}
+In each industry $i$, the representative firm uses materials $m$ from three different sources: from the environment (extraction), from the market, and through materials embodied in other final goods. The total input of material $m$, $D_{m,i}$, is then given by
+\begin{align*}
+    D_{m,i} = \text{Ext}_{m,i} + Y_{m,i}^{D} + Y_{m,i}^{F} + \sum_j\left(\vartheta_{j,i,m}^D Y_{j,i}^{D} + \vartheta_{j,i,m}^F Y_{j,i}^{F}\right) 
+\end{align*}
+where $\text{Ext}_m^i$ is extraction, $Y_{m,i}^{D}+Y_{m,i}^{F}$ is raw materials sourced from the domestic and foreign markets, $Y_{j,i}^{D}$ and $Y_{j,i}^{F}$ are industry $i$'s demand for final goods from the domestic and foreign industry $j$, and $\vartheta_{j,i,m}^D, \vartheta_{j,i,m}^F$ are corresponding \textit{embodied material intensities} defined as the mass of material $m$ (e.g., kt) embodied in the final good $j$ per value unit (e.g., million DKK). We note that these may also depend on the industry that ends up using the final goods, $i$. 
+
+After the production process, the $D_{m,i}$ kilotonne of materials end in one of four different states: as supply of material again $Y_{m,i}^{S}$, as waste material $W_{m,i}$, as emissions emitted to the environment $M_{m,i}$, or embodied in the final goods from the industry $Y_i$. The material balance then requires:\footnote{The simplifying assumption here is that the virgin material of type $m$ is not transformed into another material or waste material type in the production process. The laws of entropy only require that the total mass remains constant, but not that they remain constant within a material type $m$. That is, as long as energy is applied in the process, there is nothing that prohibits the $D_{m,i}$ kilotonne of material $m$ to be transformed partially into other material and waste material types. With our material categories, however, we do not consider it likely that there is any cross-transformation e.g., of metal being transformed partially into paper or textiles for instance.}
+\begin{align*}
+    D_{m,i} = Y_{m,i}^{S} + W_{m,i} + M_{m,i} + \upsilon_{i,m}^D Y_i,
+\end{align*}
+where $\upsilon_{i,m}^D$ is the average material intensity in final goods from industry $i$. We note that emissions to the environment $M_{m,i}$ may consist of many different emission types and a "balance" category, here we focus on the aggregate quantity measure (PSUT in kilotonne). 
+
+\bigskip 
+We can observe the following from material data:
+\begin{itemize}
+    \item extraction ($=0$ in this case),
+    \item demand for materials $(Y_{m,i}^D, Y_{m,i}^F)$, 
+    \item supply of materials ($Y_{m,i}^S$), 
+    \item waste generation ($W_{m,i}$),
+    \item emissions (including residual calculation/balance, $M_{m,i}$),
+    \item total supply of materials embodied in final goods $(\upsilon_{i,m}^D Y_i)$, 
+    \item total input of materials embodied in final goods ($\sum_j\left(\vartheta_{j,i,m}^D Y_{j,i}^{D} + \vartheta_{j,i,m}^F Y_{j,i}^{F}\right)$).
+\end{itemize}
+This means that we can impute the average material intensity $\upsilon_{i,m}^D$ directly. There is not a unique way, however, to specify how this intensity may differ across destination industries ($\vartheta_{j,i,m}^D$); one way to estimate this is to assume that intensities $\vartheta_{j,i,m}^D$ are as close to homogeneous as possible while being consistent with material flows. Specifically, we may solve (for each $m$, ignoring $D,F$ for now):
+\begin{align*}
+    &\min\mbox{ }\sum_{j,i}\left(\vartheta_{j,i,m}-\upsilon_{j,m}\right)^2 \\
+    &\text{s.t. } \upsilon_{i,m} Y_i = \sum_j \vartheta_{i,j,m} Y_{i,j} \\
+    & \text{EmbMat}_{i,m} = \sum_j\left(\vartheta_{j,i,m} Y_{j,i}\right) \\
+    &\text{ and }\vartheta_{j,i,m} \geq 0,
+\end{align*}
+given $Y_i, Y_{i,j}, \upsilon_{i,m}, \text{EmbMat}_{i,m}$. If possible, this will simply choose $\vartheta_{j,i,m} = \upsilon_{j,m}$ across all industries, but will deviate (as little as possible), whenever this is not consistent with material flow data.
+
+\smalltitle{
+  Calibration method
+  \note{. TO BE REPLACED WITH METHOD BASED ON MATERIAL DATA INSTEAD!}
+}
+We can now compute $\vartheta_{i,m}^D$ from
+\begin{align*}
+    \vartheta_{i,m}^D &= \frac{1}{Y_i-Y_{i,i}^D}\left[X_{i,m}+\vartheta_{i,m}^FY_{i,i}^F+\sum_{j\neq i}\left(\vartheta_{j,m}^DY_{j,i}^D+\vartheta_{j,m}^FY_{j,i}^F\right)\right], \\
+    X_{i,m} &\equiv \text{Ext}_{m,i}+Y_{m,i}^D+Y_{m,i}^F-Y_{m,i}^S-W_{m,i}-M_{m,i}
+\end{align*}
+
+In practice, we calibrate $\vartheta_{i,m}^D, \vartheta_{i,m}^F$ by assuming that they are equal in the baseline with identification following from
+\begin{align*}
+    \vartheta_{i,m} = \frac{1}{Y_i-(Y_{i,i}^D+Y_{i,i}^F)}\left[\text{X}_{i,m}+\sum_{j\neq i} \vartheta_{j,m} \left(Y_{j,i}^D+Y_{j,i}^F\right)\right]
+\end{align*}
+
+We can write this set of linear conditions as
+\begin{align*}
+    \bm{X}_m = \bm{A} \times \bm{\vartheta}_m, 
+    \qquad \bm{A} \equiv \begin{pmatrix} 
+    Y_1-(Y_{1,1}^D+Y_{1,1}^F) & \mbox{ }\mbox{ }\mbox{ }-(Y_{2,1}^D+Y_{2,1}^F) & \cdots & \mbox{ }\mbox{ }\mbox{ }-(Y_{I,1}^D+Y_{I,1}^F) \\
+    \mbox{ }\mbox{ }\mbox{ }-(Y_{1,1}^D+Y_{1,1}^F) & Y_2-(Y_{2,2}^D+Y_{2,2}^F) & \cdots & \mbox{ }\mbox{ }\mbox{ }-(Y_{I,2}^D+Y_{I,2}^F) \\
+    \mbox{ }\mbox{ }\mbox{ }\vdots & \mbox{ }\mbox{ }\mbox{ } \vdots & \vdots & \mbox{ }\mbox{ }\mbox{ }\mbox{ }\vdots \\
+    \mbox{ }\mbox{ }\mbox{ }-(Y_{1,I}^D+Y_{1,I}^F) & \mbox{ }\mbox{ }\mbox{ }-(Y_{2,I}^D+Y_{2,I}^F) & \cdots & Y_I-(Y_{I,I}^D+Y_{I,I}^F) 
+    \end{pmatrix},
+\end{align*}
+where $\bm{X}_m$ and $\bm{\vartheta}_m$ are stacked vectors for each $i$ industry. We then simply have $\bm{\vartheta}_m = \left(\bm{A}\right)^{-1}\times \bm{X}_m$. 
+
+\note{
+    \smalltitle{Notes from presentation 18/12/2025:}
+    \begin{itemize}
+        \item Reference: \href{https://doi.org/10.1006/jeem.1998.1044}{Fullerton and Wu, JEEM 1998}.
+        \item Reference: https://drive.google.com/file/d/192D0FOVYaxVC1Pv0nl\_1Dmm67BlSW8FC/view.
+        \item Comment: how to connect substantial prices for plastic scrap and recycling companies going bankrupt due to low virgin plastic prices? Who is paying that high price for plastic scrap?
+        \item Comment: Reyer suggests that the CES structure on virgin versus recycled may be a problem; he wants the substitution to be relatively large, but with different \textit{efficiencies}. With standard CES, Reyer suggests that gross-substitutes implies that you would replace close to one-to-one virgin for recycled. 
+    \end{itemize}
+}
+
+\clearpage
+
+\begin{landscape}
+  \subsection{Material balance at industry level}
+  \label{a:balance}
+  To illustrate material balance at the industry level within the Danish material flow accounts for 2020, \tref{t:balance:metal}–\ref{t:balance:textile} below also includes supply and use of final goods $F$, measured as the total weight of final goods belonging to each material group as classified by Statistics Denmark \citep{Pedersen2025}. Since final goods can be composed of several different materials, supply and use of a given material group is not exactly identical at industry level before adding the balance column, which is calculated residually.
+  \begin{table}
+    \centering
+    \begin{threeparttable}
+      \caption{Material balance for metal (PSUT in kt), Denmark 2020}
+      \label{t:balance:metal}
+      \small
+      \input{1_tables/Balance_Metal}
+      \begin{tablenotes}
+        \footnotesize
+        \item[a] Physical supply is the mass output of metal-based final goods $F$, virgin metal $V$, recycled metal $R$, and primary metal waste $W$.
+        \item[b] Physical use is the mass input of metal-based final goods $F$, virgin metal $V$, recycled metal $R$, and primary metal waste $W$.
+        \item[c] Material balance at industry level is calculated residually as total physical use of metal minus total physical supply of metal.
+      \end{tablenotes}
+    \end{threeparttable}
+  \end{table}
+\end{landscape}
+
+\clearpage
+
+\begin{landscape}
+  \begin{table}
+    \centering
+    \begin{threeparttable}
+      \caption{Material balance for paper (PSUT in kt), Denmark 2020}
+      \label{t:balance:paper}
+      \small
+      \input{1_tables/Balance_Paper}
+      \begin{tablenotes}
+        \footnotesize
+        \item[a] Physical supply is the mass output of paper-based final goods $F$, virgin paper $V$, recycled paper $R$, and primary paper waste $W$.
+        \item[b] Physical use is the mass input of paper-based final goods $F$, virgin paper $V$, recycled paper $R$, and primary paper waste $W$.
+        \item[c] Material balance at industry level is calculated residually as total physical use of paper minus total physical supply of paper.
+      \end{tablenotes}
+    \end{threeparttable}
+  \end{table}
+\end{landscape}
+
+\clearpage
+
+\begin{landscape}
+  \begin{table}
+    \centering
+    \begin{threeparttable}
+      \caption{Material balance for plastic (PSUT in kt), Denmark 2020}
+      \label{t:balance:plastic}
+      \small
+      \input{1_tables/Balance_Plastic}
+      \begin{tablenotes}
+        \footnotesize
+        \item[a] Physical supply is the mass output of plastic-based final goods $F$, virgin plastic $V$, recycled plastic $R$, and primary plastic waste $W$.
+        \item[b] Physical use is the mass input of plastic-based final goods $F$, virgin plastic $V$, recycled plastic $R$, and primary plastic waste $W$.
+        \item[c] Material balance at industry level is calculated residually as total physical use of plastic minus total physical supply of plastic.
+      \end{tablenotes}
+    \end{threeparttable}
+  \end{table}
+\end{landscape}
+
+\clearpage
+
+\begin{landscape}
+  \begin{table}
+    \centering
+    \begin{threeparttable}
+      \caption{Material balance for rubber (PSUT in kt), Denmark 2020}
+      \label{t:balance:rubber}
+      \small
+      \input{1_tables/Balance_Rubber}
+      \begin{tablenotes}
+        \footnotesize
+        \item[a] Physical supply is the mass output of rubber-based final goods $F$, virgin rubber $V$, recycled rubber $R$, primary rubber waste $W$.
+        \item[b] Physical use is the mass input of rubber-based final goods $F$, virgin rubber $V$, recycled rubber $R$, and primary rubber waste $W$.
+        \item[c] Material balance at industry level is calculated residually as total physical use of rubber minus total physical supply of rubber.
+      \end{tablenotes}
+    \end{threeparttable}
+  \end{table}
+\end{landscape}
+
+\clearpage
+
+\begin{landscape}
+  \begin{table}
+    \centering
+    \begin{threeparttable}
+      \caption{Material balance for textile (PSUT in kt), Denmark 2020}
+      \label{t:balance:textile}
+      \small
+      \input{1_tables/Balance_Textile}
+      \begin{tablenotes}
+        \footnotesize
+        \item[a] Physical supply is the mass output of textile-based final goods $F$, virgin textile $V$, recycled textile $R$, \& primary textile waste $W$.
+        \item[b] Physical use is the mass input of textile-based final goods $F$, virgin textile $V$, recycled textile $R$, and primary textile waste $W$.
+        \item[c] Material balance at industry level is calculated residually as total physical use of textiles minus total physical supply of textiles.
+      \end{tablenotes}
+    \end{threeparttable}
+  \end{table}
+\end{landscape}

@@ -1,0 +1,62 @@
+\begin{tikzpicture}
+
+% Top nest:
+\node [align=center] (out) {$Z$};
+\node [align=center, above of=out, yshift = -\vertshft cm, xshift = 4cm] (ns) {$Y$};
+\node [align=center, above of=out, yshift = -\vertshft cm, xshift = -1.5cm] (o1) {$\cdots$};
+\node [align=center, above of=out, yshift = -\vertshft cm, xshift = 0cm] (oi) {$Y_{m,V}^D$};
+\node [align=center, above of=out, yshift = -\vertshft cm, xshift = 1.5cm] (on) {$\cdots$};
+\draw (out) -| (ns);
+\draw (out) -- (o1);
+\draw (out) -- (oi);
+\draw (out) -- (on);
+
+
+\node [align=center, below of=out, yshift = \vertshft cm, xshift = -2cm] (RxE) {$Z^{YM}$};
+\node [align=center, below of=out, yshift = \vertshft cm, xshift = 2cm]  (KELB) {$Z^{KELB}$}; 
+\draw (out) -- (RxE);
+\draw (out) -- (KELB);
+
+
+% Non-materials/buildings:
+\node [align=center, below of=KELB, yshift = \vertshft cm, xshift=-1.5cm] (iB) {$K^B$};
+\node [align=center, below of=KELB, yshift = \vertshft cm, xshift=1.5cm] (KEL) {$Z^{KEL}$};
+\draw (KELB) -- (iB);
+\draw (KELB) -- (KEL);
+
+    % Non-materials/labor:
+    \node [align=center, below of=KEL, yshift = \vertshft cm,  xshift=-1.5cm] (L) {$L$};
+    \node [align=center, below of=KEL, yshift = \vertshft cm, xshift=1.5cm] (KE) {$Z^{KE}$};
+    \draw (KEL) -- (L);
+    \draw (KEL) -- (KE);
+
+    % Non-materials/machine capital:
+    \node [align=center, below of=KE, yshift = \vertshft cm, xshift=-1.5cm] (iM) {$K^M$};
+    \node [align=center, below of=KE, yshift = \vertshft cm, xshift=1.5cm] (EWE) {$Z^{EWE}$};
+    \draw (KE) -- (iM);
+    \draw (KE) -- (EWE);
+
+    % Energy / waste incineration energy 
+    \node [align=center, below of=EWE, yshift = \vertshft cm, xshift=-1.5cm] (E) {$Z^{E}$};
+    \node [align=center, below of=EWE, yshift = \vertshft cm, xshift= 1.5cm] (WE) {$Z^{WE}$};
+    \draw (EWE) -- (E);
+    \draw (EWE) -- (WE);
+    
+    % Energy domestic / energy foreign 
+    \node [align=center, below of=E, yshift = \vertshft cm, xshift=-1cm] (ED) {$E^D$};
+    \node [align=center, below of=E, yshift = \vertshft cm, xshift=1cm] (EF) {$E^F$};
+    \draw (E) -- (ED);
+    \draw (E) -- (EF);
+    % Energy waste incineration, domestic / Energy waste incineration, foreign 
+    \node [align=center, below of=WE, yshift = \vertshft cm, xshift=-1cm] (WED) {$E^D_W$};
+    \node [align=center, below of=WE, yshift = \vertshft cm, xshift=1cm] (WEF) {$E^F_W$};
+    \draw (WE) -- (WED);
+    \draw (WE) -- (WEF);
+    
+    % iM:
+    \node [align=center, below of=iM, yshift = \vertshft cm, xshift = 0cm] (IiM) {$I^M$};
+    \draw[dashed] (iM) -- (IiM);
+    % iB:
+    \node [align=center, below of=iB, yshift = \vertshft cm, xshift = 0cm] (IiB) {$I^B$};
+    \draw[dashed] (iB) -- (IiB);
+\end{tikzpicture}

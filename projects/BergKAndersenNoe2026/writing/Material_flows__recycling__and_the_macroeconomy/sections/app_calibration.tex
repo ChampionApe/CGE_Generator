@@ -1,0 +1,58 @@
+\section{Calibration of the Circular CGE model}
+\label{a:calibration}
+Our numerical model is calibrated to the baseline year 2020 as described in \sref{s:CGE:calibration}, primarily using input-output tables for the Danish economy and material flow accounts (see \sref{s:data:PSUTs}). Calibrating the model to reflect monetary input-output tables is mostly standard procedure, adjusting relevant share parameters for technology and preferences to ensure demand patterns reflect data in the baseline year.\footnote{
+  See model documentation for a comprehensive description of the calibration procedure alongside open source implementation in notebooks: \href{https://sites.google.com/view/hrdaise/mee}{sites.google.com/view/hrdaise/mee}
+}
+In the following, we focus on novel parts of the model concerning waste generation and treatment.
+
+\subsection{Waste generation}
+\label{a:calibration:wasteGeneration}
+From material flow accounts, we can identify the mass of primary waste $W_{i,m}$ of material group $m$ from sector $i$ that is treated externally, and the supply of recycled materials $Y_{i,m,R}^D$ from the domestic solid waste management sector. However, we do not have data on how efficient waste is treated internally, i.e., we lack data on $\xi_{i,m}$, $\kappa_{i,m}$, and $W_{i,m}^G$. These parameters do not affect behavior in the current model framework, as we let internal recycling occur exogenously.\footnote{
+  The only exception is a very specific shock to exactly the parameter $\xi_{i,m}$ or $\kappa_{i,m}$.
+}
+Thus, we simply set $\xi_{i,m}$ to the recycling efficiency of the solid waste management sector for material group $m$ and back out the implied $\kappa_{i,m}$ and $W_{i,m}^G$ from equations \eqref{eq:WGD:YR}--\eqref{eq:WGD:W}.\footnote{For households and government sectors that do not produce recycled materials, the internal recycling is simply set to zero and $W_{i,m} = W_{i,m}^{WG}$.}
+
+For the final part of waste generation, we need the waste generation intensities $\mu_{i,n,m}^{WG}$. While we know the total waste generated at sector $i$ of material group $m$ and the vector of inputs $q_{i,n}$ for all sectors, we do not currently have data to map specific inputs to waste generation by material group. For now, we assume that specific types of inputs do not generate waste. This includes durables, labor, energy, and waste management services.
+If feasible, we assume that waste materials $W_{i,m}^G$ are generated only from the use in production of virgin and recycled material inputs of that same material group $m$.\footnote{
+  This is feasible if $W_{i,m}^G \leq \sum_{n}q_{i,n}\ \forall\ n \in \lbrace n_{m,V}^D, n_{m,R}^D, n_{m,V}^F, n_{m,R}^F\rbrace$, i.e., if the sector generates less waste mass of a specific material group $m$ than the total mass of its production inputs of said material group $m$. If this inequality holds, we scale down $\mu_{i,n,m}^{WG}$ uniformly across all $n$ to satisfy \eqref{eq:WGD:WG}.
+}
+Otherwise, we leave $\mu_{i,n,m}^{WG}$ at $1$ and let excess waste generation be uniformly distributed onto other waste-generating inputs.
+
+\subsection{Waste treatment}
+\label{a:calibration:SWM}
+We can directly observe the material flows of primary waste imports $W_{m}^{im}$ and the share of domestic primary waste that is not exported $\epsilon_{i,m}^D$, giving us the primary waste mass of material group $m$ that is treated domestically $W_m^T$ from \eqref{eq:WTD:total}. Similarly, we observe the share of primary waste materials that is deposited as landfill $(D_m)$, used for waste incineration $(E_m)$, and recycled $(R_m)$. We currently assume that landfill is the technical lower bound $(\underline{D}_m = D_m)$ and fix this share throughout the analysis.
+
+For the output side of the solid waste management firm, we can identify the value of waste incineration $p_{we}^D E_W^D$ from particularly detailed national accounts data that splits out waste incineration as a specific industry from the rest of the solid waste management sector, cf. \fnref{fn:data:SWM}.
+With a normalization of $p_{we}^D = 1$ in the baseline year, this gives a target for $E_W^D$ and thus $\gamma_m^{we}$ from equation \eqref{eq:WTD:Technology:WE}. 
+
+
+Next, we use average material prices based on trade statistics (\tref{t:data:prices} in \sref{s:data:prices}) and normalize all other prices at $1$ in the baseline year. Furthermore, we have data on all other outputs from the solid waste management sector, specifically its supply of recycled material $A_m$ for each material group $m$ and its residual service component $Y$. To simplify the calibration procedure, we endogenize a share parameter in the production structure to ensure that cost-price index for the waste treatment aggregate is one, i.e., $p_{zw} = 1$. Finally, we ascertain estimates of the marginal recycling quality in our baseline year, i.e., we have targets for $\partial A_m/\partial R_m$:
+\begin{align}
+    \frac{\partial A_m}{\partial R_m} = \underline{\alpha}_m + \left(\overline{\alpha}_m-\underline{\alpha}_m\right)\left(1-\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}\right).
+\end{align}
+The final parameters of the solid waste management firm that we need to identify are the technology parameters $\underline{\alpha}_m, \overline{\alpha}_m, \beta_m$ and the relative cost parameters $\gamma_m^d, \gamma_m^e, \gamma_m^r$ of the production technologies \eqref{eq:WTD:ZW}.
+
+Currently, we assume that we know $\beta_m>0$ and $\gamma_m^d$. Our default assumptions are $\beta_m = 1$ and $\gamma_m^d = \gamma_m^e$ (which is then solved for below). Note that we can combine equation \eqref{eq:WTD:Technology:A} and the derivative $\partial A_m/\partial R_m$ to identify $\underline{\alpha}_m$:
+\begin{align}
+    \underline{\alpha}_m = \frac{1+\beta_m-\left(R_m/\overline{R}_m\right)^{\beta}}{\left(R_m/\overline{R}_m\right)^{\beta_m}\beta_m}\left(\frac{\partial A_m}{\partial R_m}-\frac{A_m}{R_m}\frac{1-\left(R_m/\overline{R}_m\right)^{\beta_m}}{1-\frac{1}{1+\beta_m}\left(R_m/\overline{R}_m\right)^{\beta_m}}\right)
+\end{align}
+For our theory to be consistent, we require that $\underline{\alpha}\in[0,1]$. Given this, we have
+\begin{align}
+    \overline{\alpha}_m = \underline{\alpha}_m + \frac{A_m/R_m-\underline{\alpha}_m}{1-\left(R_m/\overline{R}_m\right)^{\beta_m}/(1+\beta_m)},
+\end{align}
+where we require that $\overline{\alpha}_m \in[\underline{\alpha}_m, 1]$. Given $\underline{\alpha}_m, \overline{\alpha}_m$, we solve \eqref{eq:WTD:opt:r} for the implied difference in cost parameters, i.e., $\gamma_m^r-\gamma_m^e$. Finally, equation \eqref{eq:WTD:opt:p} identifies levels of $\gamma_m^e, \gamma_m^r$. 
+
+\bigskip
+Formally, we calibrate the model by solving a constrained minimization problem: 
+% Specifically, we solve:
+\begin{align}
+  \min&\mbox{ }\sum_m\left(\mu_{m,\alpha}\left(\underline{\alpha}_m-\underline{\alpha}_m^T\right)^2+\mu_{m,\beta}\left(\beta_m-\beta_m^T\right)^2\right) \\
+  \text{s.t. }\underline{\alpha}_m^T &= \frac{1+\beta_m-\left(R_m/\overline{R}_m\right)^{\beta}}{\left(R_m/\overline{R}_m\right)^{\beta_m}\beta_m}\left(\frac{\partial A_m}{\partial R_m}-\frac{A_m}{R_m}\frac{1-\left(R_m/\overline{R}_m\right)^{\beta_m}}{1-\frac{1}{1+\beta_m}\left(R_m/\overline{R}_m\right)^{\beta_m}}\right) \nonumber\\ 
+  \overline{\alpha}_m &= \underline{\alpha}_m + \frac{A_m/R_m-\underline{\alpha}_m}{1-\left(R_m/\overline{R}_m\right)^{\beta_m}/(1+\beta_m)} \nonumber\\ 
+  \gamma_m^r &= \gamma_m^e +p_{m,R}^D\left(\overline{\alpha}_m- \left(R_m/\overline{R}_m\right)^{\beta}\left(\overline{\alpha}_m-\underline{\alpha}_m\right)\right)-\gamma_m^{we}p_{we}^D \nonumber\\ 
+   p_{W,m}^D &= \left(\gamma_{m}^d \frac{D_{m}}{W_m^T}+\gamma_{m}^e \frac{E_{m}}{W_{m}^{T}}+\gamma_{m}^r\frac{R_{m}}{W_{m}^{T}}\right) - p_{m,R}^D\frac{A_{m}}{W_{m}^{T}} - p_{we}^{D}\dfrac{\gamma_{m}^{we} E_{m}}{W_{m}^{T}} \nonumber\\
+   \underline{\alpha}_m &\in[0,1), \overline{\alpha}_m\leq 1, \beta_m\geq 0.\nonumber
+\end{align}
+Beyond relevant data on how waste is treated, this procedure requires setting values of weighting parameters $\mu_{m,\alpha}, \mu_{m,\beta}$, the target vector $\beta_m^T$, and the cost parameter $\gamma_m^d$. Our default parameters are $\mu_{m, \alpha} = 1$, $\mu_{m, \beta} = 1/100$, $\beta_m^T = 1$, and $\gamma_m^d = \gamma_m^e$. 
+
+We note that this ensures that we always get the target share $A_m/R_m$ exactly right (condition on $\overline{\alpha}_m$ ensures this). As long as $\underline{\alpha}_m \approx \underline{\alpha}_m^T$, the model similarly achieves the target level for $\partial A_m/\partial R_m$. We include this as a soft target because it is not always feasible for $\underline{\alpha}_m\in[0,1)$. In our baseline calibration, this is not a problem. We let $\mu_{m, \alpha}$ be orders of magnitude larger than $\mu_{m,\beta}$ to ensure that this target takes precedence over the more arbitrary $\beta_m$ target. We include the target for $\beta_m$ because, for most $m$, there is a non-empty region of $\beta_m$ where $\underline{\alpha}_m = \underline{\alpha}_m^T$ is feasible. In these instances, we need some criteria to identify what level of $\beta_m$ to use. The third condition on $\gamma_m^r$ ensures that the $R_m/\overline{R}_m$ choice is optimal given parameters. The fourth and fifth conditions identify cost levels for different treatment options $(\gamma_m^e, \gamma_m^r)$ given price data on the waste management cost index $p_{W,m}^D$.

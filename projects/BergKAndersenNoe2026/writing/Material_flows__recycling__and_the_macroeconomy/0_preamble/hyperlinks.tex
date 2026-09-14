@@ -1,0 +1,38 @@
+%%% PDF BOOKMARKS & HYPERLINKS
+\usepackage[
+  bookmarks, % create bookmarks
+  bookmarksopen=true, % unfold bookmatk tree in PDF viewer when document is opened
+  bookmarksopenlevel=1, % level of unfolding
+  bookmarksnumbered=true, % number bookmarks
+  pdfpagelabels=true, % set PDF page labels
+  plainpages=false, % forces arabic form of the page number
+  hyperfootnotes=true, % hyperlinks for footnotes
+  hyperindex=true, % make index page numbers into hyperlinks
+  linktoc=all, % add index text as part of the hyperlinks
+  % hidelinks % remove color and border from all types of links
+]{hyperref} % e.g.: see \href{http://ctan.org/pkg/hyperref}{link to documentation}
+
+% Define additional reference commands (similar to \eqref{} for equations)
+\newcommand{\Aref}[1]{\hyperref[#1]{Appendix~\ref{#1}}}
+\newcommand{\aref}[1]{\hyperref[#1]{appendix~\ref{#1}}}
+\newcommand{\Dref}[1]{\hyperref[#1]{Definition~\ref{#1}}}
+\newcommand{\dref}[1]{\hyperref[#1]{definition~\ref{#1}}}
+\newcommand{\Exref}[1]{\hyperref[#1]{Experiment~\ref{#1}}}
+\newcommand{\exref}[1]{\hyperref[#1]{experiment~\ref{#1}}}
+\newcommand{\Fref}[1]{\hyperref[#1]{Figure~\ref{#1}}}
+\newcommand{\fref}[1]{\hyperref[#1]{figure~\ref{#1}}}
+\newcommand{\Fnref}[1]{\hyperref[#1]{Footnote~\ref{#1}}}
+\newcommand{\fnref}[1]{\hyperref[#1]{footnote~\ref{#1}}}
+\newcommand{\Pref}[1]{\hyperref[#1]{Proposition~\ref{#1}}}
+\newcommand{\pref}[1]{\hyperref[#1]{proposition~\ref{#1}}}
+\newcommand{\Sref}[1]{\hyperref[#1]{Section~\ref{#1}}}
+\newcommand{\sref}[1]{\hyperref[#1]{section~\ref{#1}}}
+\newcommand{\Ssref}[1]{\hyperref[#1]{Subsection~\ref{#1}}}
+\newcommand{\ssref}[1]{\hyperref[#1]{subsection~\ref{#1}}}
+\newcommand{\Tref}[1]{\hyperref[#1]{Table~\ref{#1}}}
+\newcommand{\tref}[1]{\hyperref[#1]{table~\ref{#1}}}
+
+% Number any following equations, figures, and tables by its section
+% \renewcommand{\theequation}{\thesection.\arabic{equation}}
+% \renewcommand{\thefigure}{\thesection.\arabic{figure}}
+% \renewcommand{\thetable}{\thesection.\arabic{table}}

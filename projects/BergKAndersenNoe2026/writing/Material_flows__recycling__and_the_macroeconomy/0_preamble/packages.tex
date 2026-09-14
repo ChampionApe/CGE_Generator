@@ -1,0 +1,74 @@
+%%% FONT & LANGUAGE
+\usepackage[utf8]{inputenx} % Input encoding 'Latin 1' (ISO-8859-1)
+\usepackage{lmodern,textcomp} % latin modern recognizes euro symbol €
+\usepackage[T1]{fontenc} % encoding for special characters, e.g., ü and ñ
+\usepackage[english]{babel} % multilingual language support, e.g., add ',danish'
+
+%%% GRAPHICS
+\usepackage{adjustbox} % \adjustbox{valign=t}{\includegraphics[]{}} to align at top
+\usepackage{caption} % customize captions
+\usepackage{graphicx} % options for \includegraphics[width = 1.0\textwidth]{folder/file}
+% \usepackage[space]{grffile} % for file names with spaces
+% \usepackage{pdfpages} % include PDFs
+\usepackage{subcaption} % for subfigures
+\usepackage{tikz} % tikzpicture for graphical models
+  \def\vertshft{-.5} % default vertical shift macro for tikzpicture
+
+%%% MATH
+\usepackage{amsmath} % \align by &, \eqref, and other math enhancements
+\usepackage{amssymb} % extra math symbols and styles, e.g., \mathbb{} and \mathcal{}
+\usepackage{bm} % bold math symbols
+% \usepackage{cancel} % cross-out math https://tex.stackexchange.com/a/75530
+\DeclareMathOperator{\boundMath}{\text{int}} % math operator for ?
+  \newcommand{\bound}[2]{\boundMath_{[#1, #2]}} % math operator for ?
+\DeclareMathOperator{\intunity}{\text{int}_{[0,1]}} % math operator for ?
+
+%%% STRUCTURE
+\usepackage{float} % placing figures/tables https://tex.stackexchange.com/q/39017/195745
+  \floatplacement{figure}{htbp} % here, top, bottom, or separate page
+  \floatplacement{table}{htbp}  % here, top, bottom, or separate page
+\usepackage[section]{placeins} % floats before next section, \clearpage or \FloatBarrier
+  \let\oldsubsection\subsection % redefine subsection, adding a FloatBarrier before it
+  \renewcommand{\subsection}{\FloatBarrier\oldsubsection}
+  \let\oldsubsubsection\subsubsection % redefine subsubsection, adding a FloatBarrier
+  \renewcommand{\subsubsection}{\FloatBarrier\oldsubsubsection}
+\raggedbottom % prevents vertical stretching of pages if using \documentclass[twoside]
+
+%%% TABLES
+\usepackage{booktabs} % publication quality tables
+\usepackage{multirow} % lets tabular cells span multiple rows
+\usepackage{tabularx} % use 'X' for equal column width
+  \usepackage{array}
+  \newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{threeparttable} % embed notes or multiple tables
+
+%%% TEXT
+% \usepackage{blindtext} % text example
+\usepackage[shortlabels]{enumitem} % \begin{enumerate}[a)] or [(i)] for a) or (i)
+\usepackage{fancyvrb} % verbatim-style text, e.g., \Verb"code"
+\usepackage[normalem]{ulem} % underline \uline{} or strike out \sout{}
+% \usepackage[super]{nth} % superscript ordinal numbers \nth{1}, \nth{2} for 1st, 2nd
+\usepackage{setspace}\setstretch{1.5} % line spacing
+\usepackage{xcolor} % more color options
+  % \definecolor[named]{darkgreen}{HTML}{008000}
+
+%%% THEOREMS
+\usepackage{amsthm} % environment for proofs, theorems, etc.
+  \newtheorem{proposition}{Proposition} % new local environments without a header
+  \newtheoremstyle{header} % set theorem style for new local environments with a header
+    {3pt} % vertical space before environment; default: {3pt}
+    {3pt} % vertical space after environment; default: {3pt}
+    {\itshape} % body font; default: \itshape
+    {} % no indent for first line of the body; default: {}
+    {\bfseries} % bold theorem head font; default: {\bfseries}
+    {} % no punctuation after theorem head; default: {.}
+    {\newline} % line break after theorem head; default: {}
+    {\thmname{#1 }\thmnumber{#2: }\thmnote{#3}} % theorem head specification
+  \theoremstyle{header} % apply new theorem style to subsequent local environments
+  \newtheorem{definition}{Definition} % new local environments with a header
+  \newtheorem{experiment}{Experiment} % new local environments with a header
+% \usepackage{apptools} % customize appendices, e.g., number theorems by section:
+  % \AtAppendix{\counterwithin{proposition}{section}}
+
+% Style of \smalltitle{} (bold text without linebreak before the rest of the paragraph)
+\newcommand{\smalltitle}[1]{\bigskip\noindent\textbf{#1.}$\mbox{ }\mbox{ }$}

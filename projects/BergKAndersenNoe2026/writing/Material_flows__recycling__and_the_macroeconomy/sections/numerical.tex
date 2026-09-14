@@ -1,0 +1,259 @@
+\section{Numerical model}
+\label{s:CGE}
+To carry out the numerical analysis, we develop a general equilibrium model that explicitly distinguishes between materials and other goods. The model also tracks waste materials from generation, through treatment, and back into the economy again as recycled or repurposed materials. Here, the solid waste management sector plays a crucial role, so we model this sector in detail.
+
+The following is a high-level introduction to the model that only zooms in on key innovations relevant for our analysis. A more comprehensive documentation of the open source model is available online.\footnote{
+  Model documentation and interactive notebooks available at: \href{https://sites.google.com/view/hrdaise/mee}{sites.google.com/view/hrdaise/mee}
+  \label{fn:CGE:notebooks}
+}
+
+\subsection{Overview of numerical model}
+\label{s:CGE:overview}
+The model is a dynamic, multisector, deterministic general equilibrium model with perfect foresight. For notational convenience, we ignore time and sector indices in the following, whenever possible. The economy consists of domestic production firms and consumers, foreign firms and consumers, an investment sector that produces durables, a government that collects taxes and produces government services, and a solid waste management sector. Waste materials are generated as a by-product of domestic production and consumption. The model distinguishes between materials measured in mass units and other goods and services. It further distinguishes between virgin and recycled materials, with the latter being outputs from recycling processes.
+
+Households behave as \emph{Ramsey agents} with constant relative risk aversion preferences over a leisure-adjusted consumption aggregate a la \citet{Greenwood1988} that maximize discounted lifetime utility by choosing consumption streams and labor supply. The aggregate consumption component is a generally nested function of outputs from domestic and foreign firms. 
+
+The government produces government services, levies taxes on firms and households, and manages a government budget. The baseline implementation uses a balanced budget assumption with a constant growth-adjusted production of government services over time. The budget is generally balanced by adjusting \emph{lump-sum taxes} on households appropriately. 
+
+\subsection{Production firms}
+\label{s:CGE:production}
+A representative firm in each sector maximizes the fundamental value of the firm, defined as the discounted flow of dividends. Firms are subject to various types of regulation including lump-sum taxes as well as \emph{ad valorem taxes} on inputs, outputs, and waste generation. We assume that firms operate under \emph{monopolistic competition} and set prices as a \emph{markup} over marginal costs. The markup is calibrated to match observed profits in a baseline year.
+
+Production firms rely on a combination of durables, labor, energy, materials, and other goods and services. Given our focus, we distinguish raw materials (metal, plastic, etc.) from other intermediate goods and services (henceforth 'services'). \Sref{s:data:PSUTs} elaborates on our identification of materials. The firm produces a sector-specific service and a vector of virgin and recycled materials. As an example, the paper sector produces final goods like diapers, raw materials like pulp, and recyclable paper waste materials. Production technology  relies on a combination of material inputs, services provided by other sectors, labor, energy, and durables. The production structure is illustrated in figures \ref{fig:CGE:nestY} and \ref{fig:CGE:nestZYM}. 
+
+Inputs are combined using nested CES production functions to produce a single production aggregate $Z$. This aggregate is then transformed into the sector-specific service $Y$ and the vector of virgin materials $Y_{m,V}^D$,\footnote{
+  The subscript $V$ indicates that this is a virgin material (as opposed to a recycled material $R$), while the superscript $D$ indicates that it is provided by a domestic firm (as opposed to a foreign firm $F$).
+}
+indexed by material groups $m$, assuming a \emph{constant elasticity of transformation} (CET) function:
+\begin{align}\label{eq:CGE:CET}
+    Z = \left(\left(\mu_{z,y}\right)^{\frac{1}{\eta_z}}\left(Y\right)^{\frac{\eta_z-1}{\eta_z}}+\sum_m \left(\mu_{z,m}\right)^{\frac{1}{\eta_z}}\left(Y_{m,V}^D\right)^{\frac{\eta_z-1}{\eta_z}}\right)^{\frac{\eta_z}{\eta_z-1}},
+\end{align}
+where $\eta_z<0$ is the elasticity of transformation and $\mu_{z,y}, \mu_{z,m}\geq0$ are share parameters.
+In the limiting case $\eta_z \rightarrow 0$, the CET function converges to a simple \emph{Leontief production function} with fixed output shares.
+
+\begin{figure}
+    \centering
+    \caption{Production structure for the production aggregate $Z$}
+    \label{fig:CGE:nestY}
+    \input{1_figures/CGE_productionNestY}
+    % \caption*{
+    %   Note: Inputs are combined via CES production functions. The production aggregate $Z$ is produced from a service-material aggregate ($Z^{YM}$), and the primary production factors building capital ($K^B$), labor ($L$), machine capital ($K^M$), foreign (superscript $F$) or domestic (superscript $D$) energy services. Energy services are provided either by waste incineration plants ($E^F_W$ and $E^D_W$) or by the remaining part of the energy sector ($E^F$ and $E^D$). Capital is produced by accumulating investment goods ($I^B$ and $I^M$). The production aggregate can be split into regular services ($Y$) or virgin materials ($Y^D_{m,V}$).
+    % }
+\end{figure}
+
+\Fref{fig:CGE:nestY} shows that the production aggregate $Z$ consists of a service and materials aggregate $Z^{YM}$ and a capital, energy, and labor aggregate $Z^{KELB}$. The $Z^{KELB}$ aggregate sequentially splits out building capital $K^B$, labor input $L$, machine capital $K^M$, energy services from waste incineration $Z^{WE}$, and other energy service inputs $Z^{E}$. Both energy services can be provided by domestic and foreign firms. All solid lines in the nesting tree indicate that aggregates $Z^x$ are produced in a CES-like manner. For instance, the aggregate $Z^E$ is given by
+\begin{align}
+    \label{eq:CGE:CES}
+    Z^E = \left(
+      \left(\mu_{ze,d}\right)^{\frac{1}{\sigma_{ze}}}\left(E^D\right)^{\frac{\sigma_{ze}-1}{\sigma_{ze}}}
+      +\left(\mu_{ze,f}\right)^{\frac{1}{\sigma_{ze}}}\left(E^F\right)^{\frac{\sigma_{ze}-1}{\sigma_{ze}}}
+    \right)^{\frac{\sigma_{ze}}{\sigma_{ze}-1}},
+\end{align}
+where $E^D$ and $E^F$ are domestic and foreign (non-waste) energy inputs, $\sigma_{ze} >0$ is the elasticity of substitution, and $\mu_{ze,d},\mu_{ze,f}\geq0$ are share parameters.
+
+The dashed lines of \fref{fig:CGE:nestY} indicate that capital, in the form of durable stocks $K^B$ and $K^M$, depends on accumulation of the corresponding investment goods $I^B$ and $I^M$. This accumulation of durables is subject to conventional quadratic installation costs, implying gradual and costly capital adjustments to shocks.
+
+% \FloatBarrier % outcomment to force placement of fig:CGE:nestY before the following text
+
+\Fref{fig:CGE:nestZYM} elaborates on the service-material nest. The left branch shows the service aggregate $Z^Y$ that consists of service aggregates $Z_i^Y$ from each sector $i$, which again are CES aggregates of domestic and foreign services $(Y_i^D,Y_i^F)$. The right branch shows how the materials aggregate $Z^M$ sequentially aggregates material groups $m$, sources ($V,R$), and origins ($D,F$).
+
+\begin{figure}
+    \centering
+    \caption{Production nest for materials}
+    \label{fig:CGE:nestZYM}
+    \input{1_figures/CGE_productionNestZYM}
+\end{figure}
+
+Depending on the elasticities of substitution, this nesting structure allows different substitution patterns between services and materials, between different groups of materials, as well as imperfect substitution between recycled and virgin materials. Importantly, material inputs in the bottom nest (e.g., $Y^D_{m,V}$) are measured in mass units (kilotonne), while variables further up the nest (e.g., $Z^M_m$) do not have a mass unit interpretation due to the CES structure. A relative price between virgin and recycled materials of $x$ implies that (at the margin) it takes $x$ units of recycled materials to create the same material service value as one unit of virgin materials. Yet, the material service might be inherently different. A manufacturer might use high-quality recycled plastic instead of virgin plastic to produce plastic bottles. But, it could also be that instead of producing plastic bottles using virgin plastic, the manufacturer produces garden furniture using low-quality recycled plastic. This explains why the relative price of virgin and recycled plastic might be substantially different from one. 
+
+\subsubsection{Waste generation and internal recycling}
+\label{s:CGE:wasteGeneration}
+Firms generate waste proportional to their demand for inputs. Letting $q_n$ denote the demand for input $n$ and $\mu_{n,m}^{WG}$ the waste generating intensity, a firm then generates waste according to
+\begin{align}\label{eq:WGD:WG}
+    W_m^G = \sum_n \mu_{n,m}^{WG} q_{n},
+\end{align}
+where $W_m^G$ is the waste mass of material group $m$. 
+
+A share of this waste $\kappa_m$ is recycled internally (processed by the firm and sold directly on the market for recyclable materials) with efficiency $\xi_m\in[0,1)$ and results in recycled materials $Y_{m,R}^D$ specified as\footnote{
+  We do not have data on the costs related to internal recycling. Thus, it currently depends on exogenous parameters on share $\kappa_m$ and efficiency $\xi_m$. However, the parameter size of the internal recycling efficiency has limited effect on our results (\sref{s:results}), as we show in \tref{table:robust_IRE} of \aref{a:robust:treatment_generation}.
+}
+\begin{align}\label{eq:WGD:YR}
+    Y_{m,R}^D = \xi_m \kappa_m W_m^G.
+\end{align}
+The total waste mass that requires external treatment is then given by
+\begin{align}\label{eq:WGD:W}
+    W_m = \left(1 - \xi_m \kappa_m\right) W_m^G.
+\end{align}
+A share of the waste for external treatment is treated domestically, $\epsilon_m^D\in[0,1]$, while the rest is exported to foreign solid waste management firms. As we show below, solid waste management firms treat waste differently for each material group, but do not distinguish between the sectors that generate the waste. However, the monetary input-output data does not ensure that the solid waste management firm charges identical prices per kilotonne of waste across sectors.
+
+To square this, we assume that firms demand waste treatment services for primary waste $W_m$ for each material group $m$ and an additional sector-specific waste management service from solid waste management firms. This sector-specific service can, for instance, reflect heterogeneous transportation costs due to proximity and waste volumes. The required sector-specific domestic and foreign waste management services are given by
+\begin{align}
+    Y_W^D = \mu_W^D\sum_m \epsilon_m^D W_m \quad \text{and} \quad Y_W^F = \mu_W^F\sum_m (1-\epsilon_m^D) W_m,
+\end{align}
+where $\mu_W^D$ and $\mu_W^F$ are calibration parameters included to identify the heterogeneity in costs across sectors. 
+
+For a production firm, the total cost of external waste management $C_W$ consists of sector-specific waste management service charges plus domestic and foreign material-specific treatment fees:
+\begin{align*}
+    C_W =& p_W^D Y_W^D + p_W^F Y_W^F + \sum_m\left(p_{W,m}^D \epsilon_m^D W_m + p_{W,m}^F (1-\epsilon_m^D)W_m\right),
+\end{align*}
+where $p_{W,m}^D$ and $p_{W,m}^F$ are material-specific treatment fees for domestic and foreign solid waste management firms. The marginal cost of external waste management of one kilotonne of waste mass of material group $m$ is then given by
+\begin{align*}
+    p_m^{W,ext} = \epsilon_m^D\left(\mu_W^Dp_W^D+p_{W,m}^D\right)+(1-\epsilon_m^D)\left(\mu_W^Fp_W^F+p_{W,m}^F\right).
+\end{align*}
+The marginal net costs related to waste generation from input $q_n$ is then given by
+\begin{align}\label{eq:WGD:pWn}
+    p_n^W = \sum_m\mu_{n,m}^{WG} \left[\left(1-\xi_m\kappa_m\right)p_m^{W,ext}-\xi_m\kappa_mp_{m,R}^D\right].
+\end{align}
+The first term in the square bracket captures the costs of external waste management by domestic and foreign solid waste management firms. The second term captures the revenue from internal recycling.
+
+\subsection{Solid waste management firms}
+\label{s:CGE:SWM}
+The solid waste management sector receives a share of the waste generated by domestic sectors and households, in addition to all imported waste materials $(W_m^{im})$. The total waste mass of material group $m$ that is treated domestically is given by
+\begin{align}\label{eq:WTD:total}
+    W_m^T = W_m^{im} + \sum_i \epsilon_{i,m}^DW_{i,m}.
+\end{align}
+While the materials index $m$ is used to indicate different material groups, there may still be significant heterogeneity within each fraction. We deal with this in two steps. First, we distinguish between recyclable $(\overline{R}_m)$ and non-recyclable waste materials $(\underline{D}_m)$. Second, for the recyclable waste material, we assume that there is heterogeneity in recycling quality, implying a decreasing productivity of recycling. 
+
+The solid waste management firm can treat the waste in three ways: use it as landfill $(D_m)$, incinerate it for energy purposes $(E_m)$, or recycle it $(R_m)$. This implies the following waste mass balance:
+\begin{align}\label{eq:WTD:WasteBalance}
+    W_m^T &= D_m+E_m+R_m.
+\end{align}
+An exogenous share $\underline{d}_m$ of the waste can only go to landfill, implying that
+\begin{align}
+    \underline{D}_m = \underline{d}_m W_m^T \quad \text{and} \quad  \overline{R}_m = (1-\underline{d}_m) W_m^T.
+\end{align}
+
+\subsubsection{Production of waste management services}
+\label{s:CGE:SWM:Services}
+The solid waste management firm collects primary waste and re-purposes this for either landfill, energy, or recycling. The different services are produced using an aggregate $Z$, following the general production structure, cf. figures \ref{fig:CGE:nestY} and \ref{fig:CGE:nestZYM}. Whereas production firms transform the production aggregate into a service and a vector of virgin materials following a CET technology, solid waste management firms can use the aggregate to produce the sector-specific waste management service $Y$\footnote{
+  Recall that this synthetic waste management service is used to model heterogeneity in waste management costs across sectors.
+} and a waste treatment aggregate $Z^W$, cf. \fref{fig:CGE:wasteNest}.
+This waste treatment aggregate is a weighted sum over the three different treatments:
+\begin{align}\label{eq:WTD:ZW}
+    Z^W = \sum_m\left(\gamma_m^d D_m+\gamma_m^e E_m+\gamma_m^r R_m\right),
+\end{align}
+where $\gamma_m^d$, $\gamma_m^e$, and $ \gamma_m^r$ measure relative productivity of transforming the aggregate $Z^W$ into the three waste treatment services.
+
+\begin{figure}
+    \centering
+    \caption{Production structure for waste management}
+    \label{fig:CGE:wasteNest}
+    \input{1_figures/CGE_wasteTreatNest}
+\end{figure}
+
+\subsubsection{Waste incineration and recycling technology}
+\label{s:CGE:SWM:Technology}
+Waste materials may have different energy potential $\gamma_m^{we}$, such that production of energy from waste incineration is given by 
+\begin{align}\label{eq:WTD:Technology:WE}
+    E_W^D = \sum_m \gamma_m^{we} E_m
+\end{align}
+where the superscript $D$ indicates that this is the domestic production of energy from waste incineration. 
+
+We assume the following recycling function:
+\begin{align}\label{eq:WTD:Technology:A}
+    A_m &= \left[\underline{\alpha}_m+\left(\overline{\alpha}_m-\underline{\alpha}_m\right)\left(1-\frac{1}{1+\beta_m}\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}\right)\right] R_m,\\
+    \label{eq:WTD:Technology:Q}
+    Q_m &=  R_m-A_m,
+\end{align}
+where $A_m$ is the supply of recycled materials measured in tonnes, $Q_m$ is a residual output of emissions (that may or may not be taxed) also measured in tonnes, and $0\leq \underline{\alpha}_m\leq \overline{\alpha}_m \leq 1$, $\beta_m\geq 0$ are technical parameters determining the shape of the recycling function. 
+
+
+The recycling function belongs to a useful class of functions that is monotonic, mass preserving, and features a constant distribution of recycling quality (see \dref{def:WTD:CDQ_UMTCR} in \aref{a:recycling}). The profit maximizing recycling can be written in a closed form of $\zeta_m$, such that:\footnote{
+  This assumes that depositing as landfill is only a last resort and that $\zeta_m \in[\underline{\alpha}_m, \overline{\alpha}_m]$. \Aref{a:recycling} shows how to deal with endogenous $D_m$ and boundary conditions.
+}
+\begin{align}\label{eq:WTD:opt:r}
+    R_m &= \left(\frac{\overline{\alpha}_m-\zeta_m}{\overline{\alpha}_m-\underline{\alpha}_m}\right)^{\frac{1}{\beta_m}} \overline{R}_m, \qquad \zeta_m \equiv  \frac{\left(\gamma_m^r-\gamma_m^e\right)p_{zw}+\gamma_m^{we}p_{we}^{D}}{p_{m,R}^{D}},
+\end{align}
+where $p_{zw}$ is the CES cost index on the waste treatment aggregate $Z^W$, $p_{we}^D$ is the price of waste energy $E_W^D$, and $p_{m,R}^D$ is the price on the recycled material output. The auxiliary variable $\zeta_m$ captures the relative profitability of waste incineration relative to recycling. \Fref{fig:RecyclingTech} illustrates the effect of the three parameters by plotting the recycling intensity and the marginal recycling intensity as a function of the share of waste going to recycling ($r \equiv R/\overline{R}$): panel (a) shows how $\underline{\alpha}$ and $\overline{\alpha}$ determine the bounds on the marginal intensity. Panel (b) shows how $\beta$ determines the curvature of the recycling function: a low value of $\beta$ implies that the marginal intensity decreases rapidly around $r=0$.
+
+
+\begin{figure}
+    \centering
+    \caption{Recycling technology and key parameters}
+    \label{fig:RecyclingTech}
+    \begin{subfigure}{\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/TechFuncOfAlpha.pdf}
+    \caption{The effect of $\underline{\alpha}$, $\overline{\alpha}$ (given $\beta = 2$)}
+    \end{subfigure}
+    \begin{subfigure}{\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/TechFuncOfBeta.pdf}
+    \caption{The effect of $\beta$ (given $\underline{\alpha} = 0, \overline{\alpha} = 1)$}
+    \end{subfigure}
+\end{figure}
+
+
+% \Fref{fig:WasteManagement:FuncOfPM} illustrates how optimal recycling depends on the price of the final recycled product, $p_m$, assuming that landfill is never optimal for recyclable waste. Below a certain threshold, it is optimal to use all waste materials for energy purposes. As recycling becomes more cost effective, the share of waste going to recycling ($r$) increases and the average recycling quality $(a)$ decreases; The total output of recycled materials $(A/W)$ increase. 
+
+% \begin{figure}
+%     \centering
+%     \caption{Recycling as a function of price on recycled materials}
+%     \label{fig:WasteManagement:FuncOfPM}
+%     \begin{threeparttable}
+%     \includegraphics[width=\linewidth]{1_figures/TechFuncOfPm.pdf}
+%     \begin{tablenotes}\centering
+%         \item \footnotesize The plot assumes technical parameters $\underline{\alpha} = 0, \overline{\alpha}= 1$ and assumes $p_{zw}(\gamma^r-\gamma^e)+\gamma^{we}p^{D}_{we} = 2$
+%     \end{tablenotes}
+%     \end{threeparttable}
+% \end{figure}
+
+% With a high value of $\beta$, the marginal recycling quality remains high as $r$ increases. Thus, the optimal recycling rate ($r$) increases fast in this case and the output of recycled materials is larger. 
+
+Finally, the price for waste treatment of material group $m$ is given by the difference in average costs of treating one tonne of waste net of revenues from recycled outputs and energy from waste incineration:
+\begin{align}\label{eq:WTD:opt:p}
+    p_{W,m}^D &= p_{zw} \left(\gamma_m^d \frac{D_m}{W_m^T}+\gamma_m^e \frac{E_m}{W_m^{T}}+\gamma_m^r\frac{R_m}{W_m^{T}}\right) - p_{m,R}^D\frac{A_m}{W_m^{T}} - p_{we}^{D}\dfrac{\gamma_m^{we} E_m}{W_m^{T}}.
+\end{align}
+
+
+
+\subsection{Calibration}
+\label{s:CGE:calibration}
+The model is calibrated using regular input-output tables for the Danish economy, material flow accounts, and price estimates of recycled and virgin materials (see \sref{s:data}). Our calibration approach distinguishes itself in three major ways: we adjust the conventional input-output data to allow each sector to produce multiple outputs, we include waste generation and internal recycling in households' and sectors' optimization problems, and the solid waste management sector is calibrated to match average and marginal recycling rates of the simulation outputs from an advanced engineering model.\footnote{
+  The LCA model EASETECH \citep[e.g.,][]{Lodato2020,DREAM2024}.\label{fn:CGE:EASETECH}
+}
+
+
+\subsubsection{Allowing for multiple outputs per sector}
+\label{s:CGE:calibration:production}
+Material flow data measure how many kilotonnes of virgin and recycled materials are supplied and used by each sector (see \sref{s:data:PSUTs}). Together with estimated material prices (see \sref{s:data:prices}), these data enable us to compute the value of the traded materials. Conventional input-output data provide, among other things, an estimate of the value of inputs and outputs from sectors. In a conventional macroeconomic model, each sector produces a single output that is specific to that sector. The value of inputs from sector $j$ to sector $i$ then simply represents demand for this specific good $j$. 
+
+In the material flow data, however, materials are not supplied by unique sectors. As we only identify the total supply and use of materials for each sector and not the flow between sectors, we cannot say with certainty whether the inputs from sector $j$ to sector $i$ are primarily materials or the $j$-specific good. We deal with this by creating a synthetic input-output table for each material group, by virgin and recycled materials, based on trade patterns in the original input-output data and supply and demand shares for the respective material groups by source.\footnote{
+  We create the set of synthetic input-output tables as a constrained optimization problem to ensure feasibility and that total supply and demand flows from the original input-output data do not change. The algorithm is straightforward and part of the open-source package, applied in the data notebook here:  \href{https://github.com/ChampionApe/CGE_Generator/blob/main/projects/BergKAndersenNoe2026/1_Data.ipynb}{github.com/ChampionApe/CGE\_Generator/blob/main/projects/BergKAndersenNoe2026/1\_Data.ipynb}\label{fn:CGE:data:notebook}
+}
+
+Given the set of input-output tables, the actual calibration procedure mostly follows conventional practices: share parameters are adjusted to ensure that each sector's demand (supply) for an input (output) coincides with the value observed in the input-output data.
+
+
+\subsubsection{Waste generation and internal recycling}
+\label{s:CGE:calibration:wasteGeneration}
+From material flow data, we identify waste generation for each production sector and the household sector for each material group that is subsequently treated externally at a waste treatment plant. In addition, we know the production of recycled materials by each sector in the different material groups. However, we do not have data on how efficient waste is treated internally. In lack of any identifying data, we assume the internal recycling efficiency $\xi_m$ is 10 percentage points lower than the rate in the solid waste management sector for each material group $m$. Since internal recycling occurs mechanically, our choice of $\xi_m$ is not essential for the behavior of the firm.
+
+Technically, material flow data identifies the supply of recycled materials $Y_{m,R}^D$ and the waste for external treatment $W_m$. Given these and an assumed internal recycling efficiency $\xi_m$, we can back out the implied level of total waste generation $W_m^G$, and the share of waste that is treated internally $\kappa_m$, from equations \eqref{eq:WGD:YR}--\eqref{eq:WGD:W}.
+
+We calibrate waste generating intensities for firms and households to match the total waste generated in each sector and for each material group $m$. As we do not have data on variation in waste generating intensities for different inputs, we assume that waste belonging to each material group is predominantly generated by inputs of the same material group. For example, paper waste is primarily generated by a firm's use of paper inputs. If a sector's waste generation $W_m^G$ exceeds its volume of inputs of material group $m$, we maintain material balance by allowing other inputs to also generate waste $W_m^G$, reflecting that the material $m$ can also be embodied in intermediate goods.\footnote{
+  Technically, we start by assigning a waste generating intensity of 1 to the corresponding input material. If this exceeds the total recorded waste generated by the sector, we adjust the coefficient down appropriately. If this is below the recorded waste generated by the sector, we adjust the waste generating intensity of all other inputs (except durables, labor, energy, and waste management services) uniformly to target the total level of generated waste.
+}
+
+
+\subsubsection{The solid waste management sector}
+\label{s:CGE:calibration:SWM}
+From material flow data, we can identify waste generated domestically, waste imports, and the share of domestic waste that goes to exports. Similarly, beyond the aggregate flows, we can observe the share of domestically treated waste that is deposited as landfill, used for waste incineration, and recycled, respectively. Thus, we can identify waste inputs and the full vector of treatments in the baseline year. We currently assume that the observed level of waste going to landfill is the technical lower bound $\underline{D}_m = D_m$, and we fix this throughout the analysis. This reflects current European regulation, emphasizing that landfill should only be used as a last resort when every other option is exhausted, in accordance with the waste hierarchy \citep{EP2025}.
+
+
+On the output side, the solid waste management sector produces an energy output from its waste incineration, a vector of recycled materials, and a waste management service included to capture heterogeneity in waste management costs across sectors. With the set of synthetic input-output datasets for each material group, we have data on all outputs from the treatment process as well.\footnote{
+  We use particularly detailed national accounts data to split out the value of waste incineration and define the waste management service output as residual value.
+}
+To identify treatment costs $p_{W,m}^D$, we include a price vector for treatment of different waste materials \citep{KK2024}.
+
+As a final set of targets for our calibration, we use estimates on the recycling possibility frontier from the Danish GreenREFORM model,\footnote{
+  A more complex model by the DREAM Group with over 50 sectors \citep[see][]{Kirk2024}.
+  \label{fn:CGE:GreenREFORM}
+}
+which are based on an advanced engineering model (see \fnref{fn:CGE:EASETECH}). Specifically, we target the marginal recycling productivities in our baseline year, such that we have targets for $\partial A_m/\partial R_m$.
+
+We can now calibrate technical parameters in the recycling functions given the data on waste inputs, the split into treatments, the vector of outputs, and the marginal recycling quality.\footnote{
+  \Aref{a:calibration} elaborates on calibration of parameter values for waste generation (\aref{a:calibration:wasteGeneration}) and treatment (\aref{a:calibration:SWM}).
+}
+First, we normalize prices without explicit estimates to one, allowing us to identify the marginal productivity in waste incineration, i.e., $\gamma_m^{we}$ from \eqref{eq:WTD:Technology:WE}.
+Second, we assume a value of $\beta_m = 1$ and use the targets for average recycling productivity ($A_m/R_m$) and marginal recycling productivity ($\partial A_m/\partial R_m$) to identify the technical parameters $\underline{\alpha}_m, \overline{\alpha}_m$. Given this, we can finally use the observed recycling rates ($R_m/\overline{R}_m$) and the price index for waste treatment to identify cost parameters $\gamma_m^e,\gamma_m^r$.
+
+Robustness analyses in \aref{a:robust} confirm that our results in \sref{s:results} are not driven by any of our assumptions regarding internal recycling efficiency, waste generating intensities, or technical parameters in the recycling function.

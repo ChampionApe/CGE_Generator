@@ -1,0 +1,37 @@
+\documentclass[12pt,a4paper,twoside]{article}
+\input{0_preamble/packages}
+\input{0_preamble/citations}
+\input{0_preamble/hyperlinks}
+\input{0_preamble/layout}
+\input{0_preamble/notes}
+\input{0_preamble/ref_commands}
+
+%---------------------------------------------------------------
+%-------- TITLE PAGE AND TABLE OF CONTENTS ---------------------
+%---------------------------------------------------------------
+\input{sections/title_page}
+\begin{document}
+
+\section{Computing prices of virgin and waste materials}
+We consider two material types: virgin and waste materials. Virgin materials are newly extracted natural resources and intermediate goods. Waste materials stem from the recycling of byproducts from consumption and production which may substitute virgin materials in production. We index these material types by $m$. The materials belong to a product type like metals, wood, glass and paper. The product type is indexed by $a$. Each product, indexed $h$, appears in only one product-material pair like virgin metals or paper waste. The set of products contained in this pair is denoted $H_{a,m}$.\par
+%
+We use Danish trade data to compute the price of material type $m$ of product type $a$. The trade statistics provide mass and value data for each product. These data are utilized to compute the price per mass unit for all product-material pair.\par
+%
+We present two methods for computing the price of the product-material pair $(a,m)$, denoted $p_{a,m}$. Firstly, one may compute the price directly from trade data using the formula
+%
+\begin{align*}
+    p_{a,m} = \frac{\sum_{h \in H_{a,m}} \left( v^{\text{im}}_h+v^{\text{ex}}_h\right)}{\sum_{h \in H_{a,m}} \left( q^{\text{im}}_h+q^{\text{ex}}_h\right)},
+\end{align*}
+%
+where $v^{\text{im}}_h$ and $v^{\text{ex}}_h$ are the import and export values of product $h$, and $q^{\text{im}}_h$ and $q^{\text{ex}}_h$ are the import and export masses of product $h$.\par
+%
+A potential problem with this method is that products are weighted by their trade volume rather than their importance for the domestic production. The risk is that products mainly supplied by domestic firms have too little effect on the computed price.\par
+%
+An alternative is to use supply weights:
+\begin{align*}
+    p_{a,m} = \frac{\sum_{h \in H_{a,m}} \mu_h \left( v^{\text{im}}_h+v^{\text{ex}}_h\right)}{\sum_{h \in H_{a,m}} \mu_h \left( q^{\text{im}}_h+q^{\text{ex}}_h\right)},
+\end{align*}
+%
+where the supply weight $\mu_h$ is the mass share of product $h$ in the product-material pair $(a,m)$. In particular, $\mu_h$ is computed from the supply of product $h$ (in mass units) from the material flow account divided by the supply of product-material pair $(a,m)$ (in mass units). 
+
+\end{document}

@@ -1,0 +1,27 @@
+%%% CITATIONS
+\usepackage[
+  style=authoryear-comp, % compact variant of authoryear style
+  natbib=true, % natbib commands gking.harvard.edu/files/natnotes2.pdf
+  sorting=nyt, % sort bibliography by name, year, title
+  maxbibnames=10, % threshold for truncating in bibliography
+  maxcitenames=2, % threshold for truncating in citations
+  date=year, % format of printed date in bibliography
+  isbn=false % whether isbn/issn/isrn are printed
+]{biblatex} % see package documentation, "3. User Guide": ctan.org/pkg/BibLaTeX
+
+% Suppress pages when printing the bibliography
+\renewbibmacro*{note+pages}{
+  \printfield{note}
+  \newunit
+}
+
+%%% QUOTES
+\usepackage{csquotes} % e.g.:
+  % \begin{quote}
+  %     \enquote{\textit{You know nothing, Jon Snow}}\\
+  %     \null\hfill - Ygritte
+  % \end{quote}
+  % or inline as \blockquote[\cite{citationKey}]{quote}
+
+% Load bibliography of current project (Better BibTeX export from Zotero via GitHub)
+\addbibresource{bibliography_CE.bib}

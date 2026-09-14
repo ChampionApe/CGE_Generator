@@ -1,0 +1,71 @@
+\section{Relative policy targets}
+\label{a:SMU}
+The results in \sref{s:results} also lead to a general warning concerning circular economy policy targets. As an example, the EU aims to double its so-called \emph{circular material use} (CMU) rate from 2020 to 2030 \citep{EC2020}. The CMU rate essentially measures recycled material use as a share of total material use. We provide policy experiments (e.g., \ref{s:results:technology:IRRall}, improvement of internal recycling efficiency) showing that such relative measures can improve, while the economy becomes more dependent on primary materials. This highlights the need to rethink how we measure progress toward a more circular economy.
+
+To illustrates the potential issue of relative policy targets, we first propose an applicable metric, a \emph{secondary material use} (SMU) rate in \aref{a:SMU:data} that we employ in \aref{a:SMU:results} to analyze how this new SMU rate is affected by each of our 7 policy experiments.
+
+\subsection{Secondary material use rate}
+\label{a:SMU:data}
+EU's CMU rate \citep[also known as \emph{circularity rate,}][]{Eurostat2024}
+\begin{align*}
+  CMU = \frac{U}{M}
+\end{align*}
+presents itself as a measure of \blockquote[{\cite[p. 10]{Eurostat2018}}]{circular use of materials as a share of the overall material use}. However, when developing the first \emph{circular economy monitoring framework} \citep[CEMF,][]{EC2015}, data limitations meant a pragmatic specification as:
+\begin{align*}
+  CMU = \frac{RCV\_R + EXP_w - IMP_w}{DMC + RCV\_R + EXP_w - IMP_w}
+\end{align*}
+where a country's contribution to global circular use of materials ($U$) is approximated as waste collected for recovery in domestic SWM ($RCV\_R$) plus net exports of waste bound for recovery in foreign SWM ($EXP_w - IMP_w$).\footnote{
+  $RCV\_R$ excludes energy recovery or backfilling. The motivation for using waste collected as a proxy for $U$ is to credit \blockquote[{\cite[p. 6]{Eurostat2018}}]{the country's effort to gather waste bound for recovery which indirectly contributes to the worldwide supply of secondary materials and hence avoidance of primary material extractions}.
+}
+Likewise, EU uses \emph{domestic material consumption} ($DMC$) as a proxy for global material footprint of final consumption by domestic households ($M$).\footnote{
+  $DMC$, defined as domestic raw material extraction plus net imports of all physical materials (including final goods) had a trend similar to that of \emph{Raw Material Consumption} (RMC) for EU as a whole, which would have been used instead if it was estimated for all EU countries \cite[p. 10]{Eurostat2018}.
+}
+
+In the revised CEMF \citep{EC2023}, the CMU rate remains the only indicator for overall use of secondary raw materials.
+However, a limited focus on increasing domestic collection of primary waste bound for recovery in domestic and foreign SWM (external recycling) ignores an entire branch of the circular economy by not accounting for recovery of scrap by production firms (internal recycling).
+
+Though the CMU rate was developed as an indicator for \blockquote[{\cite[p. 21]{EC2015}}]{the use of recycled materials in products}, we argue that this goal is better captured by a focus on domestic use of recycled materials $R^D$, since this includes internal recycling and does not rely on the assumption that exports of primary waste will actually replace raw material extraction—not just end up as landfill in foreign countries with less strict SWM regulation.
+
+As a direct counterpart to CMU, we also introduce a relative measure for the \emph{secondary material use} (SMU) rate, defined as the mass share of recycled materials $R^D$ in domestic material use $M^D$:
+\begin{align}\label{eq:SMU}
+  SMU = \frac{R^D}{M^D} = \frac{R^D}{V^D+R^D}
+\end{align}
+
+Focusing on material inputs in the form of primary natural resources and secondary raw materials, \tref{t:data:SMU} shows that recycled material inputs ($R^D$) make up around 16\% of the $total$ mass of virgin and recycled material inputs ($M^D=V^D+R^D$). While the SMU rate is also 16\% for $metal$, it is lowest for $plastic$ (7\%) and highest for $paper$ (59\%), followed by $rubber$ (28\%) and $textile$ (22\%).
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Domestic secondary material use (SMU), Denmark 2020}
+    \label{t:data:SMU}
+    \input{1_tables/SMU}
+    \caption*{
+      \footnotesize
+      Note: Domestic material use $M^D$ is the mass use of virgin materials $V$ and recycled materials $R$ other than exports (foreign trade).
+    }
+  \end{threeparttable}
+\end{table}
+
+Though we mostly report the SMU rate, we also track the absolute domestic use of recycled materials ($R^D$), since policies with a narrow focus on increasing the mass share of domestic use of secondary raw materials risk inadvertently increasing domestic use of virgin materials ($V^D$) as highlighted by the material rebound effect (see \sref{s:intro:rebound}, \ref{s:analytical:material_rebound_effect}, and \ref{a:SMU:results}).
+
+\subsection{Effect on the secondary material use rate}
+\label{a:SMU:results}
+We now analyze how the 7 experiments affect our SMU rate. In \sref{a:SMU:data}, we argue that SMU is a better measure for tracing the circular transition of domestic production than the CMU rate, which the EU aims to double from 2020 to 2030 \citep{EC2020}.
+
+The horizontal line in panel (a) of \fref{fig:results:CRT} indicates that secondary raw materials constituted 16.2\% of the total mass of domestic material inputs (virgin and recycled material use) before the technological and policy shocks considered in our 7 experiments. Panel (b) shows that the measure increases in all experiments except Experiments 5 and 6. This reflects an increase in the recycling resource efficiency: domestic production uses a higher share of secondary raw materials relative to total material inputs.
+
+\begin{figure}
+    \centering
+    \caption{Secondary material use rate across experiments}
+    \label{fig:results:CRT}
+    \begin{subfigure}{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/CRTotAll_v1.pdf}
+    \caption{Secondary material use rate}
+    \end{subfigure}
+    \begin{subfigure}{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/CRTotAll_v2.pdf}
+    \caption{Change in secondary material use rate}
+    \end{subfigure}
+\end{figure}
+
+Notably, the rate also improves in Experiments 1 and 2, despite virgin material use increasing for all material groups. Hence, this exercise reveals that a relative measure can be counterproductive if used as the sole indicator of progress towards reducing reliance on primary natural resources.

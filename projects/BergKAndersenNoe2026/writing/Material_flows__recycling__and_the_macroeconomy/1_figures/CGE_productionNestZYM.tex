@@ -1,0 +1,54 @@
+\begin{tikzpicture}
+
+\node [align=center] (out) {$Z^{YM}$};
+\node [align=center, below of=out, yshift=\vertshft cm, xshift = -3cm] (ZY) {$Z^Y$};
+\node [align=center, below of=out, yshift=\vertshft cm, xshift = 3cm] (ZO) {$Z^{M}$};
+\draw (out) -- (ZY);
+\draw (out) -- (ZO);
+
+
+
+% Sector materials:
+\node [align=center, below of=ZY, yshift=\vertshft cm, xshift = -2cm] (ZY1) {$\cdots$};
+\node [align=center, below of=ZY, yshift=\vertshft cm, xshift = 0cm] (ZYi) {$Z^Y_i$}; 
+\node [align=center, below of=ZY, yshift=\vertshft cm, xshift = 2cm] (ZYn) {$\cdots$}; 
+
+\draw (ZY) -- (ZY1);
+\draw (ZY) -- (ZYi);
+\draw (ZY) -- (ZYn);
+
+    % Sector materials - Domestic/foreign
+    \node [align=center, below of=ZYi, yshift=\vertshft cm, xshift = -1.5cm] (ZYiD) {$Y_i^D$};
+    \node [align=center, below of=ZYi, yshift=\vertshft cm, xshift = 1.5cm] (ZYiF) {$Y_i^F$};  
+    \draw (ZYi) -- (ZYiD);
+    \draw (ZYi) -- (ZYiF);
+
+
+% Other materials:
+\node [align=center, below of=ZO, yshift=\vertshft cm, xshift = -2cm] (ZO1) {$\cdots$};
+\node [align=center, below of=ZO, yshift=\vertshft cm, xshift = 0cm] (ZOi) {$Z^M_{m}$}; 
+\node [align=center, below of=ZO, yshift=\vertshft cm, xshift = 2cm] (ZOn) {$\cdots$}; 
+
+\draw (ZO) -- (ZO1);
+\draw (ZO) -- (ZOi);
+\draw (ZO) -- (ZOn);
+
+    % Other materials - Virgin/recycling:
+    \node [align=center, below of=ZOi, yshift=\vertshft cm, xshift = -2.5cm] (ZOiV) {$Z_{m}^V$};
+    \node [align=center, below of=ZOi, yshift=\vertshft cm, xshift = 2.5cm] (ZOiW) {$Z_m^R$};  
+    \draw (ZOi) -- (ZOiV);
+    \draw (ZOi) -- (ZOiW);
+
+        % Other materials - Virgin - Foreign/domestic:
+        \node [align=center, below of=ZOiV, yshift=\vertshft cm, xshift = -1.5cm] (ZOiVD) {$Y_{m,V}^{D}$};
+        \node [align=center, below of=ZOiV, yshift=\vertshft cm, xshift = 1.5cm] (ZOiVF) {$Y_{m,V}^{F}$};  
+        \draw (ZOiV) -- (ZOiVD);
+        \draw (ZOiV) -- (ZOiVF);
+
+        % Other materials - Virgin - Foreign/domestic:
+        \node [align=center, below of=ZOiW, yshift=\vertshft cm, xshift = -1.5cm] (ZOiWD) {$Y_{m,R}^{D}$};
+        \node [align=center, below of=ZOiW, yshift=\vertshft cm, xshift = 1.5cm] (ZOiWF) {$Y_{m,R}^{F}$};
+        \draw (ZOiW) -- (ZOiWD);
+        \draw (ZOiW) -- (ZOiWF);
+
+\end{tikzpicture}

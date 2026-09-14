@@ -1,8 +1,28 @@
 projects/NCPConfidential
 projects/BergSorensen2025_NCP/data/confidentialData
 projects/BergSorensen2025_NCP/local
+projects/BergKAndersenNoe2026/review_september2026
 work_folder/
 *.ipynb
 *.pyc
 projects/IOdata/data/MAC_agriculture_GR.gdx
 projects/IOdata/data/MAC_agriculture_GR.gsp
+
+# Overleaf working area: export zips and the clone of the Overleaf project. Never committed -- the
+# clone is a second git repository, and committing it would nest one repo inside another.
+projects/BergKAndersenNoe2026/writing/exports/
+
+# LaTeX compile artefacts from building the paper locally.
+projects/BergKAndersenNoe2026/writing/**/*.aux
+projects/BergKAndersenNoe2026/writing/**/*.bbl
+projects/BergKAndersenNoe2026/writing/**/*.bcf
+projects/BergKAndersenNoe2026/writing/**/*.blg
+projects/BergKAndersenNoe2026/writing/**/*.fdb_latexmk
+projects/BergKAndersenNoe2026/writing/**/*.fls
+projects/BergKAndersenNoe2026/writing/**/*.lof
+projects/BergKAndersenNoe2026/writing/**/*.log
+projects/BergKAndersenNoe2026/writing/**/*.lot
+projects/BergKAndersenNoe2026/writing/**/*.out
+projects/BergKAndersenNoe2026/writing/**/*.run.xml
+projects/BergKAndersenNoe2026/writing/**/*.synctex.gz
+projects/BergKAndersenNoe2026/writing/**/*.toc

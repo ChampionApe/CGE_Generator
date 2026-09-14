@@ -1,0 +1,97 @@
+\section{Proofs of propositions \ref{pro1} and \ref{pro2}}
+\label{a:proof}
+%
+\subsection{Proof of proposition \ref{pro1} and additional intuition}
+\label{a:proof_one}
+We first provide a proof of \pref{pro1} and then elaborate on the intuition behind the proposition.
+
+\begin{proof}
+    From \eqref{eq:analytical:natural_resource}, \eqref{eq:analytical:resource:prices}, and \eqref{eq:analytical:clearing:labor} it follows that
+    \begin{align}
+    \label{eq:proof_fmark}
+        f_{R}'(\bar{L},R) = (1-\kappa \phi ) p^V. 
+    \end{align}
+    Differentiating with respect to $\phi$:
+    \begin{align}
+    \label{eq:proof_dR}
+        f_{RR}''(\bar{L},R)\frac{\text{d} R}{\text{d} \phi} = -\kappa p^V \quad \Leftrightarrow \quad \frac{\text{d} R}{\text{d} \phi} = \frac{-\kappa p^V}{f_{RR}''(\bar{L},R)}. 
+    \end{align}
+    From the final goods firm's problem we know that: $R^R = \kappa R$. Substituting this expression and \eqref{eq:analytical:clearing:aggresource} into \eqref{eq:analytical:natural_resource}:
+    \begin{align*}
+        R = R^V + \kappa\phi R \quad \Leftrightarrow \quad R^V = (1-\kappa\phi)R.
+    \end{align*}
+    Differentiating with respect to $\phi$:
+    \begin{align}
+    \label{eq:proof_dRV}
+        \frac{\text{d} R^V}{\text{d} \phi}  = (1-\kappa\phi)\frac{\text{d} R}{\text{d} \phi} - \kappa R.
+    \end{align}
+    Substituting \eqref{eq:proof_dR} into \eqref{eq:proof_dRV}:
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \phi}  = (1-\kappa\phi) \frac{-\kappa p^V}{f_{R}''(\bar{L},R)} - \kappa R.
+    \end{align*}
+    Substituting in \eqref{eq:proof_fmark}:
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \phi}  = -\kappa \frac{f_{R}'(\bar{L},R)}{f_{RR}''(\bar{L},R)} - \kappa R.
+    \end{align*}
+    It follows that 
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \phi}  \gtreqless 0 \quad \Leftrightarrow \quad  -\frac{f_{R}'(\bar{L},R)}{f_{RR}''(\bar{L},R)} \gtreqless  R \quad \Leftrightarrow \quad 1 \gtreqless \underbrace{-\frac{f_{RR}''(\bar{L},R)}{f_{R}'(\bar{L},R)}R}_{\equiv\varepsilon} .
+    \end{align*}
+    This is the first half of \pref{pro1}.
+    
+    Using a similar procedure, one can easily show that 
+        \begin{align*}
+       \frac{\text{d} R^V}{\text{d} \kappa}  = -\phi \frac{f_{R}'(\bar{L},R)}{f_{RR}''(\bar{L},R)} - \phi R.
+    \end{align*}
+    It follows that 
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \kappa}  \gtreqless 0 \quad \Leftrightarrow \quad  -\frac{f_{R}'(\bar{L},R)}{f_{RR}''(\bar{L},R)} \gtreqless  R \quad \Leftrightarrow \quad 1 \gtreqless \underbrace{-\frac{f_{RR}''(\bar{L},R)}{f_{R}'(\bar{L},R)}R}_{\equiv\varepsilon} .
+    \end{align*} 
+\end{proof}
+
+To go deeper into the intuition behind these results, we focus on the case where $\phi$ increases marginally. We note that the economy is efficient in the sense that it maximizes the consumption of the representative household. This implies that the economy balances the marginal benefit of the material input, $f'_R(\bar{L},R)$, with the marginal cost, $p^V(1-\phi\kappa)$. This is reflected by \eqref{eq:proof_fmark}. The marginal cost of the material input is $p^V(1-\phi\kappa)$, as it takes only $(1-\phi\kappa)$ units of virgin materials to increase the economy-wide material input by one unit due to recycling. Holding the virgin material input constant, the relative increase in the material input following a marginal increase in $\phi$ is $\kappa/(1-\phi\kappa)$. This is clear from the two equations $R^R = \kappa R$ and $R=R^V+\phi R^R$ which imply that $R^V = (1-\phi\kappa)R$. The relative change in the marginal cost is the negative of that: $-\kappa/(1-\phi\kappa)$. When the elasticity of the marginal product of the material input is exactly one ($\varepsilon = 1$), the relative decline in the marginal benefit, $f'(\bar{L},R)$, is exactly $\kappa/(1-\phi\kappa)$. Hence, the marginal cost and the marginal benefit decline by the same factor without changing the virgin material input. The optimal consumption level is thereby obtained without changing the virgin input. If the elasticity is less than one ($\varepsilon < 1$), the marginal benefit declines by a lower factor than the marginal cost, holding the virgin input constant. Hence, the virgin input increases (this lowers the marginal product of the material input and thereby the marginal benefit of the material input) to balance the marginal cost and the marginal benefit.
+
+\subsection{Proof of proposition \ref{pro2}}
+\label{a:proof_two}
+\begin{proof}
+We reformulate \eqref{eq:CES_production} as
+\begin{align}
+    f(L,R) = A S^{\frac{1}{\rho}}, \quad \rho \equiv\frac{\sigma-1}{\sigma}, \quad S \equiv  \alpha L^\rho + (1-\alpha) R^\rho .  
+\end{align}
+The first- and second-order partial derivatives of $f(L,R)$ with respect to $R$ are given by 
+\begin{align}
+  f'_R(L,R)     &= A(1-\alpha)R^{\rho-1}S^{\frac{1-\rho}{\rho}}\\
+  f''_{RR}(L,R) &= A(1-\alpha)(\rho-1)R^{\rho-2}S^{\frac{1-\rho}{\rho}} +
+                   A(1-\alpha)^{2}(1-\rho)R^{2\rho-2}S^{\frac{1-2\rho}{\rho}} \nonumber\\
+                &= A(1-\alpha)(\rho-1)R^{\rho-2}S^{\frac{1-2\rho}{\rho}} 
+                   \left[S-(1-\alpha)R^{\rho}\right] \nonumber\\
+                &= A(1-\alpha)(\rho-1)R^{\rho-2}S^{\frac{1-2\rho}{\rho}}\alpha L^{\rho}.
+\end{align}
+We note that $\rho<1$ (as $\sigma>0$), implying that $f''_{RR}<0$.
+
+Using these two expressions, one can compute the elasticity of the marginal product of the material input:
+\begin{align}
+    \varepsilon = \frac{s_L}{\sigma}, \quad s_L \equiv \frac{\alpha L^\rho}{\alpha L^\rho + (1-\alpha) R^\rho}.
+\end{align}
+The share variable $s_L$ is greater than zero and less than one. Hence, $\varepsilon<1$ if $\sigma>1$, and thus, virgin material use increases when $\phi$ or $\kappa$ increase, cf. \pref{pro1}.
+
+In the limiting case where $\sigma \rightarrow 1$, the production function takes the Cobb-Douglas form:
+\begin{align*}
+    f(L,R) = A L^\alpha R^{1-\alpha} .  
+\end{align*}
+The elasticity of the marginal product of the material input then becomes equal to $\alpha$ which is less than one. Hence, virgin material use increases when $\phi$ or $\kappa$ increase, cf. \pref{pro1}.
+
+When $\sigma<1$, the effect becomes ambiguous. This is clear since $\varepsilon = s_L / \sigma$, where both $s_L$ and $\sigma$ are less than one. To go a step further, we know that in equilibrium
+\begin{align}
+    f'_R(\bar{L},R) = (1-\phi \kappa)p^V.  
+\end{align}
+One can show that in the CES case
+\begin{align}
+    s_L = 1 - (1-\alpha) \left( \frac{A(1-\alpha)}{(1-\phi\kappa)p^V} \right)^{\frac{1}{1-\rho}}.
+\end{align}
+Accordingly,
+\begin{align}
+    \varepsilon = \frac{1 - (1-\alpha) \left( \frac{A(1-\alpha)}{(1-\phi\kappa)p^V} \right)^{\frac{1}{1-\rho}}}{\sigma}.
+\end{align}
+This expression can be both higher and lower than one. We see from \pref{pro1} that virgin material use may increase or decrease depending on the parameter values when $\phi$ or $\kappa$ increase. 
+\end{proof}

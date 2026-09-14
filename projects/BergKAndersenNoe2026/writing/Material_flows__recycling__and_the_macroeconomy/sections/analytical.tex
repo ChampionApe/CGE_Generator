@@ -1,0 +1,142 @@
+\section{Analytical model}
+\label{s:analytical}
+This section develops a simple analytical model to illustrate the main mechanisms behind the material rebound effect. Specifically, we show how improved recycling and sorting affect the use of virgin materials through both a \emph{scale effect} and a \emph{substitution effect}. We use these insights to explain our numerical results. Additionally, we show under which conditions improved recycling or sorting results in increased virgin material use, implying a rebound rate above one (backfire case). 
+
+\subsection{Overview of analytical model}
+\label{s:analytical:overview}
+Firms in the final goods sector produce final goods from labor services and material goods. Use of material inputs generates production waste, a part of which is sorted as recyclable scrap. Firms in the material goods sector purchase both virgin materials and recyclable scrap to produce material goods that are sold to firms in the final goods sector. Households own all firms in the economy, supply labor services, and consume final goods.
+
+\subsection{Final goods sector}
+\label{s:analytical:finalGoods}
+A representative firm operating under perfect competition solves the problem
+\begin{align}
+\label{eq:analytical:final_goods_problem}
+    \max_{L, R} \pi &= f (L, R) - w L - p R + p^R R^R  \qquad
+    \text{st.} \quad R^R = \kappa R, \quad 0<\kappa<1,
+\end{align}
+where $\pi$ is profits, $L$ measures the labor input, $R$ measures the material input, $f(\cdot)$ measures the output of final goods, the price of final goods is normalized to one, $w$ is the wage rate, $p$ is the material good price, $R^R$ measures scrap recovered from the waste output of production, which may be recycled (e.g., scrap metal), and $p^R$ is the price of recyclable scrap. The production function $f(\cdot)$ is increasing and concave in both inputs and exhibits constant returns to scale in both inputs jointly.
+
+The waste sorting effort of the final goods firm is reflected by a constant scrap rate $\kappa$. We abstract from non-recyclable waste, as this is inconsequential to the material rebound effect. One interpretation is that unsorted residual waste is disposed of in the natural environment at no private cost.
+
+The first-order conditions associated with problem \eqref{eq:analytical:final_goods_problem} are
+\begin{align}
+\label{eq:analytical:final_good_FOC}
+    f_{L}'(L,R) = w \quad \text{and} \quad  f_{R}'(L,R) + \kappa p^R = p,
+\end{align}
+where $f_{L}'(\cdot)$ and $f_{R}'(\cdot)$ are the partial derivatives of $f(\cdot)$ with respect to $L$ and $R$, respectively.
+
+Intuitively, \eqref{eq:analytical:final_good_FOC} reflects that the marginal revenue of a production factor must equal its marginal cost. However, in contrast to typical economic models, valuable scrap is now part of the marginal revenue of the material input. As a consequence, more effective sorting implies that the material input becomes cheaper to use.
+
+\subsection{Material goods sector}
+\label{s:analytical:resource}
+Aggregate supply of material goods, $R^S$, is given by 
+\begin{align}
+\label{eq:analytical:natural_resource}
+    R^S = R^V + \phi R^R, \quad 0<\phi \leq 1,
+\end{align}
+where $R^V$ measures the aggregate virgin material mass, and $R^R$ measures the aggregate recyclable scrap purchased from the final goods sector. The parameter $\phi$ reflects the effectiveness of recycling. As scrap contains impurities, it may take more than one tonne of recyclable scrap to replace one tonne of virgin materials, implying the boundary $\phi \leq 1$.
+
+A representative resource supplier purchases virgin materials and recyclable scrap to produce and sell the material good. The supplier maximizes profit $\pi^R$, taking market prices as given:
+\begin{align}
+    \max_{R^V,R^R} \pi^R = p R^S - p^V R^V - p^R R^R \quad \text{st.} \quad R^S = R^V + \phi R^R,
+\end{align}
+where $p^V$ is the price of virgin materials.
+
+We consider an equilibrium where the resource supplier uses both virgin materials and recyclable scrap, implying the following first-order conditions:
+\begin{align}\label{eq:analytical:resource:prices}
+    p = p^V \quad \text{and} \quad \phi p = p^R.
+\end{align}
+For simplicity, we assume a constant price of virgin materials. This can be motivated in two ways. Either the economy is small and virgin materials are purchased at the global market, or the economy is closed and virgin materials are extracted domestically at a constant marginal cost.
+
+\subsection{Households and market clearing conditions}
+\label{s:analytical:clearing}
+A representative household maximizes utility of consumption subject to a budget constraint. Given our static framework, the household simply spends its entire budget on consumption: 
+\begin{align}
+    C = w \bar{L} + \pi + \pi^R,
+\end{align}
+where $C$ measures consumption of final goods, and $\bar{L}$ measures the exogenous labor supply.
+
+There are four market clearing conditions. The first is implicitly stated above: the supply and demand of recyclable scrap $R^R$ must be equal. Likewise, the supply and demand of the material good must equal:
+\begin{align}   
+    \label{eq:analytical:clearing:aggresource}
+    R^S = R.
+\end{align}
+In addition, the supply and demand of final goods must be equal:
+\begin{align}
+    \label{eq:analytical:clearing:finalGoods}
+    f (L, R) = C+p^VR^V.
+\end{align}
+Finally, aggregate labor supply must equal aggregate labor demand:
+\begin{align}
+    \label{eq:analytical:clearing:labor}
+    \bar{L} = L.
+\end{align}
+
+\subsection{The scale and substitution effects}
+\label{s:analytical:scale_substitution}
+\subsubsection{Improved recycling}
+\label{s:analytical:scale_substitution:recycling}
+We start by analyzing the effect of an improved recycling technology in the material goods sector, increasing the effectiveness of recyclable scrap $\phi$. From \eqref{eq:analytical:natural_resource} it follows that
+\begin{align}
+    \frac{\text{d} R^V}{\text{d} \phi} = \underbrace{\frac{\text{d} R}{\text{d} \phi}}_{\text{scale effect}} \;\underbrace{- R^R - \phi \frac{\text{d} R^R}{\text{d} \phi}}_{\text{substitution effect}}. 
+\end{align}
+The first term on the right-hand side reflects a scale effect. Recyclable scrap becomes more valuable following the technological improvement. An increased market price of scrap reduces the overall cost of using the material input for final goods firms, implying an increased demand for materials –- without regard to their source. Seen in isolation, this effect increases virgin material demand.
+
+The second and third terms reflect substitution effects. The second term captures that, assuming constant material demand by the final goods sector, the technological improvement increases the resource supplier's utilization of recyclable scrap, enabling it to substitute away from virgin materials.
+
+But material demand is not constant. Thus, the third term captures that increased demand for materials by the final goods sector increases its waste generation, and thereby its supply of recyclable scrap. This dampens the resource supplier's demand for virgin materials.
+
+In short, the scale effect comes into play as the economy becomes more material effective and thereby larger following the technological improvement. This increases the demand for all materials, including virgin materials. The substitution effect works in the opposite direction: more efficient recycling implies an increased utilization of recyclable scrap, decreasing demand for virgin materials. The net effect on virgin material use depends on the relative strength of these two effects.
+
+\subsubsection{Improved sorting}
+\label{s:analytical:scale_substitution:sorting}
+The two counteracting effects are also present for improvements in the final goods sector's sorting and recovery of recyclable scrap from production waste, increasing its scrap rate $\kappa$:
+\begin{align}
+    \frac{\text{d} R^V}{\text{d} \kappa} = \underbrace{\frac{\text{d} R}{\text{d} \kappa}}_{\text{scale effect}} \;\; \underbrace{- \phi \frac{\text{d} R^R}{\text{d} \kappa}}_{\text{substitution effect}}. 
+\end{align}
+The scale effect reflects that being able to recover more recyclable scrap reduces the overall price of using material inputs, leading to an increased material demand.
+
+A notable difference is that the substitution effect stems only from an increase in the supply of recyclable scrap, while the effectiveness of recycling is unchanged.
+
+\subsection{Virgin material demand and the material rebound effect}
+\label{s:analytical:material_rebound_effect}
+Our main interest is the net effect of improved recycling and sorting on virgin material use. Specifically, we want to know how increases in $\phi$ and $\kappa$ affect virgin material use in equilibrium. If virgin material use increases, the economy features a strong material rebound effect with a rebound rate above one (backfire case).
+Consider the proposition:
+\begin{proposition}
+  \label{pro1}
+  The effects on virgin material use from an improvement in the utilization of recyclable scrap (increase in $\phi$) or an improvement in the recovery of recyclable scrap from production waste (increase in $\kappa$) are given by
+  \begin{align*}
+    &\frac{\text{d}}{\text{d} \phi} \left( R^V \right) \gtreqless 0 \quad \text{for} \quad \varepsilon \lesseqgtr 1 \quad \text{and}\\
+    &\frac{\text{d}}{\text{d} \kappa} \left( R^V \right) \gtreqless 0 \quad \text{for} \quad \varepsilon \lesseqgtr 1,
+  \end{align*}
+  where the elasticity of the marginal product of the material input $\varepsilon$ is given by
+  \begin{align*}
+    \varepsilon \equiv -\frac{f''_{RR}(\bar{L},R)}{f'_R(\bar{L},R)} R. 
+  \end{align*}
+\end{proposition}
+\begin{proof}
+  See \aref{a:proof_one}.
+\end{proof}
+\noindent
+\Pref{pro1} reveals that the substitution effect dominates the scale effect when the elasticity of the marginal product of the material input is above one. Intuitively, if $f(\bar{L},R)$ is very concave ($\varepsilon > 1$), the production gain from a greater material input is low, implying a weak scale effect. Hence, the scale effect is less likely to dominate the more concave the production function is.
+
+Another way to frame the mechanism is that the backfire effect is more likely the easier it is to substitute between labor and materials. If it is easy to substitute between the two inputs, then increases in the material input from improved material circularity have strong effects on output, implying strong scale effects.
+
+To illustrate this, we consider the well-known and widely-used \emph{constant elasticity of substitution} (CES) production function:
+\begin{align}
+\label{eq:CES_production}
+    f(L,R) = A \left( \alpha L^{\frac{\sigma-1}{\sigma}} + (1-\alpha) R^{\frac{\sigma-1}{\sigma}} \right)^{\frac{\sigma}{\sigma-1}}, \quad A>0, \quad 0<\alpha<1, \quad \sigma \in (0,\infty).
+\end{align}
+Using CES prodiction as a case, \pref{pro2} highlights the importance of the elasticity of substitution in the determination of the rebound effect:
+\begin{proposition}
+  \label{pro2}
+  Assuming that $f(L,R)$ is given by \eqref{eq:CES_production}, an improvement in the utilization of recyclable scrap (increase in $\phi$) or an improvement in the recovery of recyclable scrap from production waste (increase in $\kappa$) will always increase virgin material use if $\sigma>1$ (gross substitutes) or if $\sigma=1$ (Cobb-Douglas case). The effect is ambiguous if $\sigma<1$ (gross complements), where the direction depends on $A$, $\alpha$, $\phi$, $\kappa$, $p^V$, and $\sigma$.
+\end{proposition}
+\begin{proof}
+  See \aref{a:proof_two}.
+\end{proof}
+
+%\subsection{Summing up}
+%This section shows that from a theoretical standpoint improved recycling and sorting have ambiguous effects on virgin material use. The next three sections will develop and execute a numerical analysis to quantify the effects. However, this analy
+
+%As an example, consider the Cobb-Douglas production function: $f(L,R) = L^{1-\psi}R^\psi, \; 0<\psi<1$. It is easy to show that the scale effect always dominates for this function, implying a rebound rate above one (backfire case).

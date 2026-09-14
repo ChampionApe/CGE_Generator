@@ -1,0 +1,51 @@
+\section{Shocks}
+\label{a:shocks}
+To evaluate our experiments in \sref{s:results}, we always measure how the shock affects total virgin material use. If a well-defined expected effect (ceteris paribus effect) exists for a given shock, we also calculate the rebound rate \eqref{eq:Rebound} as outlined below.
+
+\subsection{Improved internal recycling efficiency}
+\label{a:shocks:technology:IRR}
+For our first two experiments of \sref{s:results:technology}, we consider a technological shock where the parameter $\xi_m$ of \eqref{eq:WGD:YR} increases by 10 percentage points either simultaneously for all internally recycled material groups $m\in\{\text{metal, paper, plastic}\}$ (\exref{ex:results:technology:IRRall}) or separately for metal and plastic, respectively (\exref{ex:results:technology:MetalVsPlastic}).
+
+To measure the rebound effect for experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}, we first need to define the expected effect. Given $\kappa_m, W_m$ of \eqref{eq:WGD:YR}, the output of recycled materials increases by:
+\begin{align}
+  \label{eq:shocks:technology:IRR:YR}
+  \Delta Y_{m,R} = \Delta \xi_m \kappa_m W_m.
+\end{align}
+Assuming this increase in recycled materials $\Delta Y_{m,R}$ displaces virgin materials one-for-one, we expect an equivalent economy-wide reduction in virgin material use of:
+\begin{align}
+  \label{eq:shocks:technology:IRR:expected}
+  \Delta_m^{\text{exp}} \equiv -\Delta Y_{m,R}
+\end{align}
+Letting $\Delta_m^{\text{T}}$ denote the economy-wide reduction in use of virgin materials of type $m$, the rebound rate is found by inserting \eqref{eq:shocks:technology:IRR:YR} and \eqref{eq:shocks:technology:IRR:expected} in \eqref{eq:Rebound}.
+
+\subsection{Improved recycling technology for primary waste}
+\label{a:shocks:technology:RCEff}
+In \exref{ex:results:technology:RCEff}, a technological shock causes a 0.1 increase in $\underline{\alpha}_{m}$ of \eqref{eq:WTD:Technology:A}. The expected effect is measured by assuming that all relative prices remain constant, as does the scale of the economy. The only thing that changes is that the solid waste management sector is able to produce more recycled material from primary waste, which expectedly displaces virgin material one-for-one.
+
+Specifically, take $\overline{R}_m$ and $\zeta_m$ as given, and use equations \eqref{eq:WTD:Technology:A}, \eqref{eq:WTD:opt:r} to compute changes in $R_m$ and $A_m$ by changing $\underline{\alpha}_m$. $\Delta_m^{\text{exp}}$ is then defined as the change in $A_m$.
+
+\subsection{Mandate to increase recycling rate of primary waste}
+\label{a:shocks:policy:RCMandate}
+\Exref{ex:results:policy:RCMandate} mimics a mandate to increase the recycling rate of primary textile waste. The shock is implemented as a subsidy on recycled textile from the domestic solid waste management sector that is sufficient to increase its recycling of primary textile waste to $50\%$. Specifically, we target $R_{\text{textile}}/\overline{R}_{\text{textile}}$ to increase it from baseline roughly $27$\%.
+
+The expected effect is that a higher $R_m$ increases the supply of recycled material $A_m$, cf. \eqref{eq:WTD:Technology:A}, displacing virgin materials one-for-one. From \eqref{eq:WTD:opt:r}, we can write:
+\begin{align*}
+    \zeta_{m} = \overline{\alpha}_m-(\overline{\alpha}_m-\underline{\alpha}_m)\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}.
+\end{align*}
+With prices being set as a markup $\kappa$ over marginal costs, the marginal cost as a function of an ad valorem tax $\tau$ and the equilibrium price is given by:
+\begin{align*}
+    mc_{m, R}^D = p_{m,R}^D \frac{1-\tau(1+\kappa)}{1+\kappa}.
+\end{align*}
+From \eqref{eq:WTD:opt:r}, we can then compute the subsidy that, in partial equilibrium, ensures this new recycling rate for textile, given the condition
+\begin{align*}
+    p_{m,R}^D \frac{1-\tau(1+\kappa)}{1+\kappa} = \frac{p_{zw}(\gamma_m^r-\gamma_m^e)+\gamma_m^{we} p_{we}^D}{\overline{\alpha}_m-(\overline{\alpha}_m-\underline{\alpha}_m)\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}},
+\end{align*}
+such that we can compute the subsidy $\tau$ that ensures 
+\begin{align*}
+    \tau = \frac{1}{1+\kappa}-\frac{p_{zw}(\gamma_m^r-\gamma_m^e)+\gamma_m^{we} p_{we}^D}{p_{m,R}^D\left(\overline{\alpha}_m-(\overline{\alpha}_m-\underline{\alpha}_m)\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}\right)}
+\end{align*}
+We note that in general equilibrium, prices such as $p_{m,R}^D, p_{zw}, p_{we}^D$ can change such that the resulting recycling rate may differ from the target.
+
+\subsection{Price instruments}
+\label{a:shocks:policy:priceInstruments}
+No well-defined rebound effect exists regarding pure price instruments for inputs. Thus, we can only use the change in virgin material use $\Delta_m^{\text{T}}$ to evaluate the effects of a tax or subsidy on material use. This applies to the virgin material tax in \exref{ex:results:policy:Vtax}, the waste tax in \exref{ex:results:policy:WasteTax}, and the recycled material subsidy in \exref{ex:results:policy:SubsidyRecyc}.

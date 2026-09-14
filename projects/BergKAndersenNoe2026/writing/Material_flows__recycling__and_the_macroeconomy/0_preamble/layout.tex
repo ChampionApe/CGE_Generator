@@ -1,0 +1,26 @@
+%%% PAGE LAYOUT
+\usepackage{fancyhdr} % add fancyhdr package for page headers ctan.org/pkg/fancyhdr
+\usepackage[margin=1in]{geometry} % set all margins to 1 inch
+% \usepackage{multicol} % multiple columns per page
+\usepackage{pdflscape} % add a landscape page: \begin{landscape}\end{landscape}
+
+% Set fancy page style
+\pagestyle{fancy}
+\fancyhf{}
+
+% Add page numbers
+\fancyfoot[LE,RO]{\thepage} % page number on left-side and right-side footers
+
+% Configure headers
+\fancyhead[LE]{\leftmark}  % section title on left-side pages
+\fancyhead[RO]{\rightmark} % subsection title on right-side pages
+
+% Ensure chapter and section titles are updated in the headers
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ #1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\ #1}}
+
+% Set margin width to 2 cm (before loading todonotes → to avoid fancyhdr warning)
+\setlength{\marginparwidth}{2cm} % for marginnote, tinymarginnote, todo, & tinytodo
+
+% Set top margin ≥ 14.5 (to avoid fancyhdr warning)
+\setlength{\headheight}{15pt} % vertical space allocated for the header

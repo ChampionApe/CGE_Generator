@@ -1,0 +1,189 @@
+\section{Data}
+\label{a:data}
+This appendix expands upon \sref{s:data} by outlining our identification of production sectors and weighted mean prices. Furthermore, we illustrate the structure of our data for the remaining material groups $m\in\mathcal{M}$ (corresponding to \tref{t:data:PSUT:plastic} and \fref{fig:data:prices:plastic} for plastic).
+
+\subsection{Sector identification}
+\label{a:data:sectorIdentification}
+Our mapping of 120 industries to 10 production sectors and SWM is mostly compatible with the GreenREFORM model (see \fnref{fn:CGE:GreenREFORM}). To make our mapping less arbitrary, we set up five rules for identifying the sectors that matter the most for material flows:
+\begin{enumerate}[i)]
+  \item Manufacture of metal, paper, rubber, plastic, and textile include the 5 industries that each use more than 20\% of total domestic material use ($M_m^D = V_m^D + R_m^D$) for their respective material group $m$.\footnote{
+    The 20\% threshold is arbitrary yet robust, as only two other manufacturing industries use more than 5\% for one or more of the material groups, i.e., '200020 Manufacture of paints and soap etc.' (14.9\% of plastic) and '280010 Manufacture of engines, windmills and pumps' (7.2\% of metal and 8.2\% of rubber).
+  }
+  \item 'Other manufacturing' captures the 29 other manufacturing industries. Jointly, they account for most of the remaining use of each material group $m$.\footnote{
+    Our general methodology might expand upon GreenREFORM's existing waste module \citep[see][]{KruseAndersen2020}, although we apply a conflicting sector mapping for manufacturing here.
+  }
+  \item 'Energy' and 'SWM' are GreenREFORM sectors that are fundamental to our model.
+  \item 'Construction', 'sale', and 'public services' each supply more than 40\% of total primary waste $W_m$ from domestic production for at least one material group $m$.\footnote{
+    The 40\% threshold is likewise arbitrary but robust. That is, even the sum of primary waste across 'other production' is below 20\% for every material group $m$. 'Construction' and 'public services' correspond to existing GreenREFORM sectors, while 'sale' aggregates the industries '470000 Retail sale', '460000 Wholesale', '450010 Sale of motor vehicles', and '450020 Repair and maintenance of motor vehicles etc.', each supplying more than 12\% of total $W_m$ from domestic production for at least one $m$.
+  }
+  \item 'Other production' collects the 56 remaining industries.\footnote{
+    Each 'other production' industry has minimal throughput of materials $\in\mathcal{M}$, except for '010000 Agriculture and horticulture', which supplies 8\% of total primary plastic waste from domestic production.
+  }
+\end{enumerate}
+
+Besides domestic production, the material flow accounts also account for material flows related to private consumption, changes in physical assets stock (both storage and capital stock), and foreign trade.
+
+\subsection{Physical supply-use tables of metal, paper, rubber, textile}
+\label{a:data:PSUTs}
+Aggregating material flows by sectors according to our identification rules in \aref{a:data:sectorIdentification} lets us present a PSUT for each material group $m$ as \tref{t:data:PSUT:plastic} for plastic (see \sref{s:data:PSUTs}), \tref{t:data:PSUT:metal} for metal, \tref{t:data:PSUT:paper} for paper, \tref{t:data:PSUT:rubber} for rubber, and \tref{t:data:PSUT:textile} for textile.
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Aggregate physical supply-use table for metal (in kt), Denmark 2020}
+    \label{t:data:PSUT:metal}
+    \footnotesize
+    \input{1_tables/PSUT_Metal}
+    \begin{tablenotes}
+      \footnotesize
+      \item[a] Physical supply is mass output of virgin metal $V$, recycled metal $R$, and primary metal waste $W$.
+      \item[b] Physical use is the mass input of virgin metal $V$, recycled metal $R$, and primary metal waste $W$.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\begin{table}[H] % H prevents float from being pushed to the next page
+  \centering
+  \begin{threeparttable}
+    \caption{Aggregate physical supply-use table for paper (in kt), Denmark 2020}
+    \label{t:data:PSUT:paper}
+    \footnotesize
+    \input{1_tables/PSUT_Paper}
+    \begin{tablenotes}
+      \footnotesize
+      \item[a] Physical supply is mass output of virgin paper $V$, recycled paper $R$, and primary paper waste $W$.
+      \item[b] Physical use is the mass input of virgin paper $V$, recycled paper $R$, and primary paper waste $W$.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Aggregate physical supply-use table for rubber (in kt), Denmark 2020}
+    \label{t:data:PSUT:rubber}
+    \footnotesize
+    \input{1_tables/PSUT_Rubber}
+    \begin{tablenotes}
+      \footnotesize
+      \item[a] Physical supply is output of virgin rubber $V$, recycled rubber $R$, primary rubber waste $W$.
+      \item[b] Physical use is the input of virgin rubber $V$, recycled rubber $R$, primary rubber waste $W$.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\begin{table}[H] % H prevents creation of a float page
+  \centering
+  \begin{threeparttable}
+    \caption{Aggregate physical supply-use table for textile (in kt), Denmark 2020}
+    \label{t:data:PSUT:textile}
+    \footnotesize
+    \input{1_tables/PSUT_Textile}
+    \begin{tablenotes}
+      \footnotesize
+      \item[a] Physical supply is mass output of virgin textile $V$, recycled textile $R$, primary textile waste $W$.
+      \item[b] Physical use is the mass input of virgin textile $V$, recycled textile $R$, primary textile waste $W$.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\subsection{Illustration of material balance at industry level}
+\label{a:data:balance}
+\Tref{t:data:balance:plastic} includes mass supply and use of final goods $F$. Since final goods may compose several different materials, supply and use of a given material group is not exactly identical at industry level before adding a balance column, which we can calculate residually.
+
+\begin{landscape}
+  \begin{table}
+    \centering
+    \begin{threeparttable}
+      \caption{Material balance for plastic (PSUT in kt), Denmark 2020}
+      \label{t:data:balance:plastic}
+      \small
+      \input{1_tables/Balance_Plastic}
+      \begin{tablenotes}
+        \footnotesize
+        \item[a] Physical supply is mass output of plastic-based final goods $F$, virgin plastic $V$, recycled plastic $R$, and primary plastic waste $W$.
+        \item[b] Physical use is the mass input of plastic-based final goods $F$, virgin plastic $V$, recycled plastic $R$, and primary plastic waste $W$.
+        \item[c] Material balance at industry level is calculated residually as total physical use of plastic minus total physical supply of plastic.
+      \end{tablenotes}
+    \end{threeparttable}
+  \end{table}
+\end{landscape}
+
+\subsection{Price identification of internationally traded commodities}
+\label{a:data:prices:formulas}
+Using data on commodity trade between Denmark and abroad, we approximate monetary transactions related to material flows. The mean commodity price $p_{h}$ of each of our 118 HS commodities in the material flow accounts comprises the price $p_{cn}$ of each of its corresponding CN commodities,\footnote{
+  Of 102 virgin commodities $h_V$, 102 are HS commodities, which are mapped to 569 CN commodities.
+
+  Of 21 recycled commodities $h_R$, 16 are HS commodities, which are mapped to 61 CN commodities.
+
+  Of 11 waste fractions $h_W$, 0 are HS commodities, mapped to 0 CN commodities.
+
+  See \fnref{fn:data:CN-commodities} for details on the subdivision of HS commodities into CN commodities.  
+}
+which we calculate as the value of imports and exports $(v_{cn}^{\text{im}}+v_{cn}^{\text{ex}})$, averaged over the quantity of imports and exports $(q_{cn}^{\text{im}}+q_{cn}^{\text{ex}})$, and weighted by mass trade shares $\mu_{cn}$:
+\begin{align}
+  \label{eq:data:prices:h}
+  p_h = \sum_{cn \in h} \mu_{cn} p_{cn}, \qquad
+  p_{cn} = \frac{v_{cn}^{\text{im}} + v_{cn}^{\text{ex}}}{q_{cn}^{\text{im}} + q_{cn}^{\text{ex}}},  \qquad
+  \mu_{cn} = \frac{q_{cn}^{\text{im}} + q_{cn}^{\text{ex}}}{\sum_{cn \in h} \left(q_{cn}^{\text{im}} + q_{cn}^{\text{ex}}\right)}.
+\end{align}
+Then, we calculate the mean material price $p_{m,s}$ as the commodity price $p_h$ \eqref{eq:data:prices:h} of all commodities $h \in \mathcal{H}_{m,s}$ belonging to a given material group-source pair ($m,s$), weighted by economy-wide mass shares $\mu_h$ of total throughput $q_{m,s}$ in the material flow accounts:
+\begin{align}
+  \label{eq:data:prices:m_s}
+  p_{m,s} = \sum_{h \in \mathcal{H}_{m,s}} \mu_h p_h,
+  \qquad \mu_h = \frac{q_h}{q_{m,s}} = \frac{q_h}{\sum_{h \in \mathcal{H}_{m,s}} q_h}
+\end{align}
+\Tref{t:data:prices} in \sref{s:data:prices} shows the resulting prices $p_{m,s}$ in DKK/kg.
+
+\subsection{Prices of metal, paper, rubber, and textile}
+\label{a:data:prices:m}
+\Fref{fig:data:prices:plastic} (for plastic) and \fref{fig:data:prices:m} (for metal, paper, rubber, and textile) illustrate the distribution of CN commodity prices $p_{cn}$ over the trade-weighted mass shares of total throughput $(\mu_{cn}\mu_h)$ of each material group-source pair ($m,s$) in the left panels (a) and of the yearly mean material prices $p_{m,s}$ over time in the right panels (b).
+
+Notably, metal is the only material group where the price of recycled materials crosses that of virgin materials.
+
+\begin{figure}
+    \centering
+    \caption{Variation in metal, paper, rubber, and textile prices in Danish foreign trade}
+    \label{fig:data:prices:m}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/CDF_Metal}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Price_Metal}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/CDF_Paper}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Price_Paper}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/CDF_Rubber}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Price_Rubber}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/CDF_Textile}
+    \caption{CDF over mass share of commodities, 2020}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Price_Textile}
+    \caption{Weighted mean price by year, 2016-2024}
+    \end{subfigure}
+\end{figure}
+
+% \subsection{Monetary supply-use tables (MSUTs)}
+% \label{a:data:MSUTs}
+% Multiplying the PSUT for each material group $m$ by the corresponding vector of material prices by source $s$, yields the \emph{Monetary Supply Use Tables} (MSUTs) shown in \tref{t:data:MSUT:metal}–\ref{t:data:MSUT:textile}.
+
+% \begin{table}
+%   \centering
+%   \caption{Aggregate MSUT for metal}
+%   \label{t:data:MSUT:metal}
+% \end{table}
+
+% \begin{table}
+%   \centering
+%   \caption{Aggregate MSUT for textile}
+%   \label{t:data:MSUT:textile}
+% \end{table}
