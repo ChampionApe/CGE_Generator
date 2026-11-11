@@ -226,3 +226,39 @@
   \end{tablenotes}
   \end{threeparttable}
 \end{table}
+
+\subsection{Sensitivity to markups}
+\label{a:robust:markups}
+Firms in the numerical model set prices as a markup over marginal cost, and the markups are calibrated to match observed profits in the base year (\sref{s:CGE:production}). \Tref{table:robust_markup} reports how the results depend on them. We scale all markups towards zero by 10\%, 50\% and 100\% as a permanent shock in the base year, solve the model, and use the resulting path as a new baseline against which we run the seven experiments. Removing the markups altogether raises real GDP in 2030 by 12.8\% and virgin and recycled material use by about 18\%, but it leaves the share of recycled materials essentially unchanged and barely moves the experiments. No experiment changes sign, apart from the recycled material subsidy, whose effect on virgin material use is close to zero in every case. The rebound rate of improved internal recycling for all materials stays at 2.25. The markups therefore affect the level of activity, not the margins between virgin and recycled materials that drive the rebound effect.
+\begin{table}
+  \centering
+  \begin{threeparttable}
+  \caption{Robustness -- markups}
+  \label{table:robust_markup}
+  {\footnotesize
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
+      \hline
+      & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
+      \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{a} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{b} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
+      \hline
+      \multirow{4}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Base & 1.59& 1.41& 0.17& -0.02& -7.49& -2.61& 0.0& 0.02 \\
+      & $-10$\% & 1.58& 1.40& 0.17& -0.02& -7.44& -2.59& 0.0& 0.02 \\
+      & $-50$\% & 1.54& 1.37& 0.16& -0.02& -7.23& -2.54& 0.0& 0.01 \\
+      & No markups & 1.51& 1.34& 0.16& -0.02& -6.96& -2.49& 0.0& -0.0 \\
+      \hline
+      \multirow{4}{*}{\parbox{2.5cm}{Rebound rate}} & Base & 2.25& 2.11& 82.92& 0.94& --& --& 1.05& -- \\
+      & $-10$\% & 2.25& 2.11& 83.72& 0.94& --& --& 1.05& -- \\
+      & $-50$\% & 2.25& 2.11& 87.31& 0.93& --& --& 1.05& -- \\
+      & No markups & 2.25& 2.12& 92.89& 0.94& --& --& 1.05& -- \\
+      \hline
+    \end{tabularx}
+  }
+  \begin{tablenotes}
+    \footnotesize
+    \item Note: Scenarios scale every sector's markup towards zero by the stated share, permanently from the base year; results are changes relative to the corresponding baseline in 2030.
+    \item[a] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
+    \item[b] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

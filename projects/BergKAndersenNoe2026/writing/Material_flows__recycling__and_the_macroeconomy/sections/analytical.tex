@@ -4,7 +4,7 @@ This section develops a simple analytical model to illustrate the main mechanism
 
 \subsection{Overview of analytical model}
 \label{s:analytical:overview}
-Firms in the final goods sector produce final goods from labor services and material goods. Use of material inputs generates production waste, a part of which is sorted as recyclable scrap. Firms in the material goods sector purchase both virgin materials and recyclable scrap to produce material goods that are sold to firms in the final goods sector. Households own all firms in the economy, supply labor services, and consume final goods.
+Firms in the final goods sector produce final goods from labor services and a material input. Use of the material input generates production waste, a part of which is sorted as recyclable scrap. A \emph{materials aggregator} purchases both virgin materials and recyclable scrap and combines them into the material input, which it sells to firms in the final goods sector. The aggregator is not a production sector in the conventional sense: it transforms no material physically and only describes how virgin and recycled materials substitute in use. Households own all firms in the economy, supply labor services, and consume final goods.
 
 \subsection{Final goods sector}
 \label{s:analytical:finalGoods}
@@ -14,9 +14,11 @@ A representative firm operating under perfect competition solves the problem
     \max_{L, R} \pi &= f (L, R) - w L - p R + p^R R^R  \qquad
     \text{st.} \quad R^R = \kappa R, \quad 0<\kappa<1,
 \end{align}
-where $\pi$ is profits, $L$ measures the labor input, $R$ measures the material input, $f(\cdot)$ measures the output of final goods, the price of final goods is normalized to one, $w$ is the wage rate, $p$ is the material good price, $R^R$ measures scrap recovered from the waste output of production, which may be recycled (e.g., scrap metal), and $p^R$ is the price of recyclable scrap. The production function $f(\cdot)$ is increasing and concave in both inputs and exhibits constant returns to scale in both inputs jointly.
+where $\pi$ is profits, $L$ measures the labor input, $R$ measures the material input, $f(\cdot)$ measures the output of final goods, the price of final goods is normalized to one, $w$ is the wage rate, $p$ is the price of the material input, $R^R$ measures scrap recovered from the waste output of production, which may be recycled (e.g., scrap metal), and $p^R$ is the price of recyclable scrap. The production function $f(\cdot)$ is increasing and concave in both inputs and exhibits constant returns to scale in both inputs jointly.
 
 The waste sorting effort of the final goods firm is reflected by a constant scrap rate $\kappa$. We abstract from non-recyclable waste, as this is inconsequential to the material rebound effect. One interpretation is that unsorted residual waste is disposed of in the natural environment at no private cost.
+
+The constraint $R^R=\kappa R$ is a reduced form of closed-loop recovery: the firm recovers scrap only from its own waste, at no cost, and cannot buy scrap from other firms. Scrap arises only in the final goods sector because it is the only sector that uses materials; the aggregator combines them without using them up. In the numerical model, every firm generates waste in proportion to its inputs and recovers part of it internally (\sref{s:CGE:wasteGeneration}), and \sref{s:results:technology:IRRcost} adds a cost to improvements in recovery.
 
 The first-order conditions associated with problem \eqref{eq:analytical:final_goods_problem} are
 \begin{align}
@@ -27,22 +29,22 @@ where $f_{L}'(\cdot)$ and $f_{R}'(\cdot)$ are the partial derivatives of $f(\cdo
 
 Intuitively, \eqref{eq:analytical:final_good_FOC} reflects that the marginal revenue of a production factor must equal its marginal cost. However, in contrast to typical economic models, valuable scrap is now part of the marginal revenue of the material input. As a consequence, more effective sorting implies that the material input becomes cheaper to use.
 
-\subsection{Material goods sector}
+\subsection{Materials aggregator}
 \label{s:analytical:resource}
-Aggregate supply of material goods, $R^S$, is given by 
+Aggregate supply of the material input, $R^S$, is given by
 \begin{align}
 \label{eq:analytical:natural_resource}
     R^S = R^V + \phi R^R, \quad 0<\phi \leq 1,
 \end{align}
 where $R^V$ measures the aggregate virgin material mass, and $R^R$ measures the aggregate recyclable scrap purchased from the final goods sector. The parameter $\phi$ reflects the effectiveness of recycling. As scrap contains impurities, it may take more than one tonne of recyclable scrap to replace one tonne of virgin materials, implying the boundary $\phi \leq 1$.
 
-A representative resource supplier purchases virgin materials and recyclable scrap to produce and sell the material good. The supplier maximizes profit $\pi^R$, taking market prices as given:
+A representative materials aggregator purchases virgin materials and recyclable scrap to produce and sell the material input. The aggregator maximizes profit $\pi^R$, taking market prices as given:
 \begin{align}
     \max_{R^V,R^R} \pi^R = p R^S - p^V R^V - p^R R^R \quad \text{st.} \quad R^S = R^V + \phi R^R,
 \end{align}
 where $p^V$ is the price of virgin materials.
 
-We consider an equilibrium where the resource supplier uses both virgin materials and recyclable scrap, implying the following first-order conditions:
+We consider an equilibrium where the aggregator uses both virgin materials and recyclable scrap, implying the following first-order conditions:
 \begin{align}\label{eq:analytical:resource:prices}
     p = p^V \quad \text{and} \quad \phi p = p^R.
 \end{align}
@@ -76,15 +78,15 @@ Finally, aggregate labor supply must equal aggregate labor demand:
 \label{s:analytical:scale_substitution}
 \subsubsection{Improved recycling}
 \label{s:analytical:scale_substitution:recycling}
-We start by analyzing the effect of an improved recycling technology in the material goods sector, increasing the effectiveness of recyclable scrap $\phi$. From \eqref{eq:analytical:natural_resource} it follows that
+We start by analyzing the effect of an improved recycling technology in the materials aggregator, increasing the effectiveness of recyclable scrap $\phi$. From \eqref{eq:analytical:natural_resource} it follows that
 \begin{align}
     \frac{\text{d} R^V}{\text{d} \phi} = \underbrace{\frac{\text{d} R}{\text{d} \phi}}_{\text{scale effect}} \;\underbrace{- R^R - \phi \frac{\text{d} R^R}{\text{d} \phi}}_{\text{substitution effect}}. 
 \end{align}
 The first term on the right-hand side reflects a scale effect. Recyclable scrap becomes more valuable following the technological improvement. An increased market price of scrap reduces the overall cost of using the material input for final goods firms, implying an increased demand for materials –- without regard to their source. Seen in isolation, this effect increases virgin material demand.
 
-The second and third terms reflect substitution effects. The second term captures that, assuming constant material demand by the final goods sector, the technological improvement increases the resource supplier's utilization of recyclable scrap, enabling it to substitute away from virgin materials.
+The second and third terms reflect substitution effects. The second term captures that, assuming constant material demand by the final goods sector, the technological improvement increases the aggregator's utilization of recyclable scrap, enabling it to substitute away from virgin materials.
 
-But material demand is not constant. Thus, the third term captures that increased demand for materials by the final goods sector increases its waste generation, and thereby its supply of recyclable scrap. This dampens the resource supplier's demand for virgin materials.
+But material demand is not constant. Thus, the third term captures that increased demand for materials by the final goods sector increases its waste generation, and thereby its supply of recyclable scrap. This dampens the aggregator's demand for virgin materials.
 
 In short, the scale effect comes into play as the economy becomes more material effective and thereby larger following the technological improvement. This increases the demand for all materials, including virgin materials. The substitution effect works in the opposite direction: more efficient recycling implies an increased utilization of recyclable scrap, decreasing demand for virgin materials. The net effect on virgin material use depends on the relative strength of these two effects.
 
