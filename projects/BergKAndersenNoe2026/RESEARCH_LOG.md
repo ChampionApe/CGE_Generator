@@ -1,0 +1,110 @@
+# Research log
+
+## 2026-09-14 — Stage 0 of the revision (post-reject at ReStud)
+
+Decision letter received (reject, R1 positive, R2/R4/R5 negative; no R3). Overleaf source copied to
+`writing/`. Ran Stage 0 of `review_september2026/REVISION_PLAN.md`; full write-up in
+`notes/stage0/STAGE0_FINDINGS.md`.
+
+- Value-weighted benchmark recomputed from saved solutions: backfire classification unchanged,
+  rates above one rise (exp 1: 1.33 → 1.55).
+- Costly technology improvement in exp 3 (`probe_costlyRCEff.py`): rate falls from 0.977 to 0.957
+  at break-even cost; metal/paper flip to just below one.
+- R2-2 export sign: not a code bug; primary waste has no trade values, treatment fee assumed equal
+  abroad, and the positively priced scrap R2 cites is classified as R in our mapping.
+- **Found a mass-balance inconsistency in the internal-recycling block** (`wasteGen_ExoIntRC`): the
+  ξ shock creates 194 kt of recycled metal without reducing tonnes treated, and pushes ξ above 1
+  in two sectors. A project-local corrected block (`py/massBalanceIntRC.py`) recalibrates exactly to
+  the 2019 data; under it exp 1 backfire rises to 1.79 (paper benchmark) / 2.32 (value), virgin
+  +3.1 % vs +1.4 %.
+- Environment: `GAMS46` conda env, `PYTHONUTF8=1`; the stored model pickle carries the old project
+  folder name and is patched at load in the scripts (see `probe_costlyRCEff.py`). A solve is ~6 s.
+
+**Afternoon (RKB approved):** corrected block adopted into the library (`gamsWaste.py`,
+`ExtProduction.py`, with `intRcEff0`/`intRcCost` for costly internal recycling); published model files
+backed up to `data/published_dec2025/`; model rebuilt via `2_CGE.ipynb` (2019 data reproduced exactly,
+WTFpar = 0). Shock set to ξ + 0.05 (feasible everywhere; +0.10 is not). `experiments.py::runIRR` now
+caps ξ at 1, uses Δexp = −Δξ κ W^G and takes a cost share `c`. All experiments re-run
+(`results/vMain_shocks_corrected`); exp. 1: virgin +1.59 %, Rb 1.745 (mass) / 2.245 (value); cost sweep
+c ∈ [0, 2] lowers Rb only to 1.52. Note started: `notes/REVISION_NOTE.md`.
+
+**Late morning:** cost share re-defined on the full private gain p_R + p^{W,ext} (`costBase='full'`,
+default): virgin use crosses zero at c* = 1.02 (exp 1) / 1.01 (exp 2a) — backfire disappears exactly at
+private break-even. Notebooks ported (`notes/stage0/port_notebooks.py`): 3_Shocks rebuilt on
+`experiments.py`, 4_Plots regenerated all figures, 5_Robust rerun on the five rebuilt variants (rows in
+`notes/stage0/robustness_rows.tex`). Found that robustness check 6 (uniform intensities) never differed
+from the baseline data. Overleaf project synced under `writing/` (RKB's `overleaf.py`, git remote).
+
+**Afternoon:** paper edited in `writing/` (compiles, 70 pp.): `Results_Sep26` figures, all seven
+robustness tables, five-point shock, appendix C.1/E.1/E.2 corrections, new §5.1.4 "Costly internal
+recycling" with the c-sweep table and c* ≈ 1, two invalidated claims in §5.1 rewritten. Fixed
+`B1_Data.ipynb` (uniform intensities were never implemented; now a real check, exp. 1 rate 1.42) and
+aligned experiment 7's subsidy to the 10 % of the text (3_Shocks had 25 %). Details and open items in
+`notes/REVISION_NOTE.md` §5.5–6.
+
+**Stage 2–3 (afternoon):** elasticity sweep (`notes/stage2/elasticity_sweep.py`): rebound 1.36–2.33
+over σ 0.1–1.5, c* ≈ 1 throughout — elasticity sets size, cost sets sign. Welfare (`welfare_EV.py`):
+EV from lifetime utility, break-even social cost s*; taxes' small positive EV is a terms-of-trade
+artefact (export elasticity check). Paper: new §5.1.5 (sigma figure), new §5.3 welfare table, literature
+and "what is different" paragraphs in §1.1, conclusion and abstract updated, six references added.
+Compiles, 74 pp. Details in `notes/REVISION_NOTE.md` §7.
+
+**14:30:** pushed to Overleaf (`overleaf.py push paper`, 94 files: nine sources, the bibliography, the
+`Results_Sep26` figures). `notes/REVISION_NOTE.md` §8 has the full regeneration recipe; §6 lists what
+to commit in `CGE_Generator` (nothing committed yet).
+
+Next: closure text (C5), virgin-definition terminology and embodied-content sensitivity (C7),
+value-weighted benchmark into appendix E, disposition margins (C8), then a coauthor read of the
+new §5.1.4–5.1.5 and §5.3 before any further text work.
+
+## 2026-09-15 — Stage 3: benchmark switch, restructure, two new experiments
+
+Referee-by-referee ownership for the resubmission elsewhere is now in
+`review_september2026/responsibilities.md` (merges REVISION_PLAN, action_plan and REVISION_NOTE; no
+response letter, no change-tracking against the rejected version). Scripts for everything below are in
+`notes/stage3/`.
+
+**The mechanical effect is now substitution-consistent** (R1-M2, R2-3). `py/report.py` computes
+Dexp = -(p_R/p_V) * dY_R as the main definition and keeps the one-for-one rate as `Rbv_alt`, so every
+experiment and every robustness variant reports both. Experiment 1's rebound rate is 2.25 against 1.74 on
+the old convention. The one-for-one convention has its own appendix with the two side by side, making the
+point that both benchmarks are negative, so Rb > 1 iff virgin use rises: the benchmark scales the distance
+from one and cannot move an experiment across it. Re-ran 3_Shocks, 4_Plots and 5_Robust on the new
+reporting (`chain3.py`, 33 min); appendix F rows rewritten from the executed notebook by
+`notes/stage3/update_robust_tables.py`, which supersedes the stage-0 version.
+
+**Section 5 restructured.** 5.1 now closes with one merged subsubsection "Costly technological
+improvements"; the welfare material moved to its own appendix with a pointer from 5.2; the old
+"Robustness" subsection is replaced by 5.3 "What makes recycling backfire?", led by the elasticity result.
+Plastic dropped from the experiment 1 rebound panel (its rate is ~60 under the consistent benchmark, since
+recycled plastic trades at a seventh of virgin) and reported in the text instead.
+
+**New: upward-sloping supply of virgin materials** (C5, R5) — `virgin_supply.py`, new 5.3.2. Imports are
+77-100 % of virgin metal, plastic, rubber and paper use, priced exogenously. Letting
+p_V/p_V0 = (X/Xbase)^psi, solved as a damped fixed point, damps the response in both directions:
+at psi = 1 the costless case falls from +1.59 % to +1.00 % virgin use and Rb from 2.25 to 1.79, while the
+saving at c = 1.5 falls from 0.70 % to 0.45 %. c* is invariant: 1.017 at psi = 0 to 1.015 at psi = 2. That
+is exact, not numerical - where virgin use is unchanged the supply rule returns the baseline price, so the
+feedback vanishes at the crossing whatever psi is. psi = 0 reproduces the fixed-price model exactly.
+
+**New: policy instruments at matched intensity** (R1-M4b) — `matched_intensity.py`, new welfare-appendix
+subsection. Each instrument scaled to a common 1 % (23.1 kt) cut in virgin use. The virgin tax needs
+1.24 % and costs 0.017 % of real GDP; the waste tax needs 3.75 % and costs 0.088 %, five times as much,
+because the virgin tax meets part of the target by substitution towards recycled material (+0.45 %) while
+the waste tax taxes recycled material's waste content too (-3.19 %). The textile mandate and the recycled
+subsidy cannot reach the target at any intensity. One point excluded: the subsidy at intensity 0.5 returns
+baseline lifetime utility to machine precision, a solver artefact.
+
+Also done: Table 15 retitled (R1-a); section 1.2 now states why three of the four policy instruments have
+no rebound rate (R2-3b). Paper compiles at 79 pp.; line endings normalised back to CRLF (the generator
+scripts wrote LF, which would have shown every line as changed on Overleaf). Pushed to Overleaf 22:5x,
+verified identical on a following dry-run pull.
+
+Next: still open are the C6 dynamics fork, whether the cost of improvement enters the analytical model,
+C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothing is committed in
+`CGE_Generator` yet.
+
+## 2026-11-11
+- Replied to Peter's "Forslag til revision efter ReStud": wrote `review_september2026/revision_plan_remaining.md`, listing open referee comments under (1) text [P,R], (2) data [T,P], (3) analytical model [P], (4) figures/tables/numbers [R], with what is already done.
+- Next: coauthors agree on the plan; open decisions are $s^*$ vs. "social cost", whether to drop the externality in the analytical model, and confirming that dynamics are left for a later paper.
+- Merged coauthor edits from `writing/Material_flows_original/` into `writing/Material_flows__recycling__and_the_macroeconomy/` (three-way against commit 19b0ed0; checkpoint 508c3d4 before merge). Coauthor changes: "estimate"->"calculate" in data.tex (R2-7), "Online appendix"->"Supplementary material" in main.tex, energy-rebound references with full metadata in the bib. Our citation keys renamed to the bib's (Fullerton2020, Fullerton1995, Dasgupta1974). Compiles cleanly. Not yet committed or pushed to Overleaf.

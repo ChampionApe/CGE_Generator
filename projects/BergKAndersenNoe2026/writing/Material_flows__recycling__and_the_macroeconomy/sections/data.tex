@@ -1,7 +1,6 @@
 \section{Data}
 \label{s:data}
-This section describes the data sources and methods used to aggregate the high-resolution 
-physical supply-use tables (PSUTs) and estimate material prices for virgin and recycled materials, respectively.
+This section describes the data sources and methods used to aggregate the high-resolution physical supply-use tables (PSUTs) and calculate mean material prices for virgin and recycled materials, respectively.
 
 First, we use Danish national accounts and material flow accounts (\sref{s:data:PSUTs}) to calibrate our numerical model in \sref{s:CGE:calibration} to market values and physical quantities in the base year 2020.
 Then, we develop a method to compute material prices from trade statistics (\sref{s:data:prices}). 
@@ -59,7 +58,7 @@ we first map the 134 commodities of the PSUTs (see \sref{s:data:PSUTs})\footnote
 to their 630 subgroups for which we can scrape data on commodity trade between Denmark and abroad.\footnote{
   International commodity trade data \citep{Anbro2021} is based on EU's 8-digit Combined Nomenclature (CN), which is a subdivision of the 6-digit HS codes (see \fnref{fn:data:HS-commodities}). We scrape the value and quantity of imports and exports of each of the 630 CN commodities from \href{https://statbank.dk/KN8Y}{StatBank.dk/KN8Y}, using the \Verb"PyDST" package by \citet{Larsen2020} to call Statistics Denmark's API.\label{fn:data:CN-commodities}
 }
-Then, we estimate the common material price $(p_{m,s})$ for each material group-source pair $(m,s)$ as the average price of traded commodities weighted by trade volume and total throughput.\footnote{
+Then, we calculate the common material price $(p_{m,s})$ for each material group-source pair $(m,s)$ as the average price of traded commodities weighted by trade volume and total throughput.\footnote{
   Material prices $p_{m,s}$ in \tref{t:data:prices} and panel (b) of \fref{fig:data:prices:plastic} are derived from \eqref{eq:data:prices:h}--\eqref{eq:data:prices:m_s} of \aref{a:data:prices:formulas}.
 }
 
