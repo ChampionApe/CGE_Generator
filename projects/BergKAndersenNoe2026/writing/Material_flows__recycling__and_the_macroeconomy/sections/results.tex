@@ -30,7 +30,7 @@ This section presents results from seven experiments conducted in our numerical 
   \end{threeparttable}
 \end{table}
 
-We start by analyzing the effects of technological shocks (\sref{s:results:technology}). One can think of knowledge spillovers from abroad or knowledge obtained from a past R\&D project. The technological shocks are easy to grasp and implement, but they might exaggerate the rebound effect as the gains are obtained costlessly. We will return to this issue below. We then proceed to policy instruments like mandates to recycle, waste taxes, and taxes on virgin material use (\sref{s:results:policy}). Finally, we investigate the robustness of our results (\sref{s:results:robust}).
+We start by analyzing the effects of technological shocks (\sref{s:results:technology}). One can think of knowledge spillovers from abroad or knowledge obtained from a past R\&D project. The technological shocks are easy to grasp and implement, but they might exaggerate the rebound effect as the gains are obtained costlessly. We will return to this issue below. We then proceed to policy instruments like mandates to recycle, waste taxes, and taxes on virgin material use (\sref{s:results:policy}). Finally, we ask which features of the model the results depend on (\sref{s:results:backfire}).
 
 \subsection{Technological shocks}
 \label{s:results:technology}
@@ -38,22 +38,22 @@ We start by analyzing the effects of technological shocks (\sref{s:results:techn
 % EXPERIMENT 1
 \begin{experiment}[Improved internal recycling efficiency for all materials]
   \label{ex:results:technology:IRRall}
-  Considering \eqref{eq:WGD:YR}, we simultaneously increase the parameter $\xi_m$ by 10 percentage points for all materials that are already recycled internally (metal, paper, and plastic).
+  Considering \eqref{eq:WGD:YR}, we simultaneously increase the parameter $\xi_m$ by 5 percentage points for all materials that are already recycled internally (metal, paper, and plastic).
 \end{experiment}
 \noindent
 Since rubber and textile are exclusively recycled through external waste management, they are only affected via general equilibrium dynamics.
-For experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}, we compute the expected effect as a ceteris paribus effect by assuming that increased supply of recycled materials replaces virgin materials one-for-one elsewhere in the economy. That is, we use \eqref{eq:shocks:technology:IRR:YR} and \eqref{eq:shocks:technology:IRR:expected} from \aref{a:shocks:technology:IRR} to measure the rebound rate \eqref{eq:Rebound}.
+For experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}, we compute the expected effect as a ceteris paribus effect: the additional supply of recycled material replaces virgin material elsewhere in the economy at the rate at which the two substitute in production, which at the calibrated optimum is their relative price. That is, we use \eqref{eq:shocks:technology:IRR:YR} and \eqref{eq:shocks:technology:IRR:expected} from \aref{a:shocks:technology:IRR} to measure the rebound rate \eqref{eq:Rebound}. Whether a shock backfires does not depend on this choice: the expected effect is negative whichever displacement rate is used, so $\mathcal{R}_m$ exceeds unity if and only if virgin material use rises. The benchmark sets how far the rebound rate lies from unity, not which side of it the experiment falls on (\aref{a:benchmark}).
 
 \begin{figure}
     \centering
     \caption{Aggregate effects of improved internal recycling [\exref{ex:results:technology:IRRall}]}
     \label{fig:results:IRRall:sums}
     \begin{subfigure}[t]{.49\textwidth}
-    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp1_ReboundTot.pdf}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp1_ReboundTot.pdf}
     \caption{Rebound effect}
     \end{subfigure}
     \begin{subfigure}[t]{.49\textwidth}
-    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp1_MaterialTOt.pdf}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp1_MaterialTot.pdf}
     \caption{Change in material throughput}
     \end{subfigure}
 \end{figure}
@@ -62,7 +62,7 @@ For experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technolog
 
 Intuitively, the technological shock increases the economy's overall resource efficiency. This productivity shock increases the size of the economy. This leads to an increase in the demand for all materials. On the other hand, the supply of recycled materials increases. In isolation, this effect increases the use of recycled materials which substitutes for virgin materials. A rebound rate greater than unity reflects that the scale effect dominates the substitution effect.
 
-Note that the rebound effect increases over time. This is due to capital accumulation. The indirect productivity shock increases the demand for both materials and capital. Yet, capital does not immediately adjust due to convex adjustment costs. As capital accumulates, the scale effect amplifies, resulting in a stronger rebound effect.  
+The rebound rate is largest on impact and declines only marginally over time as capital adjusts, so the result does not hinge on the dynamics of capital accumulation.
 
 \begin{figure}
   \centering
@@ -71,31 +71,35 @@ Note that the rebound effect increases over time. This is due to capital accumul
   % Top row - images only - vertical align at the top
   \begin{subfigure}{.49\textwidth}
     \adjustbox{valign=t}{
-      \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp1_Rebound.pdf}
+      \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp1_Rebound.pdf}
     }
   \end{subfigure}
   \begin{subfigure}{.49\textwidth}
     \adjustbox{valign=t}{
-      \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp1_Material.pdf}
+      \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp1_Material.pdf}
     }
   \end{subfigure}
   % Bottom row - captions only
   \begin{subfigure}{.49\textwidth}
-    \caption{Rebound effect}
+    \caption{Rebound effect, metal and paper}
   \end{subfigure}
   \begin{subfigure}{.49\textwidth}
     \caption{Change in material throughput, 2030}
   \end{subfigure}
+  \caption*{
+    \footnotesize
+    Note: Panel (a) omits plastic, whose rebound rate is around 60 over the period. See the text.
+  }
 \end{figure}
 
-Panel (a) of \fref{fig:results:IRRall:acrossM} shows rebound effects for the three internally recycled materials. The rebound effect is strongest for plastic, but the rebound rate is notably above one in all three cases. Panel (b) shows relative changes in virgin, recycled, and total material use. In all cases, recycled material use increases as expected, but so does virgin material use.
+Panel (a) of \fref{fig:results:IRRall:acrossM} shows rebound effects for metal and paper, the rate being 2.1 and 4.6 in 2030. Both are well above one. The rate for plastic is left out of the figure because it is an order of magnitude larger, around 60 throughout the period. Rebound rates are not comparable in magnitude across material groups: the rate measures the response against the expected effect \eqref{eq:shocks:technology:IRR:expected}, which is proportional to the relative price of recycled and virgin material. That price ratio is close to three fifths for metal but only about one seventh for paper and plastic, so the same behavioral response produces a much larger rate for the latter two. The level of virgin material use in panel (b) is therefore the more informative comparison across materials, and the rate the more informative comparison across experiments for a given material. Panel (b) shows relative changes in virgin, recycled, and total material use. For the three materials that are recycled internally, recycled material use increases as expected, but so does virgin material use.
 %\footnote{Such increases in virgin material use might be overlooked if the circular transition is solely measured in terms of relative policy targets (e.g., a narrow focus on increasing the share that secondary materials make up of total material use), as we illustrate in detail in \aref{a:SMU}.}
-This is also true for rubber and textile, although these materials are not directly affected by the shock.
+Virgin material use also rises for rubber and textile, although these materials are not directly affected by the shock; the use of recycled textile falls as the economy substitutes towards the now cheaper metal, paper, and plastic.
 
 % EXPERIMENT 2
 \begin{experiment}[Improved internal recycling efficiency for one material]
   \label{ex:results:technology:MetalVsPlastic}
-  For comparability with \exref{ex:results:technology:IRRall}, we again consider a 10 percentage point increase in the internal recycling efficiency $\xi_m$ but only apply this technological shock to one material group at a time, focusing on metal and plastic, respectively.
+  For comparability with \exref{ex:results:technology:IRRall}, we again consider a 5 percentage point increase in the internal recycling efficiency $\xi_m$ but only apply this technological shock to one material group at a time, focusing on metal and plastic, respectively.
 \end{experiment}
 \noindent
 \Fref{fig:results:IRR:MetalVsPlastic} compares the difference in rebound effects between experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}.
@@ -105,11 +109,11 @@ This is also true for rubber and textile, although these materials are not direc
     \caption{Material-specific effects of improved internal recycling [\exref{ex:results:technology:IRRall} vs. \ref{ex:results:technology:MetalVsPlastic}]}
     \label{fig:results:IRR:MetalVsPlastic}
     \begin{subfigure}[t]{.49\textwidth}
-    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp2_ReboundMetal.pdf}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp2_ReboundMetal.pdf}
     \caption{Metal}
     \end{subfigure}
     \begin{subfigure}[t]{.49\textwidth}
-    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp2_ReboundPlastic.pdf}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp2_ReboundPlastic.pdf}
     \caption{Plastic}
     \end{subfigure}
 \end{figure}
@@ -122,18 +126,18 @@ Panel (a) shows that the demand for metal inputs increases more from a positive 
   We improve the recycling technology of the solid waste management sector. Specifically, we increase the parameter $\underline{\alpha}_{m}$ of \eqref{eq:WTD:Technology:A} by 0.1 for all materials simultaneously.
 \end{experiment}
 \noindent
-The expected effect is computed by assuming that the increased supply of recycled materials following the technological improvement replaces virgin materials one-for-one elsewhere in the economy (see \aref{a:shocks:technology:RCEff} for details).
+The expected effect is computed by assuming that the increased supply of recycled materials following the technological improvement replaces virgin materials elsewhere in the economy at their relative price (see \aref{a:shocks:technology:RCEff} for details).
 
 \begin{figure}
     \centering
     \caption{Aggregate effects of improved recycling of primary waste [\exref{ex:results:technology:RCEff}]}
     \label{fig:results:RCEff:sums}
     \begin{subfigure}{.49\textwidth}
-    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp3_ReboundTot.pdf}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp3_ReboundTot.pdf}
     \caption{Rebound effect}
     \end{subfigure}
     \begin{subfigure}{.49\textwidth}
-    \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp3_MaterialTot.pdf}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp3_MaterialTot.pdf}
     \caption{Change in material use}
     \end{subfigure}
 \end{figure}
@@ -153,12 +157,12 @@ Panel (a) in \fref{fig:results:RCEff:acrossM} shows that the rebound rate is abo
     % Top row - images only - vertical align at the top
     \begin{subfigure}{.49\textwidth}
         \adjustbox{valign=t}{
-            \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp3_Rebound.pdf}
+            \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp3_Rebound.pdf}
         }
     \end{subfigure}
     \begin{subfigure}{.49\textwidth}
         \adjustbox{valign=t}{
-            \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp3_Material.pdf}
+            \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp3_Material.pdf}
         }
     \end{subfigure}
     % Bottom row - captions only
@@ -172,10 +176,43 @@ Panel (a) in \fref{fig:results:RCEff:acrossM} shows that the rebound rate is abo
 
 The rebound effect in \exref{ex:results:technology:RCEff} is not as strong as in experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}. This is due to a weaker scale effect, as the shock does not directly affect productivity outside the solid waste management sector. There is an indirect effect, as the increase in the supply of recycled materials reduces the cost of the aggregate material input. In addition, the cost of waste management services decreases, as the shock creates additional incomes -- and thereby lower unit costs -- for solid waste management firms through sales of recycled materials. Yet, this effect is dampened by foreign competition in waste management.
 
-\subsubsection{Remarks on technological shocks}
+\subsubsection{Costly technological improvements}
+\label{s:results:technology:IRRcost}
 Results from the three first experiments reveal strong rebound effects associated with positive technological shocks. In experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}, the overall rebound effect exceeds unity, implying that the shocks make the economy more dependent on virgin materials. We also saw that recycled material use generally increases. This, together with the rebound rate above one, implies a greater material throughput. Meanwhile, income and consumption increase, highlighting an underlying trade-off between consumption and virgin material dependency.
 
-The technological improvements considered above come as manna from heaven. This eases the understanding of the model dynamics, but it also limits the interpretation of the shocks. Importantly, the costless nature of the shocks might amplify the rebound effect compared to costly incentives, as such incentives would weaken the scale effect by absorbing productive resources. On the other hand, costly recycling initiatives would increase the marginal cost of producing recycled materials, thereby pushing up the market price of these materials. This would weaken the substitution effect. From a theoretical point of view, the net effect is likely ambiguous. In \sref{s:results:policy}, we consider policy instruments that change incentives without changing available technologies.
+The technological improvements considered above come as manna from heaven. This eases the understanding of the model dynamics, but it also limits the interpretation of the shocks. Importantly, the costless nature of the shocks might amplify the rebound effect compared to costly improvements, as such improvements would weaken the scale effect by absorbing productive resources \citep[cf.][]{FullertonTa2020}. We therefore make the improvement costly.
+We repeat \exref{ex:results:technology:IRRall} while requiring that each additional tonne recovered in-house uses productive resources. Specifically, recovering one more tonne requires $\gamma_{i,m}$ units of the residual waste management service that firms already purchase from the solid waste management sector, cf. \sref{s:CGE:wasteGeneration}, and the input requirement is set relative to the private gain from recovering that tonne -- the recycled material price plus the avoided external treatment cost -- at baseline prices:
+\begin{align*}
+  \gamma_{i,m}\,p_W^D = c\left(p_{m,R}^D + p_{i,m}^{W,ext}\right).
+\end{align*}
+The cost share $c$ is the single parameter of the exercise: $c=0$ is \exref{ex:results:technology:IRRall}, and at $c=1$ the improvement exactly breaks even for the firm at baseline prices. The expected effect \eqref{eq:shocks:technology:IRR:expected} is unchanged. \Aref{a:shocks:technology:IRRcost} gives the implementation.
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Improved internal recycling for all materials at cost share $c$, 2030}
+    \label{t:results:IRRcost}
+    \footnotesize
+    \begin{tabular}{lrrrrrrrr}
+    \toprule
+    Cost share $c$ & $0$ & $0.25$ & $0.5$ & $0.75$ & $1$ & $1.25$ & $1.5$ & $2$ \\
+    \midrule
+    Change in virgin material use (\%) & 1.59 & 1.16 & 0.78 & 0.40 & 0.02 & -0.34 & -0.70 & -1.41 \\
+    Change in recycled material use (\%) & 1.82 & 1.46 & 1.14 & 0.84 & 0.56 & 0.29 & 0.03 & -0.46 \\
+    Rebound rate & 2.25 & 1.91 & 1.61 & 1.31 & 1.02 & 0.73 & 0.45 & -0.10 \\
+    Change in real GDP (\%) & 0.080 & 0.067 & 0.055 & 0.042 & 0.029 & 0.016 & 0.004 & -0.022 \\
+    \bottomrule
+    \end{tabular}
+    \caption*{
+      \footnotesize
+      Note: $c=0$ reproduces \exref{ex:results:technology:IRRall}. At $c=1$ the resource cost of recovering one more tonne equals the recycled material price plus the avoided external treatment cost at baseline prices. Rebound rate as in \eqref{eq:Rebound}.
+    }
+  \end{threeparttable}
+\end{table}
+
+\Tref{t:results:IRRcost} shows that the response is close to linear in the cost share and that virgin material use crosses zero at $c\approx 1$: backfire disappears exactly where the improvement stops being privately profitable. With costless improvements the scale effect dominates; once the improvement absorbs its own private return, the substitution effect dominates. The costless case of \exref{ex:results:technology:IRRall} is therefore an upper bound on the rebound effect. Real GDP remains above its baseline level up to a cost share of roughly 1.6, so there is a range of moderately unprofitable improvements that raise output while lowering virgin material use. The same pattern holds when only metal is shocked (\exref{ex:results:technology:MetalVsPlastic}), with the crossing at $c\approx 1$ as well.
+
+In \sref{s:results:policy}, we turn to policy instruments that change incentives without changing available technologies.
 
 \subsection{Policy instruments}
 \label{s:results:policy}
@@ -193,7 +230,7 @@ Naturally, the first policy instrument to consider from an economist's perspecti
     \centering
     \caption{Material use effects in 2030 of a virgin material tax [\exref{ex:results:policy:Vtax}]}
     \label{fig:results:Vtax}
-    \includegraphics[width=.49\textwidth]{1_figures/Results_Sep25/Exp4_Material.pdf}
+    \includegraphics[width=.49\textwidth]{1_figures/Results_Sep26/Exp4_Material.pdf}
 \end{figure}
 
 Consistent with theory, \fref{fig:results:Vtax} shows that virgin material taxation generally lowers the demand for virgin materials, increasing the demand for most recycled materials. Hence, the policy works as intended if the objective is to reduce the dependence on virgin materials. However, the reduction in virgin material use comes at a cost, in the form of a decline in GDP and aggregate consumption.
@@ -210,7 +247,7 @@ In our framework, introducing a waste tax incentivizes reduction in inputs that 
     \centering
     \caption{Material use effects in 2030 of a waste tax [\exref{ex:results:policy:WasteTax}]}
     \label{fig:results:WasteTax}
-    \includegraphics[width=.49\textwidth]{1_figures/Results_Sep25/Exp5_Material.pdf}
+    \includegraphics[width=.49\textwidth]{1_figures/Results_Sep26/Exp5_Material.pdf}
 \end{figure}
 
 \Fref{fig:results:WasteTax} shows relative changes in material use. For most material groups, total material use declines as the waste tax indirectly increases the cost of these inputs. However, the waste tax does not necessarily ensure a reduction in virgin material use. This is clear for paper. Since recycled materials have a lower value than virgin materials, the waste tax increases the relative price of recycled materials. Thus, the use of recycled materials declines in all cases and the relative decline is larger than that of virgin materials.
@@ -232,12 +269,12 @@ Panel (a) of \fref{fig:results:RCMandate} shows that the rebound rate is just ab
     % Top row - images only - vertical align at the middle
     \begin{subfigure}{.49\textwidth}
         \adjustbox{valign=m}{
-            \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp6_ReboundTot.pdf}
+            \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp6_ReboundTot.pdf}
         }
     \end{subfigure}
     \begin{subfigure}{.49\textwidth}
         \adjustbox{valign=m}{
-            \includegraphics[width=\textwidth]{1_figures/Results_Sep25/Exp6_Material.pdf}
+            \includegraphics[width=\textwidth]{1_figures/Results_Sep26/Exp6_Material.pdf}
         }
     \end{subfigure}
     % Bottom row - captions only
@@ -263,17 +300,95 @@ So far, only a tax on virgin materials has decreased virgin material use across 
     \centering
     \caption{Material use effects in 2030 of a recycled material subsidy [\exref{ex:results:policy:SubsidyRecyc}]}
     \label{fig:results:SubsidyRecyc}
-    \includegraphics[width=.49\textwidth]{1_figures/Results_Sep25/Exp7_Material.pdf}
+    \includegraphics[width=.49\textwidth]{1_figures/Results_Sep26/Exp7_Material.pdf}
 \end{figure}
 
 As shown in \fref{fig:results:SubsidyRecyc}, the subsidy increases recycled material use as well as total material use across all considered materials. However, the policy has little effect on virgin material use, and the effect can be both positive and negative depending on the considered material group.
 
 Intuitively, the subsidy not only reduces the cost of recycled materials, it also reduces the cost of the aggregate material input. The latter is associated with a strong scale effect, and the total effect on virgin material use is close to zero.
 
-\subsection{Robustness}
+The instruments above are applied at different intensities and have different effects on income, so the change in virgin material use is not on its own a basis for ranking them. \Aref{a:welfare} reports the consumption-equivalent welfare change of each experiment and the social cost of virgin material use at which each would break even. Per tonne of virgin material saved, the virgin material tax dominates the waste tax, and both dominate the mandate and the subsidy, which save no virgin material at all. \Aref{a:welfare:matched} repeats the comparison with each instrument scaled to deliver the same reduction in virgin material use, and the ranking is unchanged.
+
+\subsection{What makes recycling backfire?}
+\label{s:results:backfire}
+The experiments above share a pattern: costless improvements in recycling raise virgin material use, and the same improvement lowers it once it has to pay for itself. This subsection asks which features of the model that pattern depends on. We consider the ease with which materials substitute for other inputs, which is the parameter the analytical model singles out; the private return to recovering a tonne of scrap, which is the parameter the numerical model singles out; and the elasticity of supply of virgin materials, which the baseline model fixes.
+
+\subsubsection{The elasticity of substitution}
+\label{s:results:technology:sigma}
+\Pref{pro2} singles out the elasticity of substitution between labor and materials as the parameter that governs whether improved recycling backfires. Its counterpart in the numerical model is $\sigma_z$, the elasticity between the material-service aggregate and the aggregate of other production factors in \fref{fig:CGE:nestY}, calibrated at 0.64 together with the elasticity between services and materials, $\sigma_{zym}$. \Fref{fig:results:sigma} varies $\sigma_z$ alone and both elasticities jointly from 0.1 to 1.5, recalibrating the model at each value, and repeats \exref{ex:results:technology:IRRall} at cost shares $c\in\{0, 0.5, 1, 1.5\}$.
+
+\begin{figure}
+    \centering
+    \caption{Improved internal recycling [\exref{ex:results:technology:IRRall}] for alternative elasticities of substitution}
+    \label{fig:results:sigma}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/ExpSigma_Rebound.pdf}
+    \caption{Rebound rate, costless improvement}
+    \end{subfigure}
+    \begin{subfigure}[t]{.49\textwidth}
+    \includegraphics[width=\textwidth]{1_figures/Results_Sep26/ExpSigma_Cstar.pdf}
+    \caption{Cost share at which virgin material use is unchanged}
+    \end{subfigure}
+    \caption*{
+      \footnotesize
+      Note: Each point recalibrates the model with the elasticity $\sigma_z$ of the top production nest, or $\sigma_z$ and $\sigma_{zym}$ jointly, set to the value on the horizontal axis (baseline 0.64, dashed line), and repeats \exref{ex:results:technology:IRRall} in 2030. Panel (b) interpolates the cost share of \sref{s:results:technology:IRRcost} at which the change in virgin material use crosses zero.
+    }
+\end{figure}
+
+Panel (a) confirms the direction of \pref{pro2}: the rebound rate rises with the elasticity of substitution, from 1.60 at $\sigma=0.1$ to 3.22 at $\sigma=1.5$ when both elasticities move, and from 2.12 to 2.42 when only $\sigma_z$ moves. But the rate stays above one over the entire range, including values far into the gross-complements region where \pref{pro2} leaves the sign open. Panel (b) shows why the elasticity does not decide the sign: the cost share at which backfire ends stays between 0.95 and 1.05 for every elasticity. In the numerical model, the elasticity of substitution governs the size of the rebound effect, and the cost of the improvement governs its sign.
+
+The reason is a channel the analytical model, which has no waste treatment, does not contain. Recovering one more tonne of scrap in-house both supplies recycled material and removes a tonne from external treatment, and the avoided treatment cost is two to three times the recycled material price for metal (\sref{s:CGE:calibration:SWM}). This second private return finances the scale effect irrespective of how easily materials substitute for other inputs. Once the improvement absorbs its own return, the return is gone and the substitution effect prevails, whatever the elasticity.
+
+\subsubsection{The supply of virgin materials}
+\label{s:results:backfire:virginSupply}
+The model of \sref{s:CGE} buys virgin materials abroad at a price that does not respond to the quantity bought. This is the conventional small open economy treatment, and it matters here because imports are where virgin materials come from: of the virgin material used domestically in 2030, imports account for 77\% of the metal, 88\% of the plastic, 95\% of the rubber, and all of the paper. A constant import price switches off the channel through which scarcity would raise the cost of virgin material as the economy uses more of it, and that is the channel a rebound effect would otherwise run into.
+
+We therefore let the supply price of virgin material rise with the quantity used,
+\begin{align}
+  \label{eq:results:virginSupply}
+  \frac{p_{m,V}^{F}}{\overline{p}_{m,V}^{F}} = \left(\frac{X_m}{\overline{X}_m}\right)^{\psi},
+\end{align}
+where $X_m$ is economy-wide use of virgin material $m$, $\overline{X}_m$ its baseline path, and $\psi\geq 0$ the elasticity of the supply price with respect to that use. The rule holds with equality along the baseline, so the baseline path is unchanged and nothing is recalibrated; $\psi=0$ returns the model of the preceding sections. \Aref{a:shocks:virginSupply} gives the implementation.
+
+The parameter has two readings. If Denmark alone improves its recycling, $\psi=\omega_m/\eta_m$, where $\eta_m$ is the elasticity of world supply and $\omega_m$ Denmark's share of the world market for material $m$. That share is small enough to make $\psi$ indistinguishable from zero, which is the case for the baseline treatment. If instead the improvement is adopted everywhere, $\omega_m=1$ and $\psi=1/\eta_m$, so values between $0.5$ and $2$ correspond to world supply elasticities between $2$ and $0.5$. \Tref{t:results:virginSupply} reports the range.
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Improved internal recycling [\exref{ex:results:technology:IRRall}] with an upward-sloping supply of virgin materials, 2030}
+    \label{t:results:virginSupply}
+    \footnotesize
+    \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{4}{c}{Change in virgin material use (\%)} & & \\
+    \cmidrule(lr){2-5}
+    Supply elasticity & $c=0$ & $c=0.5$ & $c=1$ & $c=1.5$ & Rebound rate, $c=0$ & $c^*$ \\
+    \midrule
+    $0$ & 1.59 & 0.78 & 0.02 & -0.70 & 2.25 & 1.02 \\
+    $0.25$ & 1.38 & 0.68 & 0.02 & -0.62 & 2.09 & 1.02 \\
+    $0.5$ & 1.23 & 0.60 & 0.02 & -0.55 & 1.96 & 1.02 \\
+    $1$ & 1.00 & 0.49 & 0.01 & -0.45 & 1.79 & 1.02 \\
+    $2$ & 0.74 & 0.36 & 0.01 & -0.34 & 1.58 & 1.02 \\
+    \bottomrule
+    \end{tabular}
+    \caption*{
+      \footnotesize
+      Note: $\psi$ is the elasticity of the virgin material supply price with respect to virgin material use, \eqref{eq:results:virginSupply}; $\psi=0$ is the model of \sref{s:results:technology}. $c$ is the cost share of \sref{s:results:technology:IRRcost}, and $c^*$ the cost share at which the change in virgin material use crosses zero.
+    }
+  \end{threeparttable}
+\end{table}
+
+An upward-sloping supply curve dampens the response without changing its direction anywhere in this range. At $\psi=1$, a world supply elasticity of unity, the increase in virgin material use in the costless case falls from 1.59\% to 1.00\% and the rebound rate from 2.25 to 1.79. The damping runs in both directions: at a cost share of $1.5$, where the improvement lowers virgin material use, the reduction also shrinks, from 0.70\% to 0.45\%, and the import price of virgin metal falls by 0.65\% instead of rising by 1.42\%. The price responds to the quantity, so it always works against whatever the improvement does.
+
+The cost share at which backfire ends is essentially unaffected, with variation only at the third decimal across $\phi \in [0, 2]$. This is not a numerical coincidence. Where virgin material use is unchanged, $X_m=\overline{X}_m$ and \eqref{eq:results:virginSupply} returns the baseline price, so the price feedback vanishes exactly at the point where the rebound changes sign, whatever the value of $\psi$.\footnote{
+  Exactly, if every material group is unchanged there; the crossing is defined on the aggregate, and at $c=1$ the implied change in the import price of virgin metal is 0.02\% at $\psi=1$.
+}
+The elasticity of virgin material supply therefore scales the material rebound effect. It does not decide whether recycling backfires.
+
+\subsubsection{Other parameters of the production structure}
 \label{s:results:robust}
 To check the robustness of our results, we conduct a series of experiments in \aref{a:robust} where we change key parameters in our production structure.
 \Aref{a:robust:elasticities} shows results of our seven experiments given different elasticities of substitution, including elasticities between virgin and recycled materials (\tref{table:robust_ZMm}), between material groups (\tref{table:robust_ZM}), between material origins (\tref{table:robust_ZMo}), and between services and materials as well as between the service-material aggregate and other production factors (\tref{table:robust_ZMY}).
 Tables \ref{table:robust_WGI}--\ref{table:robust_RT} in \aref{a:robust:treatment_generation} consider different waste generation intensities and recycling efficiencies.
 
-We find that our results are largely insensitive to the size of any of these parameters.
+We find that our results are largely insensitive to the size of any of these parameters. The one exception is the elasticity between services and materials (\tref{table:robust_ZMY}): at its high value, the improved recycling technology of \exref{ex:results:technology:RCEff} and the recycling mandate of \exref{ex:results:policy:RCMandate} also show rebound rates above one, both moving from leaving virgin material use unchanged to raising it. The rates reported for the mandate and for \exref{ex:results:technology:MetalVsPlastic}b in that column are large for the reason given in \sref{s:results:technology}: their expected effects are a small fraction of a kilotonne, so a modest change in virgin material use yields a large ratio. The change in virgin material throughput in the upper panel is the quantity to read across columns.

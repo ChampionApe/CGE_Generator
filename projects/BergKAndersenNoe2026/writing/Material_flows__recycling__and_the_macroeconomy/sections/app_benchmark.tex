@@ -1,0 +1,55 @@
+\section{The one-for-one displacement benchmark}
+\label{a:benchmark}
+The expected effect \eqref{eq:shocks:technology:IRR:expected} values the additional supply of recycled material
+at the rate at which it substitutes for virgin material, $p_{m,R}/p_{m,V}$. An alternative convention, closer to
+the way the energy rebound literature states savings in physical units, is to let one tonne of recycled material
+stand for one tonne of virgin material,
+\begin{align}
+  \label{eq:benchmark:onetoone}
+  \widetilde{\Delta}_m^{\text{exp}} \equiv -\Delta Y_{m,R}.
+\end{align}
+The two differ by the baseline price ratio, which is well below one in every material group:
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+ & Metal & Paper & Plastic & Rubber & Textile \\
+\midrule
+$p_{m,R}/p_{m,V}$ in 2030 & 0.60 & 0.14 & 0.14 & 0.04 & 0.17 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Because $\widetilde{\Delta}_m^{\text{exp}}$ and $\Delta_m^{\text{exp}}$ have the same sign, the two conventions
+never disagree about whether an experiment backfires: by \eqref{eq:Rebound} the rebound rate exceeds unity exactly
+when virgin material use rises, whichever negative benchmark is in the denominator. What the convention changes is
+how far the rate lies from unity. Since recycled material is cheaper than virgin material, the one-for-one
+convention overstates the expected saving and therefore understates the rebound rate, as \tref{t:benchmark} shows.
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Rebound rates under the two displacement benchmarks, 2030}
+    \label{t:benchmark}
+    \footnotesize
+    \begin{tabular}{lrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Expected effect (kt)} & & \multicolumn{2}{c}{Rebound rate} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){5-6}
+    Experiment & \eqref{eq:shocks:technology:IRR:expected} & \eqref{eq:benchmark:onetoone} & $\Delta^{\text{T}}$ (kt) & \eqref{eq:shocks:technology:IRR:expected} & \eqref{eq:benchmark:onetoone} \\
+    \midrule
+    \ref{ex:results:technology:IRRall} & -29.4 & -49.2 & 36.7 & 2.25 & 1.74 \\
+    \ref{ex:results:technology:MetalVsPlastic}a & -29.4 & -48.7 & 32.5 & 2.11 & 1.67 \\
+    \ref{ex:results:technology:MetalVsPlastic}b & -0.0 & -0.3 & 4.0 & 82.92 & 12.48 \\
+    \ref{ex:results:technology:RCEff} & -6.3 & -24.8 & -0.4 & 0.94 & 0.98 \\
+    \ref{ex:results:policy:RCMandate} & -0.3 & -2.0 & 0.0 & 1.05 & 1.01 \\
+    \bottomrule
+    \end{tabular}
+    \caption*{
+      \footnotesize
+      Note: Expected and total effects are economy-wide changes in virgin material use in kilotonnes, summed over
+      material groups. $\Delta^{\text{T}}$ is the change the model produces and is the same under both
+      conventions. Rebound rates are computed from \eqref{eq:Rebound}.
+    }
+  \end{threeparttable}
+\end{table}

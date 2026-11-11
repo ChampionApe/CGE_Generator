@@ -1,0 +1,78 @@
+\section{Welfare effects}
+\label{a:welfare}
+The rebound rate of \eqref{eq:Rebound} is a physical measure and ranks the instruments of \sref{s:results:policy} only by the virgin material they save. The model contains no environmental damages, so it cannot price that saving. This appendix therefore adds a welfare criterion in two steps, allowing the instruments to be ranked by what they cost as well as by what they save. First, we compute the consumption-equivalent welfare change of each experiment from households' lifetime utility, i.e., the uniform proportional change in the composite of consumption and labor supply in households' GHH preferences that leaves the household as well off in the baseline as in the experiment.\footnote{
+  With CRRA utility over the composite, lifetime utility scales with the power $1-\theta$ of a proportional change in the composite, so the equivalent variation follows directly from the ratio of lifetime utilities. We report it as a share of the composite and, in money, as the same share of consumption expenditure in 2030.
+}
+Second, we attach an assumed social cost $s$ per kilogram of virgin material use, so that the net social benefit of an experiment is the equivalent variation minus $s$ times the change in virgin material use. Rather than picking $s$, we report the break-even value $s^*$ at which the net benefit is zero.
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Welfare effects and break-even social cost of virgin material use, 2030}
+    \label{t:results:welfare}
+    \footnotesize
+    \begin{tabular}{l r r r r r}
+    \toprule
+    Experiment & EV (\%) & EV (bn DKK/yr) & Real GDP (\%) & $\Delta$ virgin (kt) & $s^*$ (DKK/kg) \\
+    \midrule
+    \ref{ex:results:technology:IRRall} & +0.159 & +1.51 & +0.080 & +36.7 & 41 \\
+    \ref{ex:results:technology:MetalVsPlastic}a & +0.156 & +1.48 & +0.078 & +32.5 & 45 \\
+    \ref{ex:results:technology:MetalVsPlastic}b & +0.003 & +0.03 & +0.002 & +4.0 & 8 \\
+    \ref{ex:results:technology:RCEff} & +0.004 & +0.04 & +0.003 & -0.4 & $\geq 0$ \\
+    \ref{ex:results:policy:Vtax} & +0.042 & +0.40 & -0.129 & -173.2 & $\geq 0$ \\
+    \ref{ex:results:policy:WasteTax} & +0.008 & +0.08 & -0.233 & -60.2 & $\geq 0$ \\
+    \ref{ex:results:policy:RCMandate} & -0.000 & -0.00 & +0.000 & +0.0 & none \\
+    \ref{ex:results:policy:SubsidyRecyc} & -0.112 & -1.06 & +0.008 & +0.4 & none \\
+    \ref{ex:results:technology:IRRall}, $c=0.5$ & +0.096 & +0.91 & +0.055 & +17.9 & 51 \\
+    \ref{ex:results:technology:IRRall}, $c=1$ & +0.033 & +0.31 & +0.029 & +0.6 & 543 \\
+    \bottomrule
+    \end{tabular}
+    \caption*{
+      \footnotesize
+      Note: EV is the consumption-equivalent welfare change; $s^*$ is the social cost of virgin material use at which the net social benefit is zero. ``$\geq 0$'': welfare rises and virgin use falls, so the experiment has a positive net benefit for any non-negative social cost; ``none'': welfare falls and virgin use rises, so it has a negative net benefit for any social cost. Cost shares $c$ as in \tref{t:results:IRRcost}.
+    }
+  \end{threeparttable}
+\end{table}
+
+\Tref{t:results:welfare} gives three results. First, the technological improvements are welfare-improving by a wide margin: improved internal recycling raises welfare by 0.16\% of consumption, about 1.5 bn DKK per year, while raising virgin material use by 37 kt. It would be socially harmful only if a kilogram of virgin material carried a social cost above 41 DKK, several times the price of virgin metal and three times that of virgin plastic (\tref{t:data:prices}). At break-even cost ($c=1$) the welfare gain shrinks to 0.03\% and virgin use is unchanged, so the improvement is then beneficial at any social cost.
+
+Second, the price instruments that reduce virgin material use do so at a welfare cost that is small and of uncertain sign. The virgin material tax cuts virgin use by 173 kt with a consumption-equivalent change of 0.042\%, and the waste tax cuts it by 60 kt at 0.008\%, in both cases while real GDP falls. The first-order welfare cost of a small tax is zero, and the small second-order terms are dominated by terms-of-trade effects: with the export demand elasticity raised from its baseline of 6 to 20, the two numbers become 0.005\% and -0.022\%, while the technology results are essentially unchanged. We read this as a welfare cost close to zero at this scale of intervention, not as a gain.
+
+Third, the recycled material subsidy is dominated: it lowers welfare by 0.11\% of consumption while leaving virgin material use essentially unchanged, and the textile mandate has no measurable effect on either. Since the instruments are applied at different intensities, the comparable metric is the welfare change per tonne of virgin material saved. On that metric the virgin material tax dominates the waste tax, and both dominate the mandate and the subsidy, which save no virgin material at all. This is the basis for the policy discussion in \sref{s:conclusion}.
+
+\subsection{Comparison at matched intensity}
+\label{a:welfare:matched}
+The experiments of \sref{s:results:policy} apply each instrument at a round intensity -- a ten per cent tax, a fifty per cent recycling target -- so a larger effect may reflect nothing more than a larger intervention. This subsection removes that ambiguity by scaling each instrument to deliver the same outcome, a one per cent reduction in economy-wide virgin material use in 2030, or 23.1 kilotonnes, and comparing what each costs to get there. For the two price instruments the required rate is solved for; the mandate and the recycled material subsidy cannot reach the target at any intensity, so they are reported over a range instead.
+
+\begin{table}
+  \centering
+  \begin{threeparttable}
+    \caption{Policy instruments at matched intensity, 2030}
+    \label{t:welfare:matched}
+    \footnotesize
+    \begin{tabular}{llrrrrr}
+    \toprule
+    Experiment & Intensity & \multicolumn{2}{c}{$\Delta$ virgin} & $\Delta$ recycled (\%) & Real GDP (\%) & EV (\%) \\
+    \cmidrule(lr){3-4}
+    & & (\%) & (kt) & & & \\
+    \midrule
+    \ref{ex:results:policy:Vtax} & 1.24\% & -1.00 & -23.1 & +0.45 & -0.017 & +0.007 \\
+    \ref{ex:results:policy:WasteTax} & 3.75\% & -1.00 & -23.1 & -3.19 & -0.088 & +0.004 \\
+    \ref{ex:results:policy:RCMandate} & 50\% & +0.00 & +0.0 & +0.00 & +0.000 & -0.000 \\
+    \ref{ex:results:policy:RCMandate} & 75\% & +0.00 & +0.0 & +0.01 & +0.000 & -0.000 \\
+    \ref{ex:results:policy:RCMandate} & 100\% & +0.00 & +0.1 & +0.02 & +0.000 & -0.000 \\
+    \ref{ex:results:policy:SubsidyRecyc} & 10\% & +0.02 & +0.4 & +1.89 & +0.008 & -0.112 \\
+    \ref{ex:results:policy:SubsidyRecyc} & 25\% & +0.05 & +1.1 & +5.95 & +0.027 & -0.282 \\
+    \bottomrule
+    \end{tabular}
+    \caption*{
+      \footnotesize
+      Note: the first two rows are solved for the intensity that delivers a one per cent reduction in virgin material use. The remaining rows report the instrument over a range, since no intensity delivers a reduction. EV is the consumption-equivalent welfare change of \tref{t:results:welfare}.
+    }
+  \end{threeparttable}
+\end{table}
+
+\Tref{t:welfare:matched} gives two results. First, the two price instruments reach the same target at very different cost. The virgin material tax needs a rate of 1.2 per cent and lowers real GDP by 0.017 per cent; the waste tax needs 3.7 per cent and lowers real GDP by 0.088 per cent, roughly 5 times as much for the same tonnage. The reason is in the recycled material column. The virgin material tax shifts demand towards recycled material, which rises by 0.45 per cent, so part of the target is met by substitution rather than by contraction. The waste tax raises the cost of generating waste whatever its source, and recycled material generates waste too, so recycled use falls by 3.19 per cent and more of the reduction has to come from using less of everything.
+
+Second, the mandate and the recycled material subsidy do not reach the target at any intensity. Raising the textile recycling target all the way to one hundred per cent leaves virgin material use +0.003 per cent higher rather than lower, and raising the recycled material subsidy to twenty-five per cent raises virgin material use by 0.05 per cent while lowering welfare by 0.28 per cent of consumption. The ranking of the instruments is therefore not an artefact of the intensities at which they happen to be applied: two of the four instruments cannot deliver a reduction in virgin material use at all, and of the two that can, the one that targets virgin material use directly does so at a fraction of the cost.
+

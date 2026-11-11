@@ -4,31 +4,53 @@ To evaluate our experiments in \sref{s:results}, we always measure how the shock
 
 \subsection{Improved internal recycling efficiency}
 \label{a:shocks:technology:IRR}
-For our first two experiments of \sref{s:results:technology}, we consider a technological shock where the parameter $\xi_m$ of \eqref{eq:WGD:YR} increases by 10 percentage points either simultaneously for all internally recycled material groups $m\in\{\text{metal, paper, plastic}\}$ (\exref{ex:results:technology:IRRall}) or separately for metal and plastic, respectively (\exref{ex:results:technology:MetalVsPlastic}).
+For our first two experiments of \sref{s:results:technology}, we consider a technological shock where the parameter $\xi_m$ of \eqref{eq:WGD:YR} increases by 5 percentage points either simultaneously for all internally recycled material groups $m\in\{\text{metal, paper, plastic}\}$ (\exref{ex:results:technology:IRRall}) or separately for metal and plastic, respectively (\exref{ex:results:technology:MetalVsPlastic}).
 
-To measure the rebound effect for experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}, we first need to define the expected effect. Given $\kappa_m, W_m$ of \eqref{eq:WGD:YR}, the output of recycled materials increases by:
+To measure the rebound effect for experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}, we first need to define the expected effect. Given $\kappa_m$ and the generated waste $W_m^G$ of \eqref{eq:WGD:YR}, both held at their baseline levels, the output of recycled materials increases by:
 \begin{align}
   \label{eq:shocks:technology:IRR:YR}
-  \Delta Y_{m,R} = \Delta \xi_m \kappa_m W_m.
+  \Delta Y_{m,R} = \Delta \xi_m \kappa_m W_m^G,
 \end{align}
-Assuming this increase in recycled materials $\Delta Y_{m,R}$ displaces virgin materials one-for-one, we expect an equivalent economy-wide reduction in virgin material use of:
+while the waste mass sent to external treatment falls by the same amount, cf. \eqref{eq:WGD:W}. How much virgin material this additional supply is expected to release depends on how much virgin material one tonne of recycled material replaces. Virgin and recycled materials are imperfect substitutes within the material nest of \fref{fig:CGE:nestZYM}, and at the calibrated optimum the marginal rate of technical substitution between them equals their relative price, cf. \sref{s:CGE:production}. Holding output and relative prices fixed, the ceteris paribus reduction in virgin material use is therefore
 \begin{align}
   \label{eq:shocks:technology:IRR:expected}
-  \Delta_m^{\text{exp}} \equiv -\Delta Y_{m,R}
+  \Delta_m^{\text{exp}} \equiv -\dfrac{p_{m,R}}{p_{m,V}}\Delta Y_{m,R},
 \end{align}
-Letting $\Delta_m^{\text{T}}$ denote the economy-wide reduction in use of virgin materials of type $m$, the rebound rate is found by inserting \eqref{eq:shocks:technology:IRR:YR} and \eqref{eq:shocks:technology:IRR:expected} in \eqref{eq:Rebound}.
+where $p_{m,R}/p_{m,V}$ is the baseline price ratio for material group $m$, computed as a quantity-weighted average over domestic and imported materials. Because recycled materials trade below virgin materials in every group (\tref{t:data:prices}), a tonne of recovered scrap is expected to displace less than a tonne of virgin material.
+
+Letting $\Delta_m^{\text{T}}$ denote the economy-wide reduction in use of virgin materials of type $m$, the rebound rate is found by inserting \eqref{eq:shocks:technology:IRR:YR} and \eqref{eq:shocks:technology:IRR:expected} in \eqref{eq:Rebound}. \Aref{a:benchmark} reports the rebound rates obtained under the alternative convention $\Delta_m^{\text{exp}} = -\Delta Y_{m,R}$, in which one tonne of recycled material is assumed to displace one tonne of virgin material.
+
+\subsection{Costly internal recycling}
+\label{a:shocks:technology:IRRcost}
+In \sref{s:results:technology:IRRcost}, the improvement of \exref{ex:results:technology:IRRall} is made costly. Each additional tonne recovered in-house requires $\gamma_{i,m}$ units of the domestic residual waste management service $Y_W^D$ of \sref{s:CGE:wasteGeneration}, so that the firm's demand for this service and its marginal cost of waste generation, \eqref{eq:WGD:pWn}, gain the terms
+\begin{align*}
+  \Delta Y_{W}^{D} = \sum_m \gamma_{i,m}\,\kappa_{i,m}\left(\xi_{i,m}-\xi_{i,m}^0\right)W_{i,m}^G
+  \qquad\text{and}\qquad
+  \Delta p_n^W = \sum_m \mu_{n,m}^{WG}\,\kappa_{i,m}\left(\xi_{i,m}-\xi_{i,m}^0\right)\gamma_{i,m}\,p_W^D,
+\end{align*}
+where $\xi_{i,m}^0$ is the baseline efficiency. Both terms vanish in the baseline, so no recalibration is involved. The cost is parameterized relative to the private gain from recovering one more tonne, the recycled material price plus the avoided external treatment cost $p_m^{W,ext}$ of \sref{s:CGE:wasteGeneration}, evaluated at baseline prices:
+\begin{align*}
+  \gamma_{i,m}\,p_W^D = c\left(p_{m,R}^D + p_{i,m}^{W,ext}\right).
+\end{align*}
+Thus $c=0$ reproduces \exref{ex:results:technology:IRRall}, and at $c=1$ the improvement exactly breaks even for the firm. The expected effect \eqref{eq:shocks:technology:IRR:expected} is unchanged by the cost.
+
+\subsection{Endogenous supply of virgin materials}
+\label{a:shocks:virginSupply}
+In \sref{s:results:backfire:virginSupply}, the foreign price of virgin material $m$ follows \eqref{eq:results:virginSupply} instead of being fixed. Since the price depends on virgin material use and use depends on the price, the experiment is a fixed point: starting from the baseline price vector, we solve the model, evaluate \eqref{eq:results:virginSupply} at the resulting $X_m$, update the price vector, and repeat until the largest change in any log price is below $10^{-5}$. Updates are damped to secure convergence. Because \eqref{eq:results:virginSupply} holds with equality when $X_m=\overline{X}_m$, the baseline is a fixed point of the procedure and the baseline path is unchanged for every $\psi$.
+
+The same price enters foreign demand for the corresponding domestic material, so a higher world price for virgin material $m$ both raises the cost of importing it and makes domestic supply of it more competitive abroad. This is the intended reading of $\psi$: it is a world market price, not an import price alone.
 
 \subsection{Improved recycling technology for primary waste}
 \label{a:shocks:technology:RCEff}
-In \exref{ex:results:technology:RCEff}, a technological shock causes a 0.1 increase in $\underline{\alpha}_{m}$ of \eqref{eq:WTD:Technology:A}. The expected effect is measured by assuming that all relative prices remain constant, as does the scale of the economy. The only thing that changes is that the solid waste management sector is able to produce more recycled material from primary waste, which expectedly displaces virgin material one-for-one.
+In \exref{ex:results:technology:RCEff}, a technological shock causes a 0.1 increase in $\underline{\alpha}_{m}$ of \eqref{eq:WTD:Technology:A}. The expected effect is measured by assuming that all relative prices remain constant, as does the scale of the economy. The only thing that changes is that the solid waste management sector is able to produce more recycled material from primary waste, which displaces virgin material at the relative price of the two, as in \eqref{eq:shocks:technology:IRR:expected}.
 
-Specifically, take $\overline{R}_m$ and $\zeta_m$ as given, and use equations \eqref{eq:WTD:Technology:A}, \eqref{eq:WTD:opt:r} to compute changes in $R_m$ and $A_m$ by changing $\underline{\alpha}_m$. $\Delta_m^{\text{exp}}$ is then defined as the change in $A_m$.
+Specifically, take $\overline{R}_m$ and $\zeta_m$ as given, and use equations \eqref{eq:WTD:Technology:A}, \eqref{eq:WTD:opt:r} to compute changes in $R_m$ and $A_m$ by changing $\underline{\alpha}_m$. $\Delta_m^{\text{exp}}$ is then defined as minus the change in $A_m$, valued at the relative price $p_{m,R}/p_{m,V}$ as in \eqref{eq:shocks:technology:IRR:expected}.
 
 \subsection{Mandate to increase recycling rate of primary waste}
 \label{a:shocks:policy:RCMandate}
 \Exref{ex:results:policy:RCMandate} mimics a mandate to increase the recycling rate of primary textile waste. The shock is implemented as a subsidy on recycled textile from the domestic solid waste management sector that is sufficient to increase its recycling of primary textile waste to $50\%$. Specifically, we target $R_{\text{textile}}/\overline{R}_{\text{textile}}$ to increase it from baseline roughly $27$\%.
 
-The expected effect is that a higher $R_m$ increases the supply of recycled material $A_m$, cf. \eqref{eq:WTD:Technology:A}, displacing virgin materials one-for-one. From \eqref{eq:WTD:opt:r}, we can write:
+The expected effect is that a higher $R_m$ increases the supply of recycled material $A_m$, cf. \eqref{eq:WTD:Technology:A}, displacing virgin materials at the relative price of the two as in \eqref{eq:shocks:technology:IRR:expected}. From \eqref{eq:WTD:opt:r}, we can write:
 \begin{align*}
     \zeta_{m} = \overline{\alpha}_m-(\overline{\alpha}_m-\underline{\alpha}_m)\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}.
 \end{align*}
