@@ -106,3 +106,132 @@ unused) and `Figs/Figure55.pdf`, `Figs/FigureF1.pdf` in the draft.
 
 Next: SENS6 optimum (still n.c.); if it converges it drops into the middle row of Figure 5.4 and Table 3 automatically.
 Response letter.
+
+## 2026-09-11 (evening, unattended; SENS6 only)
+SENS6 (adjustment costs doubled) optimum solved. Cause of the four "locally infeasible" NLP runs: the stored SENS6
+linear and Hotelling solutions had a zero rental price of abatement capital (`pKEOP` ~ 1e-50) for tCCS_agg7 in 2029 and
+tCCS_agg13 in 2030. With full adoption the value condition `pK*K = sum(D*uAbateC)` reads `pK*(K - Kd_max) = 0`, so pK = 0
+is always a root; here K < Kd_max, so it is spurious (positive roots 0.15 and 0.11). The NLP's `pKEOP.lo = 0.001` made
+every start infeasible. Fix (`py/sens6_fix.py`): re-solve LRP and EB_HR from the stored points with pK reset to the
+positive root and bounded at 0.001 (3 Newton iterations each), then the NLP from the corrected EB_HR: locally optimal in
+11 iterations / 21 min. SENS6 row now 1.25 / 1.25 / 1.24 % (simple rules change in the 4th decimal); optimal tax 91
+EUR/ton in 2019 (1.8 x Hotelling), least front-loaded of all calibrations (14 % above its 2020s low); ToT income effect
+91-126 % of the gain. No other calibration is affected (min pKEOP >= 0.054 everywhere). Draft updated (Table 3, unrounded
+table, Figure 5.4 middle row, section 5 text, Appendix E paragraph on the rental price); builds, 70 pages.
+Everything is revertible: see `notes/sens6_fix_2026-09-11.md` (draft backup `local/NCP_0909_0826_backup_preSENS6fix`,
+diff `local/sens6fix_draft.diff`, `git checkout` for the two edited scripts). Nothing committed.
+
+Next: RKB review of the SENS6 text and Figure 5.4; response letter (the n.c. no longer needs explaining).
+
+## 2026-09-15
+Two revisions to the draft in `local/NCP_0909_0826` (backup of the three edited .tex files and the new figure in
+`local/backup_2026-09-15`).
+
+Figure 5.2 (consumption by household group) is now normalized by the *baseline path* at each date,
+$C_t/C_t^{\text{base}}$, instead of by baseline consumption in 2019 (`py/make_figures.py`; paths dumped to
+`results/conspaths_Uhat.csv`, y-limits 0.975-1.02, common scale, new y-label). Netting out the baseline profile
+makes the two mechanisms visible: the smoothers' consumption sits 1.3-1.5 % below baseline in every year under all
+three rules, while the H2M path is tilted -- +1.8 % in 2019 under the optimal policy against +0.3 % under Hotelling,
+crossing below the Hotelling path in 2030 and reaching about -2.2 % around 2050. Figure note expanded (what is
+plotted, what a value of one means, shared scale) and two sentences added to the body text of section 5.
+
+Welfare measure: added the concern that the wealth-equivalent EV prices an H2M welfare change at the cost of
+delivering it through an optimally smoothed stream, which the government of the model cannot do (uniform lump-sum
+transfer only), so a reader may ask why the government does not simply relax the credit constraint. New paragraph
+in section 3 states the concern, answers it (the constraint binds throughout the positive model; $\Omega$ carries
+its cost; the metric is the unit of account, not an instrument) and points to the robustness check; one short
+paragraph at the end of the welfare-effects block in section 5; new "Alternative welfare measures" block in
+Appendix E with the numbers. Draft builds, 72 pages, no undefined references.
+
+Evidence: `py/compare_welfare_measures.py` (new) applies both money metrics -- the current $\hat U$-based EV and the
+working-paper CV (Ramsey CV for smoothers, static-NCES CV for H2M, i.e. income gaps discounted at the market rate)
+-- to the same stored solutions, for the main model and SENS1-8; results in
+`results/welfare_measure_comparison_<model>.csv`. The EV column reproduces table 5 of the draft exactly. Under the
+working-paper metric the optimal policy has the lowest average cost in *every* calibration (baseline: 1.03 / 1.02 /
+1.00 % for linear / Hotelling / optimal, against 1.20 / 1.20 / 1.19 % under the draft's metric), the H2M loss is
+lowest under the optimal policy (0.46 vs 0.61-0.62 %) and the smoothers' highest (1.31 vs 1.25 %), so all three
+messages of section 5 survive. Re-solving with the working-paper objective (stored `*_EB_OPT`, SENS1-4 only) gives
+a more strongly front-loaded optimum -- 141 EUR/ton in 2019, 2.8x Hotelling, against 98 EUR/ton and 2.0x -- as
+expected from the larger implicit weight it puts on H2M consumers; with $\lambda=0$ (SENS4) the two objectives
+coincide exactly.
+
+Also fixed a stale cross-reference in section 5: "In the last row in table~\ref{table:sens} we abstract from credit
+constraints" -> "In the fifth row of table~\ref{table:sens}", since "No credit constraints" is now the fifth of nine
+rows (rows 2-5 are described one by one, rows 6-9 together as "the last four rows").
+
+Next: RKB review of the two changes; response letter.
+
+## 2026-09-22
+Linked the repository to the Overleaf project (https://da.overleaf.com/project/6847da83a33f87fb1c52de52)
+the same way as BergKAndersenNoe2026: `writing/overleaf.py` (copied from that project, `PROJECTS` block
+adapted) moves files between `writing/paper/` and the Overleaf git remote; the clone lives in the
+gitignored `writing/exports/git-paper/`. First `pull --all` brought down 30 text sources and 39 figures.
+A baseline `push` reported "nothing to push", so `writing/paper/` and Overleaf are identical. The
+Overleaf git history is a single squashed commit (2026-09-22), so no per-edit history is available.
+
+Comparison with the snapshot we had been reading (`local/NCP_0909_0826`): all figures and tables
+byte-identical (tables differ by line endings only); two text files differ. `Sections/2_theory_v2.tex`
+has four small wording edits (defines $U^i$ and $\Lambda^s$ at first use, "marginal relaxation" instead
+of "tightening", drops "the complicated general equilibrium effects are still shut down" in Case B).
+`Sections/5_AlternativePathways.tex` has a shortened Figure 5.2 note (the sentences on why the baseline
+normalisation is used were removed). So the snapshot was current up to those edits, and the review of
+section 2 and appendix A done today stands. `local/NCP_0909_0826` is now a snapshot only; edit in
+`writing/paper/`. CLAUDE.md and the repository `.gitignore` updated. Nothing committed.
+
+Open on section 2 / appendix A (from today's read; the three detailed referee comments of 2026-08-27 are
+still pending and all three are correct): (1) $g_0$ in eq. (A.sign_g) omits $1/(1-\lambda)$ on firm
+value; (2) the Case C bullet's "$g_0$ large and positive" is not established in A.5; (3) the "$<0$"
+underbrace on the demand part of $\partial Z_0/\partial\tau_0$ fails for small $a_0$; (4) $\mu_T$
+disappears silently in Case C -- say that $\tau_2=p_2\vartheta_2/\phi_2$ is substituted before
+differentiating, and check $d_2$; (5) typos: $c_t^{d,c}$ for $c_t^{f,c}$ in $C_t^f$, missing parenthesis
+in $x(\bm p(\bm\tau),\bm\tau)$, "there there"; (6) abstract still reads as front-loading from
+redistribution while Case B is two opposing motives; (7) eq. (7) could be evaluated from the calibrated
+CGE; (8) dead files `Sections/2_Theory.tex`, `Appendix/A_SimpleModel.tex`, `E_Robustness.tex`,
+`F_Sensitivity.tex` are commented out in main.tex.
+
+Next: go through the draft section by section from `writing/paper/`; push after each agreed batch of edits.
+
+## 2026-09-22 (afternoon)
+Fresh pull from Overleaf: one online edit to `Sections/5_AlternativePathways.tex` ("retains" -> "maintains",
+and "zero mark-ups" -> "zero any-ups", the latter clearly accidental). Reverted the typo locally.
+
+Checked eq. (7) / A.37 (the back-loading condition): the share lambda of hand-to-mouth consumers cancels
+exactly because both the smoothing gap A_0 - A_1 and the redistribution term R are proportional to lambda
+(the smoother's marginal utility of discounted income is the same in both periods and drops out of the
+difference). lambda only sets the size of the deviation in eq. (6), not its direction, but still enters
+eq. (7) through C_0^s = Lambda^s/(beta-bar P), since Lambda^s carries V/(1-lambda). Added a footnote
+after eq. (7) in `Sections/2_theory_v2.tex` saying this.
+
+Both edits pushed to Overleaf (commit 8a0c483 on the Overleaf side). The first real push needed
+`--force` (by design, nothing is known about the online history before it) and was run by RKB from the
+terminal after checking that the clone head (01df664) was unchanged since the pull. The push bookkeeping
+now exists, so plain `push` works from here.
+
+Cleaned `local/` (gitignored) as agreed: deleted the 9 Sept snapshot and zip, the pre-SENS6-fix and
+15 Sept backups, the two draft diffs, sens6fix_figs, logs/ and the generated Word/PDF outputs. Moved the
+27 Aug referee-style feedback to `notes/referee_feedback_2026-08-27.md` and the July 2025 note on the
+cheapest compensation scheme to `notes/EVtest_compensation_scheme_2025-07.md`. Kept: the 27 Aug draft PDF
+and the Refine PDF (the feedback quotes them), the two Word-conversion scripts, the co-author's EV Word
+file, and `smallclaude_theory_alternatives_2026-06_to_08.zip` (the four exploratory Section 2 rewrites,
+compile artefacts stripped). local/ is now 3.6 MB.
+
+Next: push; then continue through section 2 (open items listed in this morning's entry).
+
+## 2026-09-22 (Energy Economics submission folder)
+New `writing/paper/EnergyEconomics_submission/` set up like `JEEM_submission/` (root files that `\input`
+the shared sources from the project root) against the journal's Guide for Authors: `Manuscript.tex`
+(Elsevier title page, abstract, sections, declarations, references with DOIs switched on, appendices A-E),
+`Titlepage.tex`, `Highlights.tex` (5 bullets, 82/85/72/85/75 chars; limit 85), `Declarations.tex`
+(CRediT, funding, competing interest, data availability, commented generative-AI template; three blocks
+marked CONFIRM), and `README.md` mapping every guide requirement to a file and listing what must be
+confirmed before upload (fee USD 100, declarations tool Word file, replication readme, keywords). Guide
+read via the browser (ScienceDirect blocks fetchers). Builds: Manuscript 73 pages, 0 undefined
+references/citations; Titlepage and Highlights build; Overleaf reference check passes; pushed.
+
+Found and fixed a build breaker in the shared preamble: `arydshln` (2019) is incompatible with the
+`array` package in TeX Live 2026 (v2.7b), so every tabularx failed with "Extra }, or forgotten $" and
+neither main.tex nor the submission built locally. Bisected with test documents; the package is unused
+(no \hdashline/\cdashline anywhere), so it is commented out in `Packages.tex`. main.tex builds again
+(72 pages). Note for the future: the 15 Sept "builds, 72 pages" entry predates the TeX Live upgrade.
+
+Next: authors confirm the CONFIRM blocks; continue the section 2 / appendix A items.

@@ -59,16 +59,19 @@ twoPanel(dfτ, dfq, 'Tax rates', 'Emissions', '€/ton CO2', '$M/M_0$', "Figure5
 
 # Figure 5.2: leisure-adjusted consumption by group
 dfCons = pd.concat([adj.rc_pd(sols[s]('qC'), tPlot).rename(s) for s in states], axis=1)
-dfC = dfCons.div(dfCons['Baseline'].xs(t0), axis=0)[states[1:]]; dfC.columns = labels3
+# normalized by the *baseline path* (not by baseline consumption in 2019), so the panels show the policy
+# effect at each date net of the baseline's own profile
+dfC = dfCons.div(dfCons['Baseline'], axis=0)[states[1:]]; dfC.columns = labels3
+ylimC = [0.975, 1.02]; ylabC = r'$C_t/C_t^{\mathrm{base}}$'
 mult_graphs()
 fig, axes = plt.subplots(1, 2, figsize=(14, 4))
 ax = plt.subplot(1, 2, 1)
 seaborn.lineplot(data=dfC.xs('Ramsey', level='s'), linewidth=3, ax=ax, legend='full')
 handles, labels = ax.get_legend_handles_labels(); ax.get_legend().remove()
-ax.set_title('Consumption smoother', fontsize=18); ax.set_xlabel(''); ax.set_ylim([0.875, 1.05])
+ax.set_title('Consumption smoother', fontsize=18); ax.set_xlabel(''); ax.set_ylabel(ylabC); ax.set_ylim(ylimC)
 ax = plt.subplot(1, 2, 2)
 seaborn.lineplot(data=dfC.xs('H2M', level='s'), linewidth=3, ax=ax, legend=None)
-ax.set_title('Hand-to-mouth', fontsize=18); ax.set_xlabel(''); ax.set_ylim([0.875, 1.05])
+ax.set_title('Hand-to-mouth', fontsize=18); ax.set_xlabel(''); ax.set_ylabel(ylabC); ax.set_ylim(ylimC)
 fig.legend(handles, labels, loc=7, ncol=1, fontsize=16, frameon=True)
 fig.tight_layout(); fig.subplots_adjust(right=0.78)
 fig.savefig(os.path.join(outdir, "Figure52.pdf"), edgecolor='k'); plt.close(fig); print("wrote Figure52.pdf")
@@ -81,9 +84,10 @@ dfCap = adj.rc_pd(dfCap.div(dfCap.iloc[0], axis=1), tPlot)
 twoPanel(dfP, dfCap, 'Average export price', 'Aggregate capital stock', '', '', "Figure53.pdf")
 
 # Figure 5.4: optimal paths in every sensitivity analysis, grouped in rows. SENS1-4 were re-solved under EB_OPT_<suffix>; the SENS5-8 chains export the
-# optimal scenario under EB_OPT with the new objective, so fall back to that name. SENS6 has no valid optimum (n.c.).
+# optimal scenario under EB_OPT with the new objective, so fall back to that name. SENS6: the optimum was solved from the
+# corrected Hotelling solution and stored as EB_OPT_fix (py/sens6_fix.py); EB_OPT_Uhat for SENS6 is an infeasible point.
 def loadOpt(name):
-    for key in (optKey, "EB_OPT"):
+    for key in (("EB_OPT_fix",) if name.endswith("SENS6CGE") else (optKey, "EB_OPT")):
         p = os.path.join(d, "results", f"{name}_{key}")
         if os.path.exists(p): return GpyDB(p)
     return None
@@ -101,11 +105,11 @@ dfτS = pd.concat([adj.rc_pd(sols[optKey]('tauCO2agg') * fCO2, tPlotS).rename(ba
                  [adj.rc_pd(v('tauCO2agg') * fCO2, tPlotS).rename(k) for k, v in optS.items()], axis=1)
 dfqS = pd.concat([adj.rc_pd(sols[optKey]('qCO2agg') * growthAdj, tPlotS).rename(base)] +
                  [adj.rc_pd(v('qCO2agg') * growthAdj, tPlotS).rename(k) for k, v in optS.items()], axis=1) / q0
-cSens = ['#0072B2', '#D55E00', '#009E73']   # Okabe-Ito; colour-blind safe with the line styles
-lsSens = ['--', ':', '-.']
+cSens = ['#0072B2', '#D55E00', '#009E73', '#CC79A7']   # Okabe-Ito; colour-blind safe with the line styles
+lsSens = ['--', ':', '-.', (0, (6, 2, 1, 2, 1, 2))]
 
 # Figure 5.4: all optimal paths, one row per group of sensitivity analyses, baseline repeated in each row
-groups = [('Technology', ['1', '2']), ('Markets and interest rate', ['3', '4', '5']), ('Emission target', ['7', '8'])]
+groups = [('Technology', ['1', '2']), ('Markets, interest rate\nand adjustment costs', ['3', '4', '5', '6']), ('Emission target', ['7', '8'])]
 groups = [(g, [k for k in ks if k in optS]) for g, ks in groups]
 groups = [(g, ks) for g, ks in groups if ks]
 mult_graphs()
@@ -127,6 +131,7 @@ fig.savefig(os.path.join(outdir, "Figure54.pdf"), edgecolor='k'); plt.close(fig)
 
 # Dump the plotted paths for the record
 pd.concat({'main': dfτ}, axis=1).to_csv(os.path.join(outdir, f"taxpaths_{suffix}.csv"))
+dfC.unstack('s').to_csv(os.path.join(outdir, f"conspaths_{suffix}.csv"))
 pd.concat({'tax': dfτS.rename(columns=lambda k: k if k == base else f"SENS{k}"),
            'emissions': dfqS.rename(columns=lambda k: k if k == base else f"SENS{k}")}, axis=1).to_csv(
     os.path.join(outdir, f"optpaths_sens_{suffix}.csv"))

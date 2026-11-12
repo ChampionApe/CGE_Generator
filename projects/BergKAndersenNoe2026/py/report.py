@@ -4,8 +4,10 @@ from pyDatabases import OrdSet, noneInit, adj, adjMultiIndex
 from functools import reduce
 
 class Standard:
-	def __init__(self, db, vm = None, rm = None, si = None, cpi = None):
+	def __init__(self, db, vm = None, rm = None, si = None, cpi = None, benchmark = 'value'):
 		self.db = db
+		self.benchmark = benchmark # 'value': mechanical effect at the calibrated MRTS p_R/p_V (main); 'mass': one-for-one displacement
+		self._pRatio = None
 		self.vm = noneInit(vm, adj.rc_pd(self.db('n2m2k2o'), pd.Index(['V'], name = 'k')).get_level_values('n'))
 		self.rm = noneInit(rm, adj.rc_pd(self.db('n2m2k2o'), pd.Index(['R'], name = 'k')).get_level_values('n')) # recycled materials
 		self.si = noneInit(si, self.db('s').difference(self.db('s_f')))
@@ -19,8 +21,45 @@ class Standard:
 		if d0 is not None:
 			if 'Δexp' not in solDict:
 				solDict['Δexp'] = noneInit(Δexp, pd.Series(1, index = self.db('t'))) # if the shock does not have an expected effect --> insert 1 to avoid errors in reporting functions
+			solDict['Δexp_mass']  = solDict.get('Δexp_mass', solDict['Δexp']) # as supplied by the experiment: one-for-one displacement, in mass units
+			solDict['Δexp_value'] = self.valueBenchmark(solDict['Δexp_mass']) # displacement at the calibrated marginal rate of technical substitution
+			solDict['Δexp'] = solDict['Δexp_value'] if self.benchmark == 'value' else solDict['Δexp_mass']
 			solDict.update({k: getattr(self,f'get{k}')(solDict, d0) for k in ('Rbv','Rbr','Rbt','RbvTot','RbrTot','RbtTot','ΔQv', 'ΔQr', 'ΔQv_Qv','ΔQr_Qr','ΔQt_Qt','ΔQvTot_QvTot','ΔQrTot_QrTot','ΔQtTot_QtTot')})
+			solDict.update(self.altBenchmarkRebound(solDict, d0))
 		return solDict
+
+	@property
+	def pRatio(self):
+		""" Baseline price ratio p_R/p_V by (t,m), quantity-weighted over origins. At the calibrated optimum
+			this is the marginal rate of technical substitution between recycled and virgin materials in the CES
+			nest: one tonne of recycled material substitutes for p_R/p_V tonnes of virgin material. """
+		if self._pRatio is None:
+			n2mk = self.db('n2m2k2o').droplevel('o')
+			p = adj.rc_pd(self.db('p'), n2mk.get_level_values('n'))
+			q = adj.rc_pd(self.db('qD'), n2mk.get_level_values('n')).groupby(['t','n']).sum()
+			pv = (p*q).dropna()
+			pmk = adjMultiIndex.applyMult(pv, n2mk).groupby(['t','m','k']).sum() / adjMultiIndex.applyMult(q.reindex(pv.index), n2mk).groupby(['t','m','k']).sum()
+			self._pRatio = (pmk.xs('R', level = 'k')/pmk.xs('V', level = 'k')).rename('pR_pV')
+		return self._pRatio
+
+	def valueBenchmark(self, dexp):
+		""" Convert a mechanical effect stated in tonnes of recycled material into tonnes of virgin material
+			displaced at the calibrated MRTS. Shocks without a well-defined expected effect pass through. """
+		names = list(dexp.index.names)
+		if 'm' not in names:
+			return dexp
+		ratio = self.pRatio.reindex(dexp.index.reorder_levels(self.pRatio.index.names) if names != list(self.pRatio.index.names) else dexp.index)
+		return (dexp * pd.Series(ratio.values, index = dexp.index)).dropna()
+
+	def altBenchmarkRebound(self, di, d0):
+		""" Rebound rates against the benchmark that is *not* the main one, suffixed '_alt'
+			(one-for-one displacement when benchmark = 'value', and vice versa). """
+		alt = di['Δexp_mass'] if self.benchmark == 'value' else di['Δexp_value']
+		out = {'Δexp_alt': alt}
+		for k, q in (('Rbv','Qv'), ('Rbr','Qr'), ('Rbt','Qt')):
+			out[f'{k}_alt'] = ((alt-(di[q]-d0[q]))/alt).dropna()
+			out[f'{k}Tot_alt'] = ((alt.groupby('t').sum()-(di[f'{q}Tot']-d0[f'{q}Tot']))/alt.groupby('t').sum()).dropna()
+		return out
 
 	@property
 	def listOfSymbols(self):

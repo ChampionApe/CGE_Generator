@@ -8,6 +8,10 @@ d = r"C:/Users/sxj477/Documents/GitHub/CGE_Generator/projects/BergSorensen2025_N
 suffix = sys.argv[1] if len(sys.argv) > 1 else "Uhat"
 tablesDir = sys.argv[2] if len(sys.argv) > 2 else os.path.join(d, "local", "NCP_0909_0826", "Tables")
 def load(name):
+    # SENS6: the stored linear/Hotelling solutions sat on a spurious root of the abatement-capital market; the corrected
+    # solutions and the optimum are reported in EV_<model>_fix.csv (py/sens6_fix.py, notes/sens6_fix_2026-09-11.md)
+    fix = os.path.join(d, "results", f"EV_{name}_fix.csv")
+    if name == "GRH2M0_SENS6CGE" and os.path.exists(fix): return pd.read_csv(fix, index_col=0)
     return pd.read_csv(os.path.join(d, "results", f"EV_{name}_{suffix}.csv"), index_col=0)
 main = load("GRH2M0_CDCGE")
 sens = {}
@@ -22,6 +26,9 @@ rowLabels = {"Linear reduction": "Linear emissions reduction path",
              "Hotelling (CB)": "Hotelling rule with carbon budget\\tnote{b}",
              "Optimal (CB)": "Optimal time path with carbon budget\\tnote{b}"}
 pct = lambda x: ("n.c.\\tnote{e}" if pd.isna(x) else f"{x:.2f}\\%")   # n.c. = the optimization did not converge for this calibration
+anyNC = any(df is not None and pd.isna(df.loc["Optimal (CB)", "EV_avg_pct"]) for df in sens.values())
+tgt = "f" if anyNC else "e"   # letter of the emission-target note (follows the n.c. note when there is one)
+ncNote = r"\item[e] Not converged: for this calibration the nonlinear program for the optimal time path terminated locally infeasible from four different starting points (see online appendix \ref{app:Numerical}); only the two simple rules are reported." + "\n" if anyNC else ""
 
 # Table 2
 lines = []
@@ -64,8 +71,8 @@ lines3 = [row(lab, df) for lab, df in [("Baseline calibration (table \\ref{table
           ("No credit constraints ($\\lambda = 0$)", sens["4"]),
           ("Real interest rate 4.5\\% instead of 5\\%\\tnote{c}", sens["5"]),
           ("Adjustment costs doubled\\tnote{d}", sens["6"]),
-          ("Net zero in 2060 instead of 2050\\tnote{f}", sens["7"]),
-          ("Danish legislated path: $-$70\\% in 2030, net zero 2050\\tnote{f}", sens["8"])] if df is not None]
+          (f"Net zero in 2060 instead of 2050\\tnote{{{tgt}}}", sens["7"]),
+          (f"Danish legislated path: $-$70\\% in 2030, net zero 2050\\tnote{{{tgt}}}", sens["8"])] if df is not None]
 table3 = r"""\begin{table}[!htb]
 \centering
 \begin{threeparttable}
@@ -88,8 +95,7 @@ table3 = r"""\begin{table}[!htb]
 \item[b] The rate of decline in abatement costs after final data estimate is set to 2\% instead of 1\% in the baseline calibration.
 \item[c] The discount factor is recalibrated to $\beta=(1+g)^{\epsilon}/(1+r)=0.996$, and the Hotelling rule uses the lower interest rate.
 \item[d] Adjustment-cost parameters for ordinary capital and for abatement capital both doubled; the model is recalibrated.
-\item[e] Not converged: for this calibration the nonlinear program for the optimal time path terminated locally infeasible from four different starting points (see online appendix \ref{app:Numerical}); only the two simple rules are reported.
-\item[f] Main calibration with a different emission target path. Net zero in 2060 gives a carbon budget 31\% larger than in the main analysis; the Danish path (70\% below 1990 emissions in 2030, net zero in 2050) gives a budget 14\% smaller.
+""" + ncNote + r"""\item[""" + tgt + r"""] Main calibration with a different emission target path. Net zero in 2060 gives a carbon budget 31\% larger than in the main analysis; the Danish path (70\% below 1990 emissions in 2030, net zero in 2050) gives a budget 14\% smaller.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

@@ -80,6 +80,9 @@ class DynamicNCES_emission_ExoIntRC(DynamicNCES_emission_WG):
 		super().initData()
 		self.db.aom(self.get('uWS_int').copy(), name = 'uWS_int0', type = 'par', priority = 'first')
 		self.db.aom(pd.Series(0, index = adj.rc_pd(self.get('dqSR'), self.get('sm'))), name = 'qSRpar', priority='first')
+		# Costly internal recycling (Sept 2026): baseline efficiency and cost of raising it (0 = costless, the default)
+		self.db.aom(self.get('intRcEff').copy(), name = 'intRcEff0', type = 'par', priority = 'first')
+		self.db.aom(pd.Series(0.0, index = adj.rc_pd(self.get('dWS_int'), self.get('sm'))), name = 'intRcCost', type = 'par', priority = 'first')
 
 	@property
 	def group_alwaysExo(self):
@@ -101,10 +104,17 @@ class DynamicNCES_emission_ExoIntRC(DynamicNCES_emission_WG):
 
 
 class DynamicNCES_emission_WT(DynamicNCES_emission_WG):
-	def __init__(self, *args, RCTech = "'power'", **kwargs):
+	def __init__(self, *args, RCTech = "'power'", intRC = None, **kwargs):
+		""" intRC: waste generators recycle internally (mass-consistent treatment intake). None = detect from database ('dWS_int' present)."""
 		super().__init__(*args, **kwargs)
 		self.RCTech = RCTech
 		self.compiler.locals['RCTech'] = self.RCTech
+		self.intRC = intRC
+
+	@property
+	def internalRecycling(self):
+		intRC = getattr(self, 'intRC', None)
+		return ('dWS_int' in self.db.symbols) if intRC is None else intRC
 
 	def extendNestingStructure(self):
 		super().extendNestingStructure()
@@ -139,7 +149,7 @@ class DynamicNCES_emission_WT(DynamicNCES_emission_WG):
 		return super().textBlocks | self.treatmentBlocks
 	@property
 	def treatmentBlocks(self):
-		return {'treatment': gamsWaste.wasteTreatment(f'{self.name}_Treat', self.name), 'production': gamsWaste.wasteTreatProd(f'{self.name}_Prod', self.name), 'calib': gamsWaste.wasteTreatCalib(f'{self.name}_Calib', self.name)}
+		return {'treatment': gamsWaste.wasteTreatment(f'{self.name}_Treat', self.name, intRC = self.internalRecycling), 'production': gamsWaste.wasteTreatProd(f'{self.name}_Prod', self.name), 'calib': gamsWaste.wasteTreatCalib(f'{self.name}_Calib', self.name)}
 
 	@property
 	def group_alwaysEndo(self):

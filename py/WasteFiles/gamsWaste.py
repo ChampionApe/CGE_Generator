@@ -33,18 +33,27 @@ $ENDBLOCK
 """
 
 
-## 2.2. Waste generation, exogenous, costless internal recycling
+## 2.2. Waste generation, exogenous internal recycling (mass-consistent, September 2026)
+#	qWS[t,s,m] is *generated* waste W^G (the intensities uWS are calibrated on generated waste).
+#	Internal recycling recovers kappa*xi*W^G (uWS_int*intRcEff) and sells it as recycled material;
+#	the remaining (1-kappa*xi)*W^G goes to external treatment (domestic/foreign). Mass balance holds
+#	in every period: Y_R + W = W^G.
+#	Costly improvement: raising xi above its baseline intRcEff0 requires intRcCost[s,m] units of the
+#	domestic residual waste-management service (dWTy) per additional tonne recovered. intRcCost = 0
+#	reproduces costless recycling. Both intRcEff0 and intRcCost are parameters added in initData.
+_kxi = "(uWS_int[t,s,m]*intRcEff[t,s,m])$(dWS_int[s,m])"				# kappa*xi (zero without internal recycling)
+_dRC = "(uWS_int[t,s,m]*(intRcEff[t,s,m]-intRcEff0[t,s,m])*intRcCost[s,m])$(dWS_int[s,m])"	# cost input per tonne generated waste
 def wasteGen_ExoIntRC(name, m):
 	return f"""
 $BLOCK B_{name}
 	E_{name}_pWext[t,s,m]$({m}_sm[s] and dWS[s,m] and txE[t])..		pWext[t,s,m]	=E= (uWS_D[t,s,m] * (sum(n$(n2m_D[n,m]), pD[t,s,n])+sum(n$(dWTy[s,n]), uWTy[s,n] * pD[t,s,n])) + (1-uWS_D[t,s,m])* (sum(n$(n2m_F[n,m]), pD[t,s,n])+sum(n$(dWTyF[s,n]), uWTyF[s,n]*pD[t,s,n])));
-	E_{name}_pW[t,s,n]$({m}_sm[s] and dWSn[s,n] and txE[t])..		pW[t,s,n]		=E= sum(m$(dWSnm[s,n,m]), uWS[t,s,n,m] * (((1-(uWS_int[t,s,m]*intRcEff[t,s,m])$(dWS_int[s,m])) * pWext[t,s,m])-(uWS_int[t,s,m]*intRcEff[t,s,m])$(dWS_int[s,m])*sum(nn$(nr2m_D[nn,m]), p[t,n])));
-	E_{name}_qSR[t,s,n]$({m}_sm[s] and dqSR[s,n] and txE[t])..		qS[t,s,n]		=E= sum(m$(nr2m_D[n,m]), uWS_int[t,s,m]*intRcEff[t,s,m] * qWS[t,s,m] / (1-uWS_int[t,s,m]*intRcEff[t,s,m]));
-	E_{name}_qWS[t,s,m]$({m}_sm[s] and dWS[s,m] and txE[t])..						qWS[t,s,m]	=E= sum(n$(dWSnm[s,n,m]), uWS[t,s,n,m] * qD[t,s,n]); # Total waste generation, domestic firms
-	E_{name}_qDWTD[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_D[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), uWS_D[t,s,m] * qWS[t,s,m]); # waste management demand, domestic treatment
-	E_{name}_qDWTyD[t,s,n]$({m}_sm[s] and dWTy[s,n] and txE[t])..					qD[t,s,n]	=E= uWTy[s,n] * sum(m$(dWS[s,m]), uWS_D[t,s,m]*qWS[t,s,m]); # demand for domestic residual waste service
-	E_{name}_qDWTF[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_F[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), (1-uWS_D[t,s,m]) * qWS[t,s,m])+WTFpar[s,n]; # waste management demand, foreign treatment
-	E_{name}_qDWTyF[t,s,n]$({m}_sm[s] and dWTyF[s,n] and txE[t])..					qD[t,s,n]	=E= uWTyF[s,n] * sum(m$(dWS[s,m]), (1-uWS_D[t,s,m])*qWS[t,s,m]); # demand for foreign residual waste service
+	E_{name}_pW[t,s,n]$({m}_sm[s] and dWSn[s,n] and txE[t])..		pW[t,s,n]		=E= sum(m$(dWSnm[s,n,m]), uWS[t,s,n,m] * (((1-{_kxi}) * pWext[t,s,m])-{_kxi}*sum(nn$(nr2m_D[nn,m]), p[t,n]) + {_dRC} * sum(nn$(dWTy[s,nn]), pD[t,s,nn])));
+	E_{name}_qSR[t,s,n]$({m}_sm[s] and dqSR[s,n] and txE[t])..		qS[t,s,n]		=E= sum(m$(nr2m_D[n,m]), uWS_int[t,s,m]*intRcEff[t,s,m] * qWS[t,s,m]); # internally recycled output, Y_R = kappa*xi*W^G
+	E_{name}_qWS[t,s,m]$({m}_sm[s] and dWS[s,m] and txE[t])..						qWS[t,s,m]	=E= sum(n$(dWSnm[s,n,m]), uWS[t,s,n,m] * qD[t,s,n]); # Total waste generation W^G, domestic firms
+	E_{name}_qDWTD[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_D[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), uWS_D[t,s,m] * (1-{_kxi}) * qWS[t,s,m]); # waste management demand, domestic treatment
+	E_{name}_qDWTyD[t,s,n]$({m}_sm[s] and dWTy[s,n] and txE[t])..					qD[t,s,n]	=E= uWTy[s,n] * sum(m$(dWS[s,m]), uWS_D[t,s,m]*(1-{_kxi})*qWS[t,s,m]) + sum(m$(dWS_int[s,m]), {_dRC} * qWS[t,s,m]); # demand for domestic residual waste service (+ inputs to costly internal recycling)
+	E_{name}_qDWTF[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_F[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), (1-uWS_D[t,s,m]) * (1-{_kxi}) * qWS[t,s,m])+WTFpar[s,n]; # waste management demand, foreign treatment
+	E_{name}_qDWTyF[t,s,n]$({m}_sm[s] and dWTyF[s,n] and txE[t])..					qD[t,s,n]	=E= uWTyF[s,n] * sum(m$(dWS[s,m]), (1-uWS_D[t,s,m])*(1-{_kxi})*qWS[t,s,m]); # demand for foreign residual waste service
 $ENDBLOCK
 """
 
@@ -58,10 +67,12 @@ $ENDBLOCK
 
 
 # 3. Main Waste Management Blocks
-def wasteTreatment(name, m, **kwargs):
+def wasteTreatment(name, m, intRC = False, **kwargs):
+	""" intRC = True: waste generators (qWS = generated waste) recycle kappa*xi internally, so only (1-kappa*xi) reaches treatment."""
+	kxi = "(1-(uWS_int[t,ss,m]*intRcEff[t,ss,m])$(dWS_int[ss,m]))" if intRC else "1"
 	return f"""
 $BLOCK B_{name}
-	E_{name}_W[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_W[t,m]	=E= sum(ss$(dWS[ss,m]), qWS[t,ss,m] * uWS_D[t,ss,m]); # total waste for domestic treatment
+	E_{name}_W[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_W[t,m]	=E= sum(ss$(dWS[ss,m]), qWS[t,ss,m] * uWS_D[t,ss,m] * {kxi}); # total waste for domestic treatment
 	E_{name}_d[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_d[t,m]	=E= WTD_dmin[t,m]; # share of waste deposited for landfill
 	E_{name}_zeta[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_zetaE[t,m]	=E= [sum(n$(n_ZW[n]), pD[t,s,n]) * (WTD_gr[t,m]-WTD_ge[t,m])+WTD_gwe[m]*sum(n$(n_wasteE[n]), pS[t,s,n])]/sum(n$(nr2m_D[n,m]), pS[t,s,n]);
 	E_{name}_r[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_r[t,m]	=E= @RC_ur(WTD_alphal[t,m], WTD_alphau[t,m], WTD_beta[t,m], WTD_zetaE[t,m], WTD_smooth[m]); # recycling out of recyclable waste
