@@ -11,11 +11,17 @@ def simpleRAS(v0, vBar, row = 's', col = 'n', leaveCols = None, leaveRows = None
 	# Check feasibility - do we need to open up some of the vBar restrictions?
 	sum_s = adj.rc_pd(pdSum(v0, col), cond_s) # sector sums
 	sum_n = adj.rc_pd(pdSum(v0, row), cond_n) # goods sums
-	# Find sectors / goods where summing yields zero:
-	zero_s = sum_s[sum_s==0]
-	zero_n = sum_n[sum_n==0]
+	# Find sectors / goods where summing yields zero, or where all entries are fixed by vBar although the sum is not zero
+	# (then there is nothing left to scale, e.g. when every entry of a good is below the threshold):
+	free = adj.rc_pd(v0, ('not', vBar))
+	freeSum_s = pdSum(free, col).reindex(sum_s.index).fillna(0) if not free.empty else sum_s*0
+	freeSum_n = pdSum(free, row).reindex(sum_n.index).fillna(0) if not free.empty else sum_n*0
+	zero_s = sum_s[(sum_s==0) | ((freeSum_s==0) & (sum_s!=0))]
+	zero_n = sum_n[(sum_n==0) | ((freeSum_n==0) & (sum_n!=0))]
+	if ((freeSum_s==0) & (sum_s!=0)).any() or ((freeSum_n==0) & (sum_n!=0)).any():
+		print(f"simpleRAS: re-opened the largest fixed entry for {int(((freeSum_s==0) & (sum_s!=0)).sum())} rows and {int(((freeSum_n==0) & (sum_n!=0)).sum())} columns where all entries were fixed by vBar")
 	# For infeasible sectors/goods re-open the largest value from vBar that we had otherwise fixed at zero:
-	idxMax_s = pd.MultiIndex.from_tuples(adj.rc_pd(v0, zero_s).groupby(zero_s.index.names).idxmax().values, names = v0.index.names) 
+	idxMax_s = pd.MultiIndex.from_tuples(adj.rc_pd(v0, zero_s).groupby(zero_s.index.names).idxmax().values, names = v0.index.names)
 	idxMax_n = pd.MultiIndex.from_tuples(adj.rc_pd(v0, zero_n).groupby(zero_n.index.names).idxmax().values, names = v0.index.names)
 	vBar = adj.rc_pd(vBar, ('not', idxMax_s.union(idxMax_n))) # remove largest values in otherwise infeasible sector/goods combinations
 	vD = vBar.combine_first(v0) # redefine vD

@@ -1,0 +1,14 @@
+{
+  "table": "MRS1",
+  "title": "Environmental taxes",
+  "unit": "m DKK",
+  "updated": "2026-06-24T08:00:00",
+  "downloaded": "2026-11-12T10:20:40",
+  "api": "https://api.statbank.dk/v1/data",
+  "query": {
+    "BRANCHE": "*",
+    "SKATTEART": "*",
+    "Tid": "*"
+  },
+  "rows": 48645
+}

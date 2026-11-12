@@ -1,0 +1,17 @@
+{
+  "table": "DRIVHUS",
+  "title": "Greenhouse Gas Accounts (in CO2 equivalents)",
+  "unit": "1,000 tonnes",
+  "updated": "2026-09-15T08:00:00",
+  "downloaded": "2026-11-12T10:20:39",
+  "api": "https://api.statbank.dk/v1/data",
+  "query": {
+    "BRANCHE": "*",
+    "EMTYPE8": [
+      "GHGEXBIO",
+      "CO2UBIO"
+    ],
+    "Tid": "*"
+  },
+  "rows": 17064
+}

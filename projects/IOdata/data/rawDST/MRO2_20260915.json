@@ -1,0 +1,17 @@
+{
+  "table": "MRO2",
+  "title": "Bridge table for Greenhouse Gasses",
+  "unit": "1,000 tonnes",
+  "updated": "2026-09-15T08:00:00",
+  "downloaded": "2026-11-12T10:20:41",
+  "api": "https://api.statbank.dk/v1/data",
+  "query": {
+    "OVERPOST": "*",
+    "EMTYPE8": [
+      "GHGEXBIO",
+      "CO2UBIO"
+    ],
+    "Tid": "*"
+  },
+  "rows": 630
+}

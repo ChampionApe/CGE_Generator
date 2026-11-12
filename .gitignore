@@ -1,6 +1,12 @@
-projects/NCPConfidential
-projects/BergSorensen2025_NCP/data/confidentialData
+# NCP project - ignore local writing steps working notes
 projects/BergSorensen2025_NCP/local
+projects/BergSorensen2025_NCP/writing/
+projects/BergSorensen2025_NCP/RESEARCH_LOG.md
+# projects/NCPConfidential - no longer confidential data
+# projects/BergSorensen2025_NCP/data/confidentialData - no longer confidential data
+
+
+# 
 projects/BergKAndersenNoe2026/review_september2026
 work_folder/
 *.ipynb
@@ -26,3 +32,17 @@ projects/BergKAndersenNoe2026/writing/**/*.out
 projects/BergKAndersenNoe2026/writing/**/*.run.xml
 projects/BergKAndersenNoe2026/writing/**/*.synctex.gz
 projects/BergKAndersenNoe2026/writing/**/*.toc
+
+
+# IOdata: raw data that can be re-downloaded with projects/IOdata/fetchDST.py (Statbank API) and
+# projects/IOdata/fetchGR.py (DST's GreenREFORM page); see projects/IOdata/UPDATING_DATA.md.
+# The small provenance files (*.json, _source.json) stay tracked: they record which DST vintage/release was used.
+projects/IOdata/data/rawDST/*.csv
+projects/IOdata/data/rawGR/**
+!projects/IOdata/data/rawGR/*/
+!projects/IOdata/data/rawGR/*/_source.json
+# GreenREFORM IO delivery (Input-Output (zip)); IO<t>_v.xlsx for t >= 2020 are copies of its matrice format/gr_io_<t>.xlsx (runYears.py copies them)
+projects/IOdata/data/gr_io_2025/
+projects/IOdata/data/IO202?_v.xlsx
+# executed copies of the notebooks from projects/IOdata/runYears.py
+projects/IOdata/runs/

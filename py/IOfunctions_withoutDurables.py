@@ -1,11 +1,18 @@
 from auxfuncs import *
+import re
 import numpy as np
 from pyDatabases.gpyDB import GpyDB, DbFromExcel
 
 _stdOffset = {'row0': 1, 'rowE': -1, 'col0': 0, 'colE': -1}
 
 def getLoc(x, loc):
-	return x[x==loc].index[0]
+	""" Position of the marker 'loc' in x. 'loc' can be a list of alternative marker texts (e.g. when DST renames a header
+		between vintages); the first one present is used. """
+	for l in (loc if isinstance(loc, (list, tuple)) else [loc]):
+		hits = x[x==l]
+		if not hits.empty:
+			return hits.index[0]
+	raise KeyError(f"None of the markers {loc} found in the IO sheet")
 def getOffset(r,c):
 	return _stdOffset | r['offset'] | c['offset']
 def getLocs(r = None, rr = None, c = None, cc = None, rowCategories = None, colCategories = None):
@@ -56,7 +63,9 @@ class readIO:
 				'residualIncomeCategory': 'Overskud af produktionen og blandet indkomst',
 				'itoryCategories': ['5300','5200'],
 				'exportCategory': '6000',
-				'rowIndex': self.IO['v'].iloc[:,0].astype(str),
+				# From the 2023 IO table (batch efterår 2025), other production taxes and subsidies are only reported net in one row; it is
+				# read as 'Andre produktionsskatter' (net), so 'Andre produktionssubsidier' is empty in those years:
+				'rowIndex': self.IO['v'].iloc[:,0].astype(str).replace({'Andre produktionsskatter, netto': 'Andre produktionsskatter'}),
 				'colIndex': self.IO['v'].iloc[2,:].astype(str)}
 
 	@property
@@ -72,7 +81,7 @@ class readIO:
 	@property
 	def stdColMarkers_v(self):
 		return {'In': {'ref': 'Input i produktionen (Transaktionskode 2000)', 'offset': {'colE': -2}},
-				'C' : {'ref': 'Privat forbrug (Transaktions-kode 3110)', 'offset': {'colE': -1}},
+				'C' : {'ref': ['Privat forbrug (Transaktions-kode 3110)', 'Husholdningers forbrug (Transaktions-kode 3110)'], 'offset': {'colE': -1}}, # renamed in the GreenREFORM IO from batch efterår 2025
 				'G_NPISH': {'ref': 'NPISH (Transaktionskode 3130)', 'offset': {}},
 				'G_MVPC' : {'ref': 'Markedsmæssigt individuelt offentligt forbrug (Transaktionskode 3141)', 'offset': {}},
 				'G_NMVPC': {'ref': 'Ikke markedsmæssigt individuelt offentligt forbrug (Transaktionskode 3142)', 'offset': {}},
@@ -221,3 +230,82 @@ class readIO:
 		itory_tax.index  = pd.MultiIndex.from_product([itory_tax.index,  itory.index.levels[-1]])
 		self.db.aom(pd.concat([itory_tax, export_tax], axis=0), name = 'vTax')
 		self.db.aom(pd.concat([export_tax.groupby('s').sum(), itory_tax.groupby('s').sum()],axis=0), name = 'TotalTax')
+
+class readIO69Statbank(readIO):
+	""" The 69-industry IO table for one year from Statbank snapshots (NAIO1F, NAIO2F, NAIO3F) instead of DST's Excel files.
+		Builds the same symbols as readIO(...)() on the Excel version (vD, vTax, TotalTax, vC, vC_tax and their sets), with the
+		same conventions (e.g. exports only of domestic goods, as the Excel version), so the rest of IO1990_2020-type notebooks
+		apply unchanged. Units: mio DKK (the Excel version is in 1000 DKK, so do not divide by 1000 afterwards).
+		data: dict of DataFrames from loadIO69Statbank (load once, reuse across years). """
+	invTypes = {'ABI5110': '5110', 'ABI5121': '5121', 'ABI5122': '5122', 'ABI5131': '5131', 'ABI5134': '513x', 'ABI5150': '5150', 'ABI5170': '517x'}
+	govTypes = {'ANPISH': '3130', 'ACOMI': '3141', 'ACONMI': '3142', 'ACOKOL': '3200'}
+	taxTypes = {'D214X31': 'Product taxes (excl. VAT)', 'D211': 'VAT', 'D29X39': 'Other production taxes'}
+	factorTypes = {'D1': 'L', 'B2A3G': 'resIncome'}
+	itoryTypes = ['AL5200', 'AV5300']
+
+	def __init__(self, t, data, name = None, db = None, ws = None):
+		self.db = GpyDB(name = name, db = db, ws = ws, alias = [('n','nn'),('n','nnn'), ('s','ss'), ('t','tt')])
+		self.t, self.data = str(t), data
+
+	def __call__(self):
+		self.getIOv()
+		return self.db
+
+	def _use(self, c):
+		""" Statbank use code -> sector code in the database (industries, HH, F, investment types, gc, itory); None = not used """
+		if re.match(r'^A\d{5}$', c):
+			return c[1:]
+		return ({'ACPT': 'HH', 'AE6000': 'F'} | self.invTypes | self.govTypes | {k: 'itory' for k in self.itoryTypes}).get(c)
+
+	def getIOv(self):
+		y = self.t
+		d1, d2, d3 = [self.data[k][self.data[k]['Tid'] == y] for k in ('NAIO1F', 'NAIO2F', 'NAIO3F')]
+		if d1.empty:
+			raise KeyError(f"Year {y} not in the NAIO1F snapshot")
+		use = lambda df: df.assign(s = df['ANVENDELSE'].map(self._use), value = df['value'].fillna(0)).dropna(subset = ['s'])
+		d1, d2, d3 = use(d1), use(d2), use(d3)
+		# Goods (rows): domestic, imported (incl. import duties), and other foreign transactions:
+		dom = d1[d1['TILGANG1'] == 'P1_BP'].assign(n = lambda x: x['TILGANG2'].str[1:])
+		imp = d1[d1['TILGANG1'] == 'P7AD2121'].assign(n = lambda x: x['TILGANG2'].str[1:] + '_F')
+		oft = d2.assign(n = d2['TILGANG1'])
+		goods = pd.concat([dom, imp, oft])
+		self.db['s_p'] = pd.Index(sorted(dom['n'].unique()), name = 's')
+		self.db['n_p'] = self.db('s_p').rename('n')
+		self.db['n_F'] = self.db('n_p') + '_F'
+		self.db['n_Fother'] = pd.Index(sorted(oft['n'].unique()), name = 'n')
+		self.db['s_HH'] = pd.Index(['HH'], name = 's')
+		self.db['s_G'] = pd.Index(['G'], name = 's')
+		self.db['s_i'] = pd.Index(list(self.invTypes.values()), name = 's')
+		self.db['s_f'] = pd.Index(['F'], name = 's')
+		self.db['gc'] = pd.Index(list(self.govTypes.values()), name = 'gc')
+		self.db['taxTypes'] = pd.Index(list(self.taxTypes.values()), name = 'taxTypes')
+		# Exports: only domestic goods (as in the Excel version, where block 'Other' is restricted to n_p for exports)
+		goods = goods[(goods['s'] != 'F') | goods['n'].isin(self.db('n_p'))]
+		isGov = goods['s'].isin(self.db('gc'))
+		vD = goods[~isGov].groupby(['n','s'])['value'].sum()
+		vC = goods[isGov].groupby(['n','s'])['value'].sum().rename_axis(['n','gc'])
+		vDG = vC.groupby('n').sum(); vDG.index = pd.MultiIndex.from_product([vDG.index, self.db('s_G')])
+		# Primary inputs: wages and gross surplus (industries only), and taxes
+		fac = d3[d3['TILGANG1'].isin(self.factorTypes) & d3['s'].isin(self.db('s_p'))]
+		vDfac = fac.assign(n = fac['TILGANG1'].map(self.factorTypes)).groupby(['n','s'])['value'].sum()
+		tax = d3[d3['TILGANG1'].isin(self.taxTypes)].assign(taxTypes = lambda x: x['TILGANG1'].map(self.taxTypes))
+		isProdTax = tax['TILGANG1'] == 'D29X39'
+		tax = tax[~isProdTax | tax['s'].isin(self.db('s_p'))] # other production taxes only for industries (as the Excel version)
+		taxGov = tax[tax['s'].isin(self.db('gc'))]
+		vC_tax = taxGov.groupby(['taxTypes','s'])['value'].sum().rename_axis(['taxTypes','gc'])
+		tax = pd.concat([tax[~tax['s'].isin(self.db('gc'))], taxGov.assign(s = 'G')])
+		vTax = tax.groupby(['taxTypes','s'])['value'].sum()
+		self.db['vD'] = pd.concat([vD, vDG, vDfac]).rename('vD')
+		self.db['vC'] = vC.rename('vC')
+		self.db['vTax'] = vTax.rename('vTax')
+		self.db['vC_tax'] = vC_tax.rename('vC_tax')
+		self.db['TotalTax'] = vTax.groupby('s').sum().rename('TotalTax')
+
+def loadIO69Statbank(folder, vintages = None):
+	""" Load the NAIO1F/2F/3F snapshots once (current prices) for use in readIO69Statbank. """
+	import statbank
+	out = {}
+	for k in ('NAIO1F', 'NAIO2F', 'NAIO3F'):
+		df = statbank.load(k, folder, None if vintages is None else vintages.get(k))
+		out[k] = df[df['PRISENHED'] == 'V']
+	return out
