@@ -244,6 +244,7 @@ The environment variable `IODATA_VINTAGE` (or `runYears.py --vintage`) overrides
 Names use a tag: `IO<t0>_...` for the default vintage, and `IO<t0>v26_...` for `t0 <= 2019` on `'v2026'`.
 - Built (2026-11-12): `IO2019v26_s146_dur7` and `IO2019v26_WCGE_GRS` (`runYears.py 2019 --vintage v2026 --notebooks IO_s146 AggIO_WasteCGE_GRS`), for BergKAndersenNoe2026.
   Compared with `IO2019_WCGE_GRS`: same sets; total use +0.06%, capital stock −0.6%, taxes +3.5%; large entries change by a median of 0.3% (10th–90th percentile −2.8% to +6.3%).
+  BergKAndersenNoe2026 uses `IO2019v26_WCGE_GRS` for its main results since 2026-11-12. The paper's results change by at most about 0.02 p.p. (`5c_RobustDataVersions.ipynb`). Its 2020 robustness check (`vRbstT`) uses `IO2020_WCGE_GRS`.
 - For 2019, DST's emission matrices lack road-freight diesel, so the split by industry uses the 2020 shares (`grEmissionsYear`).
 - With `'v2026'` the IO table is read directly from `gr_io_2025/matrice format/gr_io_<t>.xlsx` (`ioFile`), so `IO<t>_v.xlsx` copies are no longer needed.
 

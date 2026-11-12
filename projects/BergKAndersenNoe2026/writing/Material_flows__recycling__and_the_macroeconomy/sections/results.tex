@@ -54,10 +54,10 @@ For experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technolog
     \cmidrule(lr){2-4}
     Experiment & Expected (kt) & Change (kt) & Change (\%) & use (\%) & rate & GDP (\%) \\
     \midrule
-    \ref{ex:results:technology:IRRall} & -29.4 & 36.7 & 1.59 & 1.82 & 2.25 & 0.080 \\
-    \ref{ex:results:technology:MetalVsPlastic}a & -29.4 & 32.5 & 1.41 & 1.66 & 2.11 & 0.078 \\
+    \ref{ex:results:technology:IRRall} & -29.4 & 36.7 & 1.59 & 1.82 & 2.25 & 0.082 \\
+    \ref{ex:results:technology:MetalVsPlastic}a & -29.4 & 32.6 & 1.41 & 1.66 & 2.11 & 0.080 \\
     \ref{ex:results:technology:MetalVsPlastic}b & -0.0 & 4.0 & 0.17 & 0.16 & -- & 0.002 \\
-    \ref{ex:results:technology:RCEff} & -6.3 & -0.4 & -0.02 & 1.75 & 0.94 & 0.003 \\
+    \ref{ex:results:technology:RCEff} & -6.3 & -0.4 & -0.02 & 1.76 & 0.94 & 0.003 \\
     \bottomrule
     \end{tabular}
     \caption*{
@@ -134,10 +134,10 @@ The cost share $c$ is the single parameter of the exercise: $c=0$ is \exref{ex:r
     \toprule
     Cost share $c$ & $0$ & $0.25$ & $0.5$ & $0.75$ & $1$ & $1.25$ & $1.5$ & $2$ \\
     \midrule
-    Change in virgin material use (\%) & 1.59 & 1.16 & 0.78 & 0.40 & 0.02 & -0.34 & -0.70 & -1.41 \\
-    Change in recycled material use (\%) & 1.82 & 1.46 & 1.14 & 0.84 & 0.56 & 0.29 & 0.03 & -0.46 \\
-    Rebound rate & 2.25 & 1.91 & 1.61 & 1.31 & 1.02 & 0.73 & 0.45 & -0.10 \\
-    Change in real GDP (\%) & 0.080 & 0.067 & 0.055 & 0.042 & 0.029 & 0.016 & 0.004 & -0.022 \\
+    Change in virgin material use (\%) & 1.59 & 1.17 & 0.78 & 0.40 & 0.02 & -0.34 & -0.70 & -1.41 \\
+    Change in recycled material use (\%) & 1.82 & 1.46 & 1.14 & 0.84 & 0.56 & 0.28 & 0.03 & -0.46 \\
+    Rebound rate & 2.25 & 1.92 & 1.61 & 1.31 & 1.02 & 0.73 & 0.45 & -0.11 \\
+    Change in real GDP (\%) & 0.082 & 0.069 & 0.056 & 0.043 & 0.029 & 0.016 & 0.003 & -0.024 \\
     \bottomrule
     \end{tabular}
     \caption*{
@@ -147,7 +147,7 @@ The cost share $c$ is the single parameter of the exercise: $c=0$ is \exref{ex:r
   \end{threeparttable}
 \end{table}
 
-\Tref{t:results:IRRcost} shows that the response is close to linear in the cost share and that virgin material use crosses zero at $c\approx 1$: backfire disappears exactly where the improvement stops being privately profitable. With costless improvements the scale effect dominates; once the improvement absorbs its own private return, the substitution effect dominates. The costless case of \exref{ex:results:technology:IRRall} is therefore an upper bound on the rebound effect. Real GDP remains above its baseline level up to a cost share of roughly 1.6, so there is a range of moderately unprofitable improvements that raise output while lowering virgin material use. The same pattern holds when only metal is shocked (\exref{ex:results:technology:MetalVsPlastic}), with the crossing at $c\approx 1$ as well.
+\Tref{t:results:IRRcost} shows that the response is close to linear in the cost share and that virgin material use crosses zero at $c\approx 1$: backfire disappears exactly where the improvement stops being privately profitable. With costless improvements the scale effect dominates; once the improvement absorbs its own private return, the substitution effect dominates. The costless case of \exref{ex:results:technology:IRRall} is therefore an upper bound on the rebound effect. Real GDP remains above its baseline level up to a cost share of roughly 1.5, so there is a range of moderately unprofitable improvements that raise output while lowering virgin material use. The same pattern holds when only metal is shocked (\exref{ex:results:technology:MetalVsPlastic}), with the crossing at $c\approx 1$ as well.
 
 The threshold sits at private break-even because recovering scrap has a second private return. Recovering one more tonne of scrap in-house both supplies recycled material and removes a tonne from external treatment. For metal, the avoided treatment cost is two to three times the recycled material price in the median sector of the calibrated model. This second private return finances the scale effect. Once the improvement absorbs its own return, the return is gone and the substitution effect prevails. The analytical model of \sref{s:analytical}, which has no waste treatment, does not contain this channel.
 
@@ -177,7 +177,7 @@ The experiments share a pattern: costless improvements in internal recycling rai
     }
 \end{figure}
 
-Panel (a) confirms the direction of \pref{pro2}: the rebound rate rises with the elasticity of substitution, from 1.60 at $\sigma=0.1$ to 3.22 at $\sigma=1.5$ when both elasticities move, and from 2.12 to 2.42 when only $\sigma_z$ moves. But the rate stays above one over the entire range, including values far into the gross-complements region where \pref{pro2} leaves the sign open. Panel (b) shows why the elasticity does not decide the sign: the cost share at which backfire ends stays between 0.95 and 1.05 for every elasticity. In the numerical model, the elasticity of substitution governs the size of the rebound effect, and the cost of the improvement governs its sign.
+Panel (a) confirms the direction of \pref{pro2}: the rebound rate rises with the elasticity of substitution, from 1.61 at $\sigma=0.1$ to 3.22 at $\sigma=1.5$ when both elasticities move, and from 2.13 to 2.42 when only $\sigma_z$ moves. But the rate stays above one over the entire range, including values far into the gross-complements region where \pref{pro2} leaves the sign open. Panel (b) shows why the elasticity does not decide the sign: the cost share at which backfire ends stays between 0.95 and 1.05 for every elasticity. In the numerical model, the elasticity of substitution governs the size of the rebound effect, and the cost of the improvement governs its sign.
 
 The reason is the second private return of \sref{s:results:technology:IRRcost}. It finances the scale effect irrespective of how easily materials substitute for other inputs, and once the improvement absorbs it, the substitution effect prevails, whatever the elasticity.
 
@@ -208,7 +208,7 @@ The parameter has two readings. If Denmark alone improves its recycling, $\psi=\
     \midrule
     $0$ & 1.59 & 0.78 & 0.02 & -0.70 & 2.25 & 1.02 \\
     $0.25$ & 1.38 & 0.68 & 0.02 & -0.62 & 2.09 & 1.02 \\
-    $0.5$ & 1.23 & 0.60 & 0.02 & -0.55 & 1.96 & 1.02 \\
+    $0.5$ & 1.23 & 0.60 & 0.02 & -0.55 & 1.97 & 1.02 \\
     $1$ & 1.00 & 0.49 & 0.01 & -0.45 & 1.79 & 1.02 \\
     $2$ & 0.74 & 0.36 & 0.01 & -0.34 & 1.58 & 1.02 \\
     \bottomrule
@@ -220,7 +220,7 @@ The parameter has two readings. If Denmark alone improves its recycling, $\psi=\
   \end{threeparttable}
 \end{table}
 
-An upward-sloping supply curve dampens the response without changing its direction anywhere in this range. At $\psi=1$, a world supply elasticity of unity, the increase in virgin material use in the costless case falls from 1.59\% to 1.00\% and the rebound rate from 2.25 to 1.79. The damping runs in both directions: at a cost share of $1.5$, where the improvement lowers virgin material use, the reduction also shrinks, from 0.70\% to 0.45\%, and the import price of virgin metal falls by 0.65\% instead of rising by 1.42\%. The price responds to the quantity, so it always works against whatever the improvement does.
+An upward-sloping supply curve dampens the response without changing its direction anywhere in this range. At $\psi=1$, a world supply elasticity of unity, the increase in virgin material use in the costless case falls from 1.59\% to 1.00\% and the rebound rate from 2.25 to 1.79. The damping runs in both directions: at a cost share of $1.5$, where the improvement lowers virgin material use, the reduction also shrinks, from 0.70\% to 0.45\%, and the import price of virgin metal falls by 0.65\% instead of rising by 1.43\%. The price responds to the quantity, so it always works against whatever the improvement does.
 
 The cost share at which backfire ends is essentially unaffected, with variation only at the third decimal across $\psi \in [0, 2]$. This is not a numerical coincidence. Where virgin material use is unchanged, $X_m=\overline{X}_m$ and \eqref{eq:results:virginSupply} returns the baseline price, so the price feedback vanishes exactly at the point where the rebound changes sign, whatever the value of $\psi$.\footnote{
   Exactly, if every material group is unchanged there; the crossing is defined on the aggregate, and at $c=1$ the implied change in the import price of virgin metal is 0.02\% at $\psi=1$.
@@ -231,9 +231,9 @@ The elasticity of virgin material supply therefore scales the material rebound e
 \label{s:results:robust}
 To check the robustness of our results, we conduct a series of experiments in \aref{a:robust} where we change key parameters in our production structure.
 \Aref{a:robust:elasticities} shows results of our seven experiments given different elasticities of substitution, including elasticities between virgin and recycled materials (\tref{table:robust_ZMm}), between material groups (\tref{table:robust_ZM}), between material origins (\tref{table:robust_ZMo}), and between services and materials as well as between the service-material aggregate and other production factors (\tref{table:robust_ZMY}).
-Tables \ref{table:robust_WGI}--\ref{table:robust_RT} in \aref{a:robust:treatment_generation} consider different waste generation intensities and recycling efficiencies, and \tref{table:robust_markup} in \aref{a:robust:markups} scales down the markups of monopolistic competition.
+Tables \ref{table:robust_WGI}--\ref{table:robust_RT} in \aref{a:robust:treatment_generation} consider different waste generation intensities and recycling efficiencies, \tref{table:robust_markup} in \aref{a:robust:markups} scales down the markups of monopolistic competition, and \aref{a:robust:baseyear} recalibrates the model to 2020, the year of the material flow accounts (\tref{table:robust_baseyear}).
 
-We find that our results are largely insensitive to most of these parameters. Two exceptions stand out. When every waste-generating input produces the same waste per unit of value, waste is no longer tied to material inputs. The rebound effect of improved internal recycling is then weaker, although the rate stays above one, and the waste tax reduces virgin material use by less (\tref{table:robust_WGI}). At its high value, the elasticity between services and materials (\tref{table:robust_ZMY}) makes the improved recycling technology of \exref{ex:results:technology:RCEff} and the recycling mandate of \exref{ex:results:policy:RCMandate} also show rebound rates above one, both moving from leaving virgin material use unchanged to raising it. The rates reported for the mandate and for \exref{ex:results:technology:MetalVsPlastic}b in that column are large for the reason given in \sref{s:results:technology}: their expected effects are close to zero, so a modest change in virgin material use yields a large ratio. The change in virgin material throughput in the upper panel is the quantity to read across columns.
+We find that our results are largely insensitive to most of these parameters. Two exceptions stand out. When every waste-generating input produces the same waste per unit of value, waste is no longer tied to material inputs. The rebound effect of improved internal recycling is then weaker, although the rate stays above one, and the waste tax reduces virgin material use by less (\tref{table:robust_WGI}). At its high value, the elasticity between services and materials (\tref{table:robust_ZMY}) makes the improved recycling technology of \exref{ex:results:technology:RCEff} and the recycling mandate of \exref{ex:results:policy:RCMandate} also show rebound rates above one, both moving from leaving virgin material use unchanged to raising it. The rates reported for the mandate and for \exref{ex:results:technology:MetalVsPlastic}b in that column are large for the reason given in \sref{s:results:technology}: their expected effects are close to zero, so a modest change in virgin material use yields a large ratio. The change in virgin material throughput in the upper panel is the quantity to read across columns. With 2020 as the base year, all signs and the ranking of the experiments are unchanged, and the rebound rate of improved internal recycling is slightly lower (2.18 against 2.25), because the material-intensive industries export a smaller share of their output in 2020.
 
 \subsection{Policy instruments}
 \label{s:results:policy}
@@ -325,13 +325,13 @@ The instruments are applied at different intensities and have different effects 
     \cmidrule(lr){3-4}
     & & (\%) & (kt) & & \\
     \midrule
-    \ref{ex:results:policy:Vtax} & 1.24\% & -1.00 & -23.1 & +0.45 & -0.017 \\
-    \ref{ex:results:policy:WasteTax} & 3.75\% & -1.00 & -23.1 & -3.19 & -0.088 \\
+    \ref{ex:results:policy:Vtax} & 1.24\% & -1.00 & -23.1 & +0.46 & -0.017 \\
+    \ref{ex:results:policy:WasteTax} & 3.75\% & -1.00 & -23.1 & -3.19 & -0.087 \\
     \ref{ex:results:policy:RCMandate} & 50\% & +0.00 & +0.0 & +0.00 & +0.000 \\
     \ref{ex:results:policy:RCMandate} & 75\% & +0.00 & +0.0 & +0.01 & +0.000 \\
     \ref{ex:results:policy:RCMandate} & 100\% & +0.00 & +0.1 & +0.02 & +0.000 \\
     \ref{ex:results:policy:SubsidyRecyc} & 10\% & +0.02 & +0.4 & +1.89 & +0.008 \\
-    \ref{ex:results:policy:SubsidyRecyc} & 25\% & +0.05 & +1.1 & +5.95 & +0.027 \\
+    \ref{ex:results:policy:SubsidyRecyc} & 25\% & +0.04 & +1.0 & +5.95 & +0.026 \\
     \bottomrule
     \end{tabular}
     \caption*{
@@ -341,6 +341,6 @@ The instruments are applied at different intensities and have different effects 
   \end{threeparttable}
 \end{table}
 
-\Tref{t:welfare:matched} gives two results. First, the two price instruments reach the same target at very different cost. The virgin material tax needs a rate of 1.2 per cent and lowers real GDP by 0.017 per cent; the waste tax needs 3.7 per cent and lowers real GDP by 0.088 per cent, roughly 5 times as much for the same tonnage. The reason is in the recycled material column. The virgin material tax shifts demand towards recycled material, which rises by 0.45 per cent, so part of the target is met by substitution rather than by contraction. The waste tax raises the cost of generating waste whatever its source, and recycled material generates waste too, so recycled use falls by 3.19 per cent and more of the reduction has to come from using less of everything.
+\Tref{t:welfare:matched} gives two results. First, the two price instruments reach the same target at very different cost. The virgin material tax needs a rate of 1.2 per cent and lowers real GDP by 0.017 per cent; the waste tax needs 3.7 per cent and lowers real GDP by 0.087 per cent, roughly 5 times as much for the same tonnage. The reason is in the recycled material column. The virgin material tax shifts demand towards recycled material, which rises by 0.46 per cent, so part of the target is met by substitution rather than by contraction. The waste tax raises the cost of generating waste whatever its source, and recycled material generates waste too, so recycled use falls by 3.19 per cent and more of the reduction has to come from using less of everything.
 
-Second, the mandate and the recycled material subsidy do not reach the target at any intensity we consider. Raising the textile recycling target all the way to one hundred per cent leaves virgin material use +0.003 per cent higher rather than lower, and raising the recycled material subsidy to twenty-five per cent raises virgin material use by 0.05 per cent. The ranking of the instruments is therefore not an artefact of the intensities at which they happen to be applied: two of the four instruments do not deliver a reduction in virgin material use, and of the two that do, the one that targets virgin material use directly does so at a fraction of the cost.
+Second, the mandate and the recycled material subsidy do not reach the target at any intensity we consider. Raising the textile recycling target all the way to one hundred per cent leaves virgin material use +0.003 per cent higher rather than lower, and raising the recycled material subsidy to twenty-five per cent raises virgin material use by 0.04 per cent. The ranking of the instruments is therefore not an artefact of the intensities at which they happen to be applied: two of the four instruments do not deliver a reduction in virgin material use, and of the two that do, the one that targets virgin material use directly does so at a fraction of the cost.
