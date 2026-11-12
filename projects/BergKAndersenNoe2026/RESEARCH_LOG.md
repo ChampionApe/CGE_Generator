@@ -162,3 +162,11 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - Smaller: beta described as a soft target in app_calibration; typo "prodiction"; a `\todo` for Peter at the s_L formula in the Prop. 2 proof (the exponent should be sigma-1).
 - Compiles at 84 pp. The Hfootnote.1 hyperref warning predates these edits (same warning when HEAD is compiled). Committed and pushed to Overleaf.
 - Next: Peter checks the Prop. 2 note. Open decisions and remaining items are in `notes/review_vs_revision_plan_2026-11-12.md`.
+
+## 2026-11-12 (night) — Draft moved to the shared Overleaf project
+- Pushed the fixes to the separate project (6aa7..., 8 files). Then replaced the contents of the coauthors' shared project https://da.overleaf.com/project/66f6a0c95234298b663ddf58 with the draft (`overleaf.py push shared --force`: 124 files updated, 1 deleted, a stray `python/__pycache__/*.pyc`).
+- Before the overwrite, the shared project (last version 11 Nov 12:25, labelled "RESTUD (+ en smule)") was identical to `writing/Material_flows_original/`: all 238 files compared, whose coauthor edits were merged on 11 Nov. Nothing unmerged was lost, and that version remains in Overleaf's history.
+- Both Overleaf projects now match the local folder (dry-run pulls: 0 changes).
+- `overleaf.py`: second target `shared`, same folder, with its own clone, URL and push record under `exports/git-shared*`.
+- Pushed `data-vintage-2026` to GitHub (new branch on origin).
+- Next: decide whether the shared project replaces the separate one as the sync target in CLAUDE.md, which still names 6aa7.

@@ -5,6 +5,7 @@ own main.tex, preamble and bibliography. Add a project by adding a line to PROJE
 
     paper   the paper draft: writing/Material_flows__recycling__and_the_macroeconomy/
             -- the Overleaf project "Material Flows, Recycling, and the Macroeconomy"
+    shared  the same folder, pushed to the coauthors' shared Overleaf project (see PROJECTS)
 
 Export -- build a zip Overleaf can open (files at the zip root, main.tex among them):
 
@@ -72,6 +73,12 @@ PROJECTS = {
     # after the first push or pull, so it is never hard-coded here.
     'paper': {'root': 'Material_flows__recycling__and_the_macroeconomy', 'main': 'main.tex',
               'include': ['.']},
+    # The same folder, pushed to the coauthors' shared Overleaf project, which was replaced in full by this
+    # folder on 2026-11-12 (until then the draft was written in the separate project above):
+    #   https://da.overleaf.com/project/66f6a0c95234298b663ddf58
+    # Its own clone, URL and push record live under exports/git-shared*, so the two never mix.
+    'shared': {'root': 'Material_flows__recycling__and_the_macroeconomy', 'main': 'main.tex',
+               'include': ['.']},
 }
 
 ARTEFACT_EXT = {'.aux', '.log', '.bbl', '.blg', '.bcf', '.out', '.toc', '.lof', '.lot', '.fls',
