@@ -30,7 +30,7 @@ Next, we use average material prices based on trade statistics (\tref{t:data:pri
 \end{align}
 The final parameters of the solid waste management firm that we need to identify are the technology parameters $\underline{\alpha}_m, \overline{\alpha}_m, \beta_m$ and the relative cost parameters $\gamma_m^d, \gamma_m^e, \gamma_m^r$ of the production technologies \eqref{eq:WTD:ZW}.
 
-Currently, we assume that we know $\beta_m>0$ and $\gamma_m^d$. Our default assumptions are $\beta_m = 1$ and $\gamma_m^d = \gamma_m^e$ (which is then solved for below). Note that we can combine equation \eqref{eq:WTD:Technology:A} and the derivative $\partial A_m/\partial R_m$ to identify $\underline{\alpha}_m$:
+We first take $\beta_m>0$ and $\gamma_m^d$ as given, and then treat $\beta_m$ as a soft target in the minimization problem below. Our defaults are a target of $\beta_m = 1$ and $\gamma_m^d = \gamma_m^e$ (which is then solved for below). Note that we can combine equation \eqref{eq:WTD:Technology:A} and the derivative $\partial A_m/\partial R_m$ to identify $\underline{\alpha}_m$:
 \begin{align}
     \underline{\alpha}_m = \frac{1+\beta_m-\left(R_m/\overline{R}_m\right)^{\beta}}{\left(R_m/\overline{R}_m\right)^{\beta_m}\beta_m}\left(\frac{\partial A_m}{\partial R_m}-\frac{A_m}{R_m}\frac{1-\left(R_m/\overline{R}_m\right)^{\beta_m}}{1-\frac{1}{1+\beta_m}\left(R_m/\overline{R}_m\right)^{\beta_m}}\right)
 \end{align}

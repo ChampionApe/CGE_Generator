@@ -146,3 +146,19 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - Next: push to Overleaf after review. Optionally name the IO data release in data.tex.
 - Pushed to Overleaf (29 files). The push also uploaded two editor leftovers, `main.bbl-SAVE-ERROR` and `main.bcf-SAVE-ERROR`. They are deleted locally, and `overleaf.py` now treats `*-SAVE-ERROR` as a compile artefact. The filter hides them from the clone too, so a push will not remove them from Overleaf: delete them by hand in the Overleaf editor.
 - Next: delete the two files on Overleaf. Read the reworded markup paragraph in app_robust.tex. Optionally name the IO data release in data.tex. Items still open from the presentation review (see above). Coauthor passes per revision_plan_remaining.md.
+
+## 2026-11-12 (evening) — Draft read against the revision plan
+- Read the whole draft against `review_september2026/revision_plan_remaining.md` and `revision_plan.html`; details with line references are in `notes/review_vs_revision_plan_2026-11-12.md`. The local copy equals Overleaf (dry-run pull), compiles to 84 pp., no undefined references. Nothing under `writing/` was changed.
+- Rasmus's share of the plan is in the draft. (2) Data has only "calculate" and the 2019/2020 base-year sentence, and (3) the analytical model is unchanged. Open text items: "primary natural resources" and the resource-security framing; the GreenREFORM paragraph (R2-5d; app_data already cites GreenREFORM's own waste module); the R5-4 Frisch answer; a fiscal-incidence sentence; the fixed export share as a limitation; welfare-ranking statements in app_welfare and the conclusion that contradict "positive rather than normative".
+- Found while reading: the exponent in the s_L closed form (app_proof) is wrong (should be sigma-1); analytical l. 19 calls the disposal cost "inconsequential", while sections 1 and 5 say it decides the sign; two stale cells in the virgin-supply table (psi=1, c=0 and psi=2, c* are 1.01 in the CSVs); the R2-7a check: metal p_R/p_V is 0.98 in 2019 vs 0.60 in 2020 (`PricesByYear.xlsx`), so the plan's rerun trigger is met.
+- For (3): with a per-tonne improvement cost the current analytical model gives c* = 1 - eps < 1, and Prop. 2 can be sharpened to "backfire iff sigma > s_L".
+- Next: coauthor decisions (s*, externality, labour margin, R2-7a rerun); fix the errors listed in the note; Peter's and Thor's passes.
+
+## 2026-11-12 (late evening) — Fixes before the coauthor pass
+- Welfare framing: section 1.2 now says the paper's focus is cost-effectiveness rather than welfare (the model has no environmental damages) and points to the matched-intensity comparison in 5.4.1. The welfare appendix no longer calls its ranking the basis of the policy discussion; it says the ranking agrees with 5.4.1.
+- Prices: "estimate(d)" replaced in numerical.tex (three places).
+- c*: "exactly" and "whatever the elasticity" softened in the intro, 5.2, 5.3.1 and the conclusion (c* is 0.95-1.05 across sigma).
+- Mandate (exp. 6): the text reports the achieved recycling rate, 31% against the 50% target (vMain_shocks, 2030: 26.6% -> 30.8%). It now attributes the small effect and the LCA contrast to displaced imports of recycled textile (+0.16 kt domestic, -0.14 kt imported, virgin textile unchanged) instead of scale vs. substitution.
+- Smaller: beta described as a soft target in app_calibration; typo "prodiction"; a `\todo` for Peter at the s_L formula in the Prop. 2 proof (the exponent should be sigma-1).
+- Compiles at 84 pp. The Hfootnote.1 hyperref warning predates these edits (same warning when HEAD is compiled). Committed and pushed to Overleaf.
+- Next: Peter checks the Prop. 2 note. Open decisions and remaining items are in `notes/review_vs_revision_plan_2026-11-12.md`.

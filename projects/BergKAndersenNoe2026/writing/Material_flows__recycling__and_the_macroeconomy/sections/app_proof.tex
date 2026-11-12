@@ -93,5 +93,6 @@ Accordingly,
 \begin{align}
     \varepsilon = \frac{1 - (1-\alpha) \left( \frac{A(1-\alpha)}{(1-\phi\kappa)p^V} \right)^{\frac{1}{1-\rho}}}{\sigma}.
 \end{align}
+\todo[inline]{Rasmus to Peter: please check the exponent in the two expressions above. From $f'_R = A(1-\alpha)(S/R^{\rho})^{(1-\rho)/\rho}$ and $1-s_L = (1-\alpha)R^{\rho}/S$, it should be $\rho/(1-\rho) = \sigma-1$ rather than $1/(1-\rho) = \sigma$. Numerical check with $A=1.3$, $\alpha=0.6$, $\sigma=0.5$, $L=1$, $R=0.7$: the true $s_L$ is 0.512, the printed formula gives 0.672 and the corrected one 0.512. With the printed exponent, the Cobb--Douglas limit ($\sigma \to 1$) does not return $s_L=\alpha$. The conclusion of the proof is unaffected.}
 This expression can be both higher and lower than one. We see from \pref{pro1} that virgin material use may increase or decrease depending on the parameter values when $\phi$ or $\kappa$ increase. 
 \end{proof}
