@@ -99,7 +99,8 @@ def projectRoot(name):
 def isArtefact(rel):
     base = os.path.basename(rel)
     ext = os.path.splitext(base)[1].lower()
-    return ext in ARTEFACT_EXT or base.endswith('.synctex.gz') or base.endswith('.run.xml')
+    return (ext in ARTEFACT_EXT or base.endswith('.synctex.gz') or base.endswith('.run.xml')
+            or base.endswith('-SAVE-ERROR'))   # leftovers from an editor's failed save, e.g. main.bbl-SAVE-ERROR
 
 
 def projectFiles(name):

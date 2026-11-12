@@ -144,3 +144,5 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - **Base-year robustness** in the appendix (`a:robust:baseyear`): generated table `sections/tab_robust_baseyear.tex` plus two figures (`Robust_BaseYear_Effects`, `Robust_BaseYear_Mechanism`), all from `py/robust_baseyear.py`, and explanatory text. One sentence and the reference in the robustness overview of results.tex. The paper compiles at 84 pp.
 - Not pushed to Overleaf.
 - Next: push to Overleaf after review. Optionally name the IO data release in data.tex.
+- Pushed to Overleaf (29 files). The push also uploaded two editor leftovers, `main.bbl-SAVE-ERROR` and `main.bcf-SAVE-ERROR`. They are deleted locally, and `overleaf.py` now treats `*-SAVE-ERROR` as a compile artefact. The filter hides them from the clone too, so a push will not remove them from Overleaf: delete them by hand in the Overleaf editor.
+- Next: delete the two files on Overleaf. Read the reworded markup paragraph in app_robust.tex. Optionally name the IO data release in data.tex. Items still open from the presentation review (see above). Coauthor passes per revision_plan_remaining.md.
