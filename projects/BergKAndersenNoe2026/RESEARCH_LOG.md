@@ -170,3 +170,4 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - `overleaf.py`: second target `shared`, same folder, with its own clone, URL and push record under `exports/git-shared*`.
 - Pushed `data-vintage-2026` to GitHub (new branch on origin).
 - Next: decide whether the shared project replaces the separate one as the sync target in CLAUDE.md, which still names 6aa7.
+- Decided: the separate project stays the default. CLAUDE.md now says how to reach the shared project (`pull shared`, `push shared`).

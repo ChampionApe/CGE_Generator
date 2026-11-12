@@ -36,6 +36,19 @@ history never talks to Overleaf, so a `push` is not a commit here and a `pull` i
 `pull` never deletes a local file and never overwrites one whose first line carries a `%% GENERATED`
 banner; run it with `--dry-run` first. The script is standard-library only, so any python runs it.
 
+`paper`, the separate project above, stays the default: pull and push there unless asked to use the
+coauthors' shared project https://da.overleaf.com/project/66f6a0c95234298b663ddf58 (the one linked under
+Structure). The shared project is reached the same way under the name `shared`. It uses the same local
+folder, with its own clone, URL and push record under `writing/exports/git-shared*`:
+
+    python writing/overleaf.py pull shared --dry-run  # what the shared project would change here
+    python writing/overleaf.py push shared            # send this folder up to the shared project
+
+Peter and Thor write in the shared project, so run `pull shared --dry-run` before pushing there. A push
+refuses when a file has been edited online since the last push. `--force` overwrites those edits, so use it
+only when asked. On 2026-11-12 this folder replaced the shared project in full, after checking that it held
+nothing unmerged.
+
 ## Current status
 We have finished a draft, submitted, and received referee reports under `review_september2026/`.
 
