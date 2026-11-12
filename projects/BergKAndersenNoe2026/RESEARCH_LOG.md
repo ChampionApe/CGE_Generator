@@ -120,3 +120,16 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - Pushed to Overleaf with --force (user's request): intro.tex and bib. The abstract edit made online (dropped "costless", "exactly", "whatever the elasticity of substitution"; added "may") was taken into the local copy first (commit d5fdda1), so it survived; the online deletion of the old intro paragraph is superseded by the rewritten one.
 - Figures: dropped orange from the palette (it gave figures 4 and 7 a look of their own, and charcoal meant "total" in figures 6 and 8 but a model variant in figure 7). Model variants are now charcoal, baseline solid with filled markers, alternative dashed with open markers (figstyle.VARIANT_LINES/VARIANT_MARKERS). Redrew TechFuncOfAlpha/Beta (fig. 4) and Sigma_Rebound/Cstar (fig. 7). Pushed to Overleaf.
 - Next: the review on Overleaf continues (more figure notes may follow). Still open from the presentation review: table 17 duplicates the joint sigma sweep in figure 7; the waste-tax rate is not stated in the experiment 5 box; the unused Results_Sep26 figures are still in the folder and on Overleaf; s* in the welfare appendix (decision pending); possibly cite Brookes (2000) for the "economically justified" statement of the Khazzoom-Brookes postulate. Coauthor passes (Peter: text and analytical model, Thor: data) follow review_september2026/revision_plan_remaining.md.
+- New IO data release and 2020 base year (robustness). The IOdata project was updated to the current Statbank vintage and the GreenREFORM IO batch efterår 2025 (see `projects/IOdata/UPDATING_DATA.md`). This project only uses `IO<t>_WCGE_GRS`.
+  - `1_Data`, `2_CGE`, `3_Shocks` now take `v`, `t0` (and `ioName` in `1_Data`) from the calling notebook, like `v` before; the defaults are unchanged (`vMain`, 2019, `IO2019_WCGE_GRS`).
+  - `vNewIO` (`N1_Data`/`N2_CGE`/`N3_shocks`): 2019 on the new release (`IO2019v26_WCGE_GRS`). The results are practically unchanged:
+    - baseline circular rates differ by at most 0.1 p.p.;
+    - the largest change in an experiment effect is 0.02 p.p. (material use) and 0.11 in the rebound (IRRplastic 82.9 → 83.0);
+    - all 32 signs and the rebound ranking are the same.
+  - `vRbstT` (`T1_Data`/`T2_CGE`/`T3_shocks`): 2020 base year (`IO2020_WCGE_GRS`), so the IO and material-flow data refer to the same year.
+    - All signs and the ranking are the same.
+    - The virgin-use effects of experiments 1-3 are about 7% smaller (IRRall +1.48% against +1.59%).
+    - Rebound: 2.18 against 2.25 (IRRall), 2.05 against 2.11 (metal), and 74.8 against 83.0 (plastic).
+    - GDP effects are unchanged.
+  - Comparison in `5c_RobustDataVersions.ipynb` (`results/robust_dataversions_*.csv`). Main results, figures and paper are not changed yet.
+- Next: decide whether `vNewIO` becomes the main data version, which means rebuilding `vMain` and the robustness variants on the new release and regenerating figures and tables. Also decide whether to add the 2020 base-year check to `app_robust.tex`. Side finding to check: `B1_Data` cell 150 sets `beta = 2` (main: 1), which is undocumented.
