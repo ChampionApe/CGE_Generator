@@ -171,3 +171,4 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - Pushed `data-vintage-2026` to GitHub (new branch on origin).
 - Next: decide whether the shared project replaces the separate one as the sync target in CLAUDE.md, which still names 6aa7.
 - Decided: the separate project stays the default. CLAUDE.md now says how to reach the shared project (`pull shared`, `push shared`).
+- Merged `data-vintage-2026` into `main` (fast-forward), pushed `main` to GitHub and deleted the branch locally and on GitHub. `PKA`, `Peter` and `version-0.1.0` stay on GitHub.
