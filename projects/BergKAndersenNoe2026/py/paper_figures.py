@@ -94,20 +94,19 @@ def sigma_figures(csvdir=os.path.join(PROJ, 'notes', 'stage2'), outdir=RESULTS_F
 	sweep = pd.read_csv(os.path.join(csvdir, 'elasticity_sweep.csv'))
 	cstar = pd.read_csv(os.path.join(csvdir, 'elasticity_cstar.csv'))
 	labels = {'KELM': r'$\sigma_z$ only', 'both': r'$\sigma_z$ and $\sigma_{zym}$'}
-	colors = dict(zip(('KELM', 'both'), fs.VARIANT_COLORS))
 	panels = (('Sigma_Rebound', sweep[sweep.c == 0], 'Rb_value', 'Rebound rate'),
 			  ('Sigma_Cstar', cstar, 'c_star', r'Cost share ending backfire, $c^*$'))
 	for fname, df, col, ylabel in panels:
 		fig, ax = plt.subplots(figsize=(fs.HALF, 2.4))
-		for nest in ('KELM', 'both'):
+		for i, nest in enumerate(('KELM', 'both')):
 			g = df[df.nest == nest].sort_values('sigma')
-			ax.plot(g.sigma, g[col], color=colors[nest], marker='o', label=labels[nest], zorder=3)
+			ax.plot(g.sigma, g[col], label=labels[nest], zorder=3, **fs.VARIANT_LINES[i], **fs.VARIANT_MARKERS[i])
 		fs.reference(ax, y=1)
 		fs.calibrated(ax, sigma0)
 		ax.yaxis.grid(True)
 		ax.set_xlabel(r'Elasticity of substitution, $\sigma$')
 		ax.set_ylabel(ylabel)
-		fs.legend_top(ax)
+		fs.legend_top(ax, handlelength=2.2)
 		fs.save(fig, os.path.join(outdir, f'{fname}.pdf'))
 
 
@@ -130,16 +129,16 @@ def tech_figures(outdir=FIGS):
 	}
 	for fname, vs in variants.items():
 		fig, axes = plt.subplots(1, 2, figsize=(fs.FULL, 2.25))
-		for (label, kw), color in zip(vs, fs.VARIANT_COLORS):
-			axes[0].plot(r, F(r, **kw), color=color, label=label)
-			axes[1].plot(r, G(r, **kw), color=color)
+		for i, (label, kw) in enumerate(vs):
+			axes[0].plot(r, F(r, **kw), label=label, **fs.VARIANT_LINES[i])
+			axes[1].plot(r, G(r, **kw), **fs.VARIANT_LINES[i])
 		for ax, ylabel in zip(axes, (r'$A/R$', r'$\partial A/\partial R$')):
 			ax.set_ylim(0, 1.05)
 			ax.set_xlim(0, 1)
 			ax.yaxis.grid(True)
 			ax.set_xlabel(r'$r$')
 			ax.set_ylabel(ylabel)
-		fs.legend_top(axes[0])
+		fs.legend_top(axes[0], handlelength=2.2)
 		fs.save(fig, os.path.join(outdir, f'{fname}.pdf'))
 
 

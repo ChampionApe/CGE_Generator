@@ -7,9 +7,11 @@ Colours carry one meaning throughout the paper:
     virgin material   blue      VIRGIN
     recycled material green     RECYCLED
     total / aggregate charcoal  TOTAL
-    an alternative parameter value or specification, compared with the baseline one (charcoal): orange ALT
-The three hues pass the colour-vision checks of the dataviz skill's validate_palette.js on a white
-surface for all pairs (worst CVD Delta E 8.4, normal-vision 21.6, contrast >= 3:1).
+Model specifications or parameter values compared in one plot get no colour of their own: they are drawn
+in charcoal and told apart by line style, the baseline solid with filled markers and the alternative
+dashed with open markers (VARIANT_LINES, VARIANT_MARKERS), so they also read in black and white.
+Blue and green pass the colour-vision checks of the dataviz skill's validate_palette.js on a white
+surface (CVD Delta E 20.6, normal-vision 21.6, contrast >= 3:1); charcoal is a neutral.
 """
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -19,10 +21,12 @@ TEXTWIDTH = 6.27            # inches: A4 with 1 inch margins
 FULL = TEXTWIDTH            # \includegraphics[width=\textwidth]
 HALF = 0.49 * TEXTWIDTH     # \includegraphics[width=\textwidth] inside a .49\textwidth subfigure
 
-VIRGIN, RECYCLED, TOTAL, ALT = '#2a78d6', '#199e70', '#52514e', '#eb6834'
+VIRGIN, RECYCLED, TOTAL = '#2a78d6', '#199e70', '#52514e'
 INK, MUTED, GRID, AXIS = '#0b0b0b', '#898781', '#e1e0d9', '#898781'
 SOURCE_COLORS = {'Virgin': VIRGIN, 'Recycled': RECYCLED, 'Total': TOTAL}
-VARIANT_COLORS = (TOTAL, ALT)
+VARIANT_LINES = ({'color': TOTAL, 'linestyle': '-'}, {'color': TOTAL, 'linestyle': (0, (4, 2))})
+VARIANT_MARKERS = ({'marker': 'o', 'markerfacecolor': TOTAL},
+                   {'marker': 'o', 'markerfacecolor': 'white', 'markeredgewidth': 0.9})
 MATERIALS = ['Metal', 'Paper', 'Plastic', 'Rubber', 'Textile']
 AGGREGATE = 'All materials'
 
