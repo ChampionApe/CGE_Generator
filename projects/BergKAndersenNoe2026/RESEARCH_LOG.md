@@ -172,3 +172,29 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - Next: decide whether the shared project replaces the separate one as the sync target in CLAUDE.md, which still names 6aa7.
 - Decided: the separate project stays the default. CLAUDE.md now says how to reach the shared project (`pull shared`, `push shared`).
 - Merged `data-vintage-2026` into `main` (fast-forward), pushed `main` to GitHub and deleted the branch locally and on GitHub. `PKA`, `Peter` and `version-0.1.0` stay on GitHub.
+
+## 2026-11-16 — Literature review and section 5 pass
+- Section 1.1: the contribution is now stated twice (after the energy-rebound strand, and in a closing paragraph) instead of after each strand.
+- Section 5, intuition. Diagnostic runs of experiment 1 at c = 0, 1 and 1.5 (vMain, 2030) show how the backfire works:
+  - Costless case: real GDP +0.08%, but metal products +1.4% in output and +2.7% in virgin metal use (the industry uses 71% of virgin metal).
+  - 71% of domestic recycled metal is exported in the baseline; exports absorb 84% of the extra scrap at c = 0 and 96% at c = 1 (price of recycled metal about -1%).
+  - At c = 1 the cost of material use is unchanged, metal products +0.03%, virgin use unchanged; at c = 1.5 metal products -0.7%.
+  - So the sign follows the net private return through the cost of material use, and the rebound rate is one (not zero) at break-even because the scrap leaves through exports. The text in 5.1, 5.2 and 5.3.1 says this now; "the substitution effect dominates" is gone.
+- Waste tax: one explanation (same tax per tonne on virgin and recycled, recycled is cheaper, so its price rises by more); "may backfire" dropped.
+- Figures and tables: figure 7 is now the change in virgin use against c, by sigma and by psi (`Cost_Sigma.pdf`, `Cost_Psi.pdf` from `py/paper_figures.py sigma`); `Sigma_Rebound.pdf` and `Sigma_Cstar.pdf` removed. The virgin-supply table moved to appendix E. The matched-intensity table has one mandate row. Figure 8 no longer sits on a page of its own.
+- Cuts: expected-effect paragraph to a footnote, experiment 2, 5.3.2, 5.3.3 (the ratio caveat moved to appendix H), policy text. Section 5 is about 11 pages (was 12.5); the paper compiles at 83 pp.
+- Not committed, not pushed. The shared Overleaf project has edits from 13 Nov (abstract, intro l. 5 and l. 11, results l. 3) that are not in the local copy: merge by hand before pushing, do not `pull shared`.
+- Next: decide how to treat the export of scrap in the framing (intro l. 25, conclusion, rebound benchmark); the rest of the user's list.
+- Section 3 restructured into five parts (overview; materials in production; waste generation and internal recycling; solid waste management; calibration). 12 pages -> about 7; the paper compiles at 82 pp.
+  - New: a paragraph on trade (fixed foreign prices, imperfect substitution, export demand), a table of key elasticities (`t:CGE:elasticities`, values read from `vMain2019CGE`), the two private returns read off eq. `eq:WGD:pWn`, and a GreenREFORM paragraph for R2-5d with a `\todo` to check its wording.
+  - Moved to the new appendix B `sections/app_model.tex`: the full production nest (old figure 1), the CET and CES equations, the derivation of the cost of external waste management, the waste-management nest and the treatment-fee equation. All labels are kept. The later appendices shift one letter.
+  - Figure 1 is now one tree (`1_figures/CGE_productionNestMain.tex`: top nest plus services and materials); `CGE_productionNestZYM.tex` removed. The recycling-technology figure shows the marginal yield only, two half-width panels (`py/paper_figures.py tech`).
+  - Calibration is one paragraph per block (identified / assumed); the details were already in appendix C.
+- Open: sources for the elasticity values are not stated anywhere in the paper; the sector count is left to section 4.
+- Dropped again from section 3.5 (user's decision): the GreenREFORM paragraph and the elasticity table. R2-5d is open again; the elasticity values are stated only where they are varied (section 5.3, appendix H).
+- Pushed to the separate Overleaf project (`push paper`: 12 files updated, 3 deleted, no conflicts). Not pushed to the shared project, which still has the 13 Nov online edits that are not merged locally. Not committed.
+- Shared Overleaf project: the three online edits of 13 Nov (abstract, intro l. 5 and l. 11, results l. 3) were merged into the local copy by hand, then the user ran `push shared --force` (12 updated, 3 deleted). The shared project matches the local folder. The separate project lacks the three merged edits. Not committed.
+- Next:
+  - Decide how to frame the export of scrap (intro l. 25, conclusion, the rebound benchmark): at break-even 96% of the extra recycled metal is exported, so the rate is one rather than zero.
+  - `push paper` to bring the separate Overleaf project in line (three files behind).
+  - Still open: R2-5d (GreenREFORM), sources for the elasticity values, the resource-security tone in intro l. 3 and l. 39, "cost-effective" back in the abstract (R1-M4a), section 4 not yet reviewed for length (option: move calibration there).

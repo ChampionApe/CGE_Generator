@@ -1,0 +1,83 @@
+\section{Details of the numerical model}
+\label{a:model}
+This appendix gives the parts of the numerical model that \sref{s:CGE} leaves out: the full production structure, the cost of external waste management, and the production structure of the solid waste management sector.
+
+\subsection{Production structure}
+\label{a:model:production}
+Inputs are combined using nested CES production functions to produce a single production aggregate $Z$ (\fref{fig:CGE:nestY}). This aggregate is then transformed into the sector-specific service $Y$ and the vector of virgin materials $Y_{m,V}^D$, indexed by material groups $m$, assuming a \emph{constant elasticity of transformation} (CET) function:
+\begin{align}\label{eq:CGE:CET}
+    Z = \left(\left(\mu_{z,y}\right)^{\frac{1}{\eta_z}}\left(Y\right)^{\frac{\eta_z-1}{\eta_z}}+\sum_m \left(\mu_{z,m}\right)^{\frac{1}{\eta_z}}\left(Y_{m,V}^D\right)^{\frac{\eta_z-1}{\eta_z}}\right)^{\frac{\eta_z}{\eta_z-1}},
+\end{align}
+where $\eta_z<0$ is the elasticity of transformation and $\mu_{z,y}, \mu_{z,m}\geq0$ are share parameters.
+In the limiting case $\eta_z \rightarrow 0$, the CET function converges to a simple \emph{Leontief production function} with fixed output shares.
+
+\begin{figure}
+    \centering
+    \caption{Production structure for the production aggregate $Z$}
+    \label{fig:CGE:nestY}
+    \input{1_figures/CGE_productionNestY}
+\end{figure}
+
+\Fref{fig:CGE:nestY} shows that the production aggregate $Z$ consists of the service-material aggregate $Z^{YM}$ of \fref{fig:CGE:nestZYM} and a capital, energy, and labor aggregate $Z^{KELB}$. The $Z^{KELB}$ aggregate sequentially splits out building capital $K^B$, labor input $L$, machine capital $K^M$, energy services from waste incineration $Z^{WE}$, and other energy service inputs $Z^{E}$. Both energy services can be provided by domestic and foreign firms. All solid lines in the nesting tree indicate that aggregates $Z^x$ are produced in a CES-like manner. For instance, the aggregate $Z^E$ is given by
+\begin{align}
+    \label{eq:CGE:CES}
+    Z^E = \left(
+      \left(\mu_{ze,d}\right)^{\frac{1}{\sigma_{ze}}}\left(E^D\right)^{\frac{\sigma_{ze}-1}{\sigma_{ze}}}
+      +\left(\mu_{ze,f}\right)^{\frac{1}{\sigma_{ze}}}\left(E^F\right)^{\frac{\sigma_{ze}-1}{\sigma_{ze}}}
+    \right)^{\frac{\sigma_{ze}}{\sigma_{ze}-1}},
+\end{align}
+where $E^D$ and $E^F$ are domestic and foreign (non-waste) energy inputs, $\sigma_{ze} >0$ is the elasticity of substitution, and $\mu_{ze,d},\mu_{ze,f}\geq0$ are share parameters.
+
+The dashed lines of \fref{fig:CGE:nestY} indicate that capital, in the form of durable stocks $K^B$ and $K^M$, depends on accumulation of the corresponding investment goods $I^B$ and $I^M$. This accumulation of durables is subject to conventional quadratic installation costs, implying gradual and costly capital adjustments to shocks.
+
+\subsection{The cost of external waste management}
+\label{a:model:wasteCost}
+A share of the waste for external treatment is treated domestically, $\epsilon_m^D\in[0,1]$, while the rest is exported to foreign solid waste management firms. Solid waste management firms treat waste differently for each material group, but do not distinguish between the sectors that generate the waste. However, the monetary input-output data does not ensure that the solid waste management firm charges identical prices per kilotonne of waste across sectors.
+
+To square this, we assume that firms demand waste treatment services for primary waste $W_m$ for each material group $m$ and an additional sector-specific waste management service from solid waste management firms. This sector-specific service can, for instance, reflect heterogeneous transportation costs due to proximity and waste volumes. The required sector-specific domestic and foreign waste management services are given by
+\begin{align}
+    Y_W^D = \mu_W^D\sum_m \epsilon_m^D W_m \quad \text{and} \quad Y_W^F = \mu_W^F\sum_m (1-\epsilon_m^D) W_m,
+\end{align}
+where $\mu_W^D$ and $\mu_W^F$ are calibration parameters included to identify the heterogeneity in costs across sectors.
+
+For a production firm, the total cost of external waste management $C_W$ consists of sector-specific waste management service charges plus domestic and foreign material-specific treatment fees:
+\begin{align*}
+    C_W =& p_W^D Y_W^D + p_W^F Y_W^F + \sum_m\left(p_{W,m}^D \epsilon_m^D W_m + p_{W,m}^F (1-\epsilon_m^D)W_m\right),
+\end{align*}
+where $p_{W,m}^D$ and $p_{W,m}^F$ are material-specific treatment fees for domestic and foreign solid waste management firms. The marginal cost of external waste management of one kilotonne of waste mass of material group $m$, which enters \eqref{eq:WGD:pWn}, is then given by
+\begin{align*}
+    p_m^{W,ext} = \epsilon_m^D\left(\mu_W^Dp_W^D+p_{W,m}^D\right)+(1-\epsilon_m^D)\left(\mu_W^Fp_W^F+p_{W,m}^F\right).
+\end{align*}
+
+\subsection{Solid waste management firms}
+\label{a:model:SWM}
+\label{s:CGE:SWM:Services}
+The solid waste management firm collects primary waste and re-purposes this for either landfill, energy, or recycling. The different services are produced using an aggregate $Z$, following the general production structure, cf. figures \ref{fig:CGE:nestY} and \ref{fig:CGE:nestZYM}. Whereas production firms transform the production aggregate into a service and a vector of virgin materials following a CET technology, solid waste management firms use the aggregate to produce the sector-specific waste management service $Y$ of \aref{a:model:wasteCost} and a waste treatment aggregate $Z^W$, cf. \fref{fig:CGE:wasteNest}.
+This waste treatment aggregate is a weighted sum over the three different treatments:
+\begin{align}\label{eq:WTD:ZW}
+    Z^W = \sum_m\left(\gamma_m^d D_m+\gamma_m^e E_m+\gamma_m^r R_m\right),
+\end{align}
+where $\gamma_m^d$, $\gamma_m^e$, and $ \gamma_m^r$ measure relative productivity of transforming the aggregate $Z^W$ into the three waste treatment services.
+
+\begin{figure}
+    \centering
+    \caption{Production structure for waste management}
+    \label{fig:CGE:wasteNest}
+    \input{1_figures/CGE_wasteTreatNest}
+\end{figure}
+
+Waste materials may have different energy potential $\gamma_m^{we}$, such that production of energy from waste incineration is given by
+\begin{align}\label{eq:WTD:Technology:WE}
+    E_W^D = \sum_m \gamma_m^{we} E_m,
+\end{align}
+where the superscript $D$ indicates that this is the domestic production of energy from waste incineration. Recycling yields recycled materials $A_m$ according to \eqref{eq:WTD:Technology:A} and a residual output of emissions (that may or may not be taxed), also measured in tonnes:
+\begin{align}
+    \label{eq:WTD:Technology:Q}
+    Q_m &=  R_m-A_m.
+\end{align}
+
+Finally, the price for waste treatment of material group $m$ is given by the difference in average costs of treating one tonne of waste net of revenues from recycled outputs and energy from waste incineration:
+\begin{align}\label{eq:WTD:opt:p}
+    p_{W,m}^D &= p_{zw} \left(\gamma_m^d \frac{D_m}{W_m^T}+\gamma_m^e \frac{E_m}{W_m^{T}}+\gamma_m^r\frac{R_m}{W_m^{T}}\right) - p_{m,R}^D\frac{A_m}{W_m^{T}} - p_{we}^{D}\dfrac{\gamma_m^{we} E_m}{W_m^{T}},
+\end{align}
+where $p_{zw}$ is the CES cost index on the waste treatment aggregate $Z^W$ and $p_{we}^D$ is the price of waste energy $E_W^D$.

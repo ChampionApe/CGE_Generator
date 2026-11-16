@@ -5,7 +5,7 @@
 
 Groups and sources:
     results  results/vMain_shocks (needs the model code to unpickle; run in the GAMS environment)
-    sigma    notes/stage2/elasticity_sweep.csv and elasticity_cstar.csv
+    sigma    notes/stage2/elasticity_sweep.csv and notes/stage3/virgin_supply.csv
     tech     the recycling function of section 3 (no data)
     data     the cached outputs of the paper's data scripts in writing/.../python (PricesByKN.xlsx,
              PricesByYear.xlsx, Prices.xlsx); redrawing does not rerun the scraping.
@@ -89,23 +89,32 @@ def results_table_tech(shocks=None):
 # ----------------------------------------------------------------------------------------------------------
 # Elasticity sweep (section 5.3)
 # ----------------------------------------------------------------------------------------------------------
-def sigma_figures(csvdir=os.path.join(PROJ, 'notes', 'stage2'), outdir=RESULTS_FIGS, sigma0=0.64):
+def sigma_figures(sigmadir=os.path.join(PROJ, 'notes', 'stage2'), psidir=os.path.join(PROJ, 'notes', 'stage3'), outdir=RESULTS_FIGS,
+				  sigmas=(0.64, 0.1, 1.5), psis=(0.0, 1.0, 2.0)):
+	""" Change in virgin material use against the cost share c of section 5.2, for alternative elasticities of
+		substitution (sigma_z and sigma_zym jointly) and of virgin material supply (psi). Both panels share the
+		vertical axis: the lines differ in slope and cross zero at the same cost share. """
 	os.makedirs(outdir, exist_ok=True)
-	sweep = pd.read_csv(os.path.join(csvdir, 'elasticity_sweep.csv'))
-	cstar = pd.read_csv(os.path.join(csvdir, 'elasticity_cstar.csv'))
-	labels = {'KELM': r'$\sigma_z$ only', 'both': r'$\sigma_z$ and $\sigma_{zym}$'}
-	panels = (('Sigma_Rebound', sweep[sweep.c == 0], 'Rb_value', 'Rebound rate'),
-			  ('Sigma_Cstar', cstar, 'c_star', r'Cost share ending backfire, $c^*$'))
-	for fname, df, col, ylabel in panels:
+	sweep = pd.read_csv(os.path.join(sigmadir, 'elasticity_sweep.csv'))
+	sweep = sweep[sweep.nest == 'both'].rename(columns={'sigma': 'value'})
+	supply = pd.read_csv(os.path.join(psidir, 'virgin_supply.csv')).rename(columns={'psi': 'value'})
+	lines = fs.VARIANT_LINES + ({'color': fs.TOTAL, 'linestyle': (0, (1, 1.5))},)
+	markers = fs.VARIANT_MARKERS + ({'marker': 's', 'markerfacecolor': fs.TOTAL},)
+	panels = (('Cost_Sigma', sweep, sigmas, r'$\sigma={:g}$'), ('Cost_Psi', supply, psis, r'$\psi={:g}$'))
+	sel = pd.concat([df[df.value.isin(vals)].dQvTot_pct for _, df, vals, _ in panels])
+	ylim = (sel.min() - 0.15, sel.max() + 0.15)
+	for fname, df, vals, label in panels:
 		fig, ax = plt.subplots(figsize=(fs.HALF, 2.4))
-		for i, nest in enumerate(('KELM', 'both')):
-			g = df[df.nest == nest].sort_values('sigma')
-			ax.plot(g.sigma, g[col], label=labels[nest], zorder=3, **fs.VARIANT_LINES[i], **fs.VARIANT_MARKERS[i])
-		fs.reference(ax, y=1)
-		fs.calibrated(ax, sigma0)
+		for i, v in enumerate(vals):
+			g = df[np.isclose(df.value, v)].sort_values('c')
+			ax.plot(g.c, g.dQvTot_pct, label=label.format(v), zorder=3, **lines[i], **markers[i])
+		fs.reference(ax, y=0)
+		fs.calibrated(ax, 1, label='Break-even')
 		ax.yaxis.grid(True)
-		ax.set_xlabel(r'Elasticity of substitution, $\sigma$')
-		ax.set_ylabel(ylabel)
+		ax.set_ylim(*ylim)
+		ax.set_xticks([0, 0.5, 1, 1.5])
+		ax.set_xlabel(r'Cost share, $c$')
+		ax.set_ylabel(r'Change in virgin material use (\%)')
 		fs.legend_top(ax, handlelength=2.2)
 		fs.save(fig, os.path.join(outdir, f'{fname}.pdf'))
 
@@ -127,18 +136,16 @@ def tech_figures(outdir=FIGS):
 							(r'$\underline{\alpha}=0.25$, $\overline{\alpha}=0.75$', dict(al=0.25, au=0.75))],
 		'TechFuncOfBeta': [(r'$\beta=2$', dict(b=2)), (r'$\beta=0.5$', dict(b=0.5))],
 	}
-	for fname, vs in variants.items():
-		fig, axes = plt.subplots(1, 2, figsize=(fs.FULL, 2.25))
+	for fname, vs in variants.items():  # one half-width panel each: the marginal yield against the recycling rate
+		fig, ax = plt.subplots(figsize=(fs.HALF, 2.25))
 		for i, (label, kw) in enumerate(vs):
-			axes[0].plot(r, F(r, **kw), label=label, **fs.VARIANT_LINES[i])
-			axes[1].plot(r, G(r, **kw), **fs.VARIANT_LINES[i])
-		for ax, ylabel in zip(axes, (r'$A/R$', r'$\partial A/\partial R$')):
-			ax.set_ylim(0, 1.05)
-			ax.set_xlim(0, 1)
-			ax.yaxis.grid(True)
-			ax.set_xlabel(r'$r$')
-			ax.set_ylabel(ylabel)
-		fs.legend_top(axes[0], handlelength=2.2)
+			ax.plot(r, G(r, **kw), label=label, **fs.VARIANT_LINES[i])
+		ax.set_ylim(0, 1.05)
+		ax.set_xlim(0, 1)
+		ax.yaxis.grid(True)
+		ax.set_xlabel(r'$r$')
+		ax.set_ylabel(r'$\partial A/\partial R$')
+		fs.legend_top(ax, handlelength=2.2)
 		fs.save(fig, os.path.join(outdir, f'{fname}.pdf'))
 
 
