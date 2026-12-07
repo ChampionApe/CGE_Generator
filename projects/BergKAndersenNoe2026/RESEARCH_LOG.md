@@ -245,3 +245,23 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 
 **Next.** Decide whether plastic and paper stay as experiments given their size; port `4_Plots`, `paper_figures.py`,
 `5_Robust` (+ σ/ψ sweeps for metal, export-elasticity sweep); rewrite results 5.x and `app_shocks.tex`.
+
+### 2026-12-07 (cont. 3): downstream port and robustness rerun
+
+- Plastic and paper stay as separate experiments (decision). `notes/stage5/port_downstream.py` ports `4_Plots`,
+  `5_Robust`, `5b_RobustMarkup`, `5c_RobustDataVersions`, `py/paper_figures.py`, `py/robust_baseyear.py` to the new keys
+  (provisional numbering 1a metal, 1b plastic, 1c paper, 2 RCEff, 3 virgin tax, 4 waste tax, 5 mandate, 6 subsidy).
+  All ran: `3_Shocks`, `A3/B3/C3/T3_shocks`, `4_Plots`, `5c`, `5b`, `5_Robust`, both figure scripts. Two fixes on the way:
+  `5c` compares only rows shared with the previous data release; the baseline reset in `5b` skips variables that the
+  saved baseline does not have (the mandate's target and shadow value). `runRCMandate` steps towards the target if the
+  direct solve fails.
+- Robustness, metal experiment (base: virgin +0.23%, rebound 1.10): σ virgin/recycled 2–4: 1.12–1.07; σ across
+  materials: 1.09–1.12; σ domestic/foreign: 1.10; σ materials/services 0.35–0.95: 1.03–1.16 (virgin +0.07% to +0.39%);
+  uniform waste intensities: 1.00 (virgin −0.01%); β: 1.10; markups cut to zero: 1.09. The check on the assumed internal
+  recycling efficiency (±10 points) is now identical to the base by construction, since the shock is to κξ.
+- The robustness tables still print a rebound rate for the mandate column (1.14); the paper does not use one.
+- Co-author summary page: `notes/changes_2026-12-07/index.html`, published privately.
+
+**Next.** Rewrite results 5.1–5.3 and `app_shocks.tex`; update experiment labels in the LaTeX table headers
+(`robust_baseyear.py`, `5_Robust` tables); decide whether to drop the κ/ξ-split robustness table; rerun the σ/ψ sweeps
+for metal, add the export-elasticity sweep, the matched-intensity table and the welfare appendix; push to Overleaf.
