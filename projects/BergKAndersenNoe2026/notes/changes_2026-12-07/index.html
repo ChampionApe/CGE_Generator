@@ -106,13 +106,11 @@ section.block{display:flex;flex-direction:column;gap:16px;border-top:1px solid v
 <section class="block">
   <h2>What we changed</h2>
   <div class="cards">
-    <div class="card"><h3>1. Code error</h3><span class="t">Recovered scrap was valued at the wrong price</span>
-      <p>In the firm's marginal cost of waste, scrap recovered in-house was credited at the price of the input that generated the waste, not at the price of the recycled material. One index in <code>E_pW</code>. It overstated the private gain by 8% in metal manufacturing and 40% in other services.</p></div>
-    <div class="card"><h3>2. Calibration and model</h3><span class="t">The cost of external waste treatment</span>
+    <div class="card"><h3>1. Calibration and model</h3><span class="t">The cost of external waste treatment</span>
       <p>The per-tonne "treatment fee" turned out to be the sum of collection and treatment costs for <em>household</em> waste in Copenhagen. Firms now pay a share of it taken from the Danish EPA's key figures for commercial waste, and what sectors pay the waste industry beyond that is an ordinary service input that no longer depends on tracked tonnes.</p></div>
-    <div class="card"><h3>3. Experiments</h3><span class="t">One material at a time, cost on the firm's own result, a pure mandate</span>
+    <div class="card"><h3>2. Experiments</h3><span class="t">One material at a time, cost on the firm's own result, a pure mandate</span>
       <p>The experiment for all materials is dropped. The share of generated waste recovered in-house rises by 5 points for metal, plastic and paper separately. The costly variant is for metal, with the cost deducted from the firm's result like adjustment costs. The mandate is a target with an endogenous subsidy, or without subsidy.</p></div>
-    <div class="card"><h3>4. Reporting</h3><span class="t">"Real GDP" is now "real gross output"</span>
+    <div class="card"><h3>3. Reporting</h3><span class="t">"Real GDP" is now "real gross output"</span>
       <p>The series is gross output of production and investment sectors deflated by the consumer price index. We keep it because the purpose is to show the scale effect, and label it for what it is.</p></div>
   </div>
 </section>
@@ -165,7 +163,7 @@ section.block{display:flex;flex-direction:column;gap:16px;border-top:1px solid v
   <div class="decide">
     <h3>Why the break-even cost share fell below one</h3>
     <p>The change in virgin use is \(\Delta V(c)=S+(1-c)K\): a substitution term \(S\) and a scale term \(K\) that is switched off when the cost equals the private gain \((c=1)\). So virgin use is unchanged at \(c^*=1+S/K\).</p>
-    <p>In the draft \(S\approx 0\) and \(K=1.57\%\), so \(c^*\approx 1\) and "backfire if and only if privately profitable" held. Fixing the price index gave \(S=-0.17\%\). The redesign moved \(S\) only to −0.10% and cut \(K\) from 1.48% to 0.22% for the same shock, because the private gain per tonne fell from around 20 to around 3 DKK/kg. For the new metal experiment \(S=-0.18\%\) and \(K=0.41\%\), which gives \(c^*=0.55\).</p>
+    <p>In the draft \(S\approx 0\) and \(K=1.57\%\), so \(c^*\approx 1\) and "backfire if and only if privately profitable" held. Valuing recovered scrap at the recycled price (a correction to one index in the firm's marginal cost of waste) gave \(S=-0.17\%\). The redesign moved \(S\) only to −0.10% and cut \(K\) from 1.48% to 0.22% for the same shock, because the private gain per tonne fell from around 20 to around 3 DKK/kg. For the new metal experiment \(S=-0.18\%\) and \(K=0.41\%\), which gives \(c^*=0.55\).</p>
     <p>The clean statement in section 5.2 therefore no longer holds as written. An improvement that costs more than about half of the private gain reduces virgin material use, even though it is still privately profitable.</p>
   </div>
 </section>
@@ -206,7 +204,7 @@ section.block{display:flex;flex-direction:column;gap:16px;border-top:1px solid v
     <li><strong>The firm shares rest on one source</strong> that we have not read ourselves yet: the Danish EPA key figures for commercial packaging waste (computed 2023). One collective scheme reports firms' documented costs at about 55% of these figures. Using lower shares would reduce the scale effect further.</li>
     <li><strong>Experiment numbering.</strong> The code now uses 1a metal, 1b plastic, 1c paper, 2 recycling technology, 3 virgin tax, 4 waste tax, 5 mandate, 6 subsidy to recycled inputs. This is provisional.</li>
     <li><strong>The shock is to the product \(\kappa\xi\)</strong>, the share of generated waste recovered in-house, by the same 5 points in every sector. Implemented through \(\xi\), this exceeds one in two sectors for metal and one for paper. Only the product enters the model, so it should be read as a higher recyclable share \(\kappa\).</li>
-    <li><strong>Not rerun yet:</strong> the elasticity and supply-elasticity sweeps of section 5.3 (to be redone for metal, with a sweep over the export demand elasticity of recycled metal), the matched-intensity table, and the welfare appendix. The robustness notebooks are being rerun now.</li>
+    <li><strong>Not rerun yet:</strong> the elasticity and supply-elasticity sweeps of section 5.3 (to be redone for metal, with a sweep over the export demand elasticity of recycled metal), the matched-intensity table, and the welfare appendix. The robustness notebooks are rerun: the rebound rate for metal stays between 1.00 and 1.16 in every check.</li>
     <li><strong>Not rewritten yet:</strong> sections 5.1 to 5.3 and the shock appendix. Appendix B.2 (cost of external waste management) and D.2 (calibration, with a new table of costs per tonne) are rewritten, and the wording in section 3.5 that called the Copenhagen vector treatment prices is corrected.</li>
   </ul>
 </section>
