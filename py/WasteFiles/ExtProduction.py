@@ -131,6 +131,11 @@ class DynamicNCES_emission_WT(DynamicNCES_emission_WG):
 		intRC = getattr(self, 'intRC', None)
 		return ('dWS_int' in self.db.symbols) if intRC is None else intRC
 
+	@property
+	def mandate(self):
+		""" Recycling mandate block is active when its symbols are in the database (experiments.addMandateSymbols). """
+		return all(k in self.db.symbols for k in ('dMandate', 'dMandateTau', 'dMandateShadow', 'WTD_rTarget', 'WTD_shadow'))
+
 	def extendNestingStructure(self):
 		super().extendNestingStructure()
 		self.g('endoMu').vals = self.get('endoMu').union(adj.rc_pd(self.get('map'), ('and', [self.g('sm'), self.db('n_ZW')])))
@@ -164,7 +169,7 @@ class DynamicNCES_emission_WT(DynamicNCES_emission_WG):
 		return super().textBlocks | self.treatmentBlocks
 	@property
 	def treatmentBlocks(self):
-		return {'treatment': gamsWaste.wasteTreatment(f'{self.name}_Treat', self.name, intRC = self.internalRecycling), 'production': gamsWaste.wasteTreatProd(f'{self.name}_Prod', self.name), 'calib': gamsWaste.wasteTreatCalib(f'{self.name}_Calib', self.name)}
+		return {'treatment': gamsWaste.wasteTreatment(f'{self.name}_Treat', self.name, intRC = self.internalRecycling, mandate = self.mandate), 'production': gamsWaste.wasteTreatProd(f'{self.name}_Prod', self.name), 'calib': gamsWaste.wasteTreatCalib(f'{self.name}_Calib', self.name)}
 
 	@property
 	def group_alwaysEndo(self):
@@ -177,6 +182,8 @@ class DynamicNCES_emission_WT(DynamicNCES_emission_WG):
 				('WTD_e', ('and', [self.g('mw_D'), self.g('txE')])),
 				('qD', ('and', [self.g('sm'), self.g('n_ZW'), self.g('txE')])),
 				('pD', ('and', [self.g('sm'), self.g('n_ZW'), self.g('tx0E')]))]
+		if self.mandate:
+			g.v += [('tauS', ('and', [self.g('sm'), self.g('dMandateTau'), self.g('txE')])), ('WTD_shadow', ('and', [self.g('dMandateShadow'), self.g('txE')]))]
 		return g
 
 	@property
@@ -200,6 +207,8 @@ class DynamicNCES_emission_WT(DynamicNCES_emission_WG):
 		g = super().group_alwaysExo
 		g.v += [('WTD_dmin', ('and', [self.g('mw_D'), self.g('txE')])), ('WTD_alphal', ('and', [self.g('mw_D'), self.g('txE')])), ('WTD_beta', self.g('mw_D')), ('WTD_smooth', self.g('mw_D')), 
 				('WTD_gwe', self.g('mw_D')), ('WTD_alphau0', ('and', [self.g('mw_D'), self.g('txE')])), ('WTD_gr0', ('and', [self.g('mw_D'), self.g('txE')])),('WTD_ge0', ('and', [self.g('mw_D'), self.g('txE')])),('WTD_gd0', ('and', [self.g('mw_D'), self.g('txE')]))] 
+		if self.mandate:
+			g.v += [('WTD_shadow', ('and', [self.g('mw_D'), self.g('txE')])), ('WTD_rTarget', ('and', [self.g('mw_D'), self.g('txE')]))]
 		if self.partial:
 			g.v += [('qWS', ('and', [self.g('dWS'), ('not', self.g('sm'))])), ('uWS_D', ('and', [self.g('dWS'), ('not', self.g('sm')), self.g('txE')]))]
 		return g

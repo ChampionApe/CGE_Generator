@@ -71,18 +71,25 @@ $ENDBLOCK
 
 
 # 3. Main Waste Management Blocks
-def wasteTreatment(name, m, intRC = False, **kwargs):
-	""" intRC = True: waste generators (qWS = generated waste) recycle kappa*xi internally, so only (1-kappa*xi) reaches treatment."""
+def wasteTreatment(name, m, intRC = False, mandate = False, **kwargs):
+	""" intRC = True: waste generators (qWS = generated waste) recycle kappa*xi internally, so only (1-kappa*xi) reaches treatment.
+		mandate = True (Dec 2026): a recycling mandate WTD_r[t,m] = WTD_rTarget[t,m] for materials in dMandate[m]. It is met
+		either by an endogenous subsidy on recycled output (tauS for goods in dMandateTau[n]) or without a subsidy, by a shadow
+		value WTD_shadow[t,m] of recycled output in the treatment firm's recycling choice (materials in dMandateShadow[m]).
+		The shadow value does not enter the fee equation, so the cost of the mandate passes into the fee."""
 	kxi = "(1-(uWS_int[t,ss,m]*intRcEff[t,ss,m])$(dWS_int[ss,m]))" if intRC else "1"
+	shadow = "+WTD_shadow[t,m]" if mandate else ""
+	mandateEq = f"""
+	E_{name}_mandate[t,s,m]$({m}_sm[s] and dMandate[m] and txE[t])..	WTD_r[t,m]	=E= WTD_rTarget[t,m]; # recycling mandate""" if mandate else ""
 	return f"""
 $BLOCK B_{name}
 	E_{name}_W[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_W[t,m]	=E= sum(ss$(dWS[ss,m]), qWS[t,ss,m] * uWS_D[t,ss,m] * {kxi}); # total waste for domestic treatment
 	E_{name}_d[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_d[t,m]	=E= WTD_dmin[t,m]; # share of waste deposited for landfill
-	E_{name}_zeta[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_zetaE[t,m]	=E= [sum(n$(n_ZW[n]), pD[t,s,n]) * (WTD_gr[t,m]-WTD_ge[t,m])+WTD_gwe[m]*sum(n$(n_wasteE[n]), pS[t,s,n])]/sum(n$(nr2m_D[n,m]), pS[t,s,n]);
+	E_{name}_zeta[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_zetaE[t,m]	=E= [sum(n$(n_ZW[n]), pD[t,s,n]) * (WTD_gr[t,m]-WTD_ge[t,m])+WTD_gwe[m]*sum(n$(n_wasteE[n]), pS[t,s,n])]/(sum(n$(nr2m_D[n,m]), pS[t,s,n]){shadow});
 	E_{name}_r[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_r[t,m]	=E= @RC_ur(WTD_alphal[t,m], WTD_alphau[t,m], WTD_beta[t,m], WTD_zetaE[t,m], WTD_smooth[m]); # recycling out of recyclable waste
 	E_{name}_a[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_a[t,m]	=E= @RC_ua(WTD_alphal[t,m], WTD_alphau[t,m], WTD_beta[t,m], WTD_r[t,m]); # output of recycled materials per kton of waste purposed for recycling
 	E_{name}_e[t,s,m]$({m}_sm[s] and mw_D[m] and txE[t])..	WTD_e[t,m]	=E= 1-WTD_d[t,m]-WTD_r[t,m]*(1-WTD_dmin[t,m]); # waste for waste incineration
-	E_{name}_pWTD[t,s,n]$({m}_sm[s] and nw_D[n] and txE[t]).. pS[t,s,n] =E= (sum(m$(n2m_D[n,m]), WTD_W[t,m])/sum(ss$(dWTn[ss,n]), qD[t,ss,n])) * sum(m$(n2m_D[n,m]), sum(nn$(n_ZW[nn]), pD[t,s,nn]) * (WTD_gd[t,m]*WTD_d[t,m]+WTD_ge[t,m]*WTD_e[t,m]+WTD_gr[t,m]*WTD_r[t,m]*(1-WTD_dmin[t,m]))-WTD_r[t,m]*WTD_a[t,m]*(1-WTD_dmin[t,m])*sum(nn$(nr2m_D[nn,m]), pS[t,s,nn])-WTD_e[t,m]*WTD_gwe[m]*sum(nn$(n_wasteE[nn]),pS[t,s,nn])); # price per service unit: average net cost per tonne x tonnes per service unit (one in the baseline)
+	E_{name}_pWTD[t,s,n]$({m}_sm[s] and nw_D[n] and txE[t]).. pS[t,s,n] =E= (sum(m$(n2m_D[n,m]), WTD_W[t,m])/sum(ss$(dWTn[ss,n]), qD[t,ss,n])) * sum(m$(n2m_D[n,m]), sum(nn$(n_ZW[nn]), pD[t,s,nn]) * (WTD_gd[t,m]*WTD_d[t,m]+WTD_ge[t,m]*WTD_e[t,m]+WTD_gr[t,m]*WTD_r[t,m]*(1-WTD_dmin[t,m]))-WTD_r[t,m]*WTD_a[t,m]*(1-WTD_dmin[t,m])*sum(nn$(nr2m_D[nn,m]), pS[t,s,nn])-WTD_e[t,m]*WTD_gwe[m]*sum(nn$(n_wasteE[nn]),pS[t,s,nn])); # price per service unit: average net cost per tonne x tonnes per service unit (one in the baseline){mandateEq}
 $ENDBLOCK
 """
 
