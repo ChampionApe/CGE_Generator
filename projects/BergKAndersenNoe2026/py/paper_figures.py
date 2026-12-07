@@ -82,7 +82,7 @@ def results_table_tech(shocks=None):
 					  'Change in virgin use (%)': 100 * d['ΔQvTot_QvTot'].xs(T),
 					  'Change in recycled use (%)': 100 * d['ΔQrTot_QrTot'].xs(T),
 					  'Rebound rate': d['RbvTot'].xs(T),
-					  'Change in real GDP (%)': 100 * (d['RealGDP'] / b['RealGDP'] - 1).xs(T)}
+					  'Change in real gross output (%)': 100 * (d['RealGDP'] / b['RealGDP'] - 1).xs(T)}
 	return pd.DataFrame(rows).T
 
 

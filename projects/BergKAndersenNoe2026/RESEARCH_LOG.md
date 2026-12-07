@@ -220,3 +220,28 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 - Treatment fees and the residual waste service (base year, all sectors): tracked waste treated abroad 1,504 kt, fees imputed 9.7 bn DKK, residual -9.2 bn, so 0.3 DKK/kg actually paid; treated at home 660 kt, fees 4.6 bn, residual 21.5 bn, 39.6 DKK/kg. Tracked waste from domestic sources is 17% of the 12 Mt in `sizeWTD` (`domWasteGenShare`, 1_Data cell 83, unused). Avoided cost for metal in metal products: 0.12 x (6.8 + 147) = 19 DKK/kg.
 - The fee vector (`pWTD` tab) is table 2 of Copenhagen's Ressource- og Affaldsplan 2030, bilag 5 (15 May 2024): 2023 unit prices for household waste, collection plus treatment. Metal 8,218 - 1,411 = 6,807; plastic 5,463 + 2,509 = 7,972; textile 17,038 + 2,746 = 19,784 DKK/tonne. Treatment alone is negative for metal, paper and cardboard. The paper calls it a price vector for treatment.
 - Open: redesign of external waste costs (collection per tonne on all tracked waste, treatment price by destination, the rest of the payment to the waste sector as an ordinary input). With a private gain of 2-4 DKK/kg instead of 22, the linear form above puts the costless rebound rate near one, so the backfire result may not survive.
+
+### 2026-12-07 (cont. 2): robustness variants, per-material shocks, pure mandate
+
+- Firm shares stay at the official key figures (decision). `notes/stage5/patch_fees.py` applied to `A1`, `B1`, `C1`
+  (`AL1`, `CL1`, `T1` are wrappers); all six data notebooks and six models recalibrated (exit 0). The split between
+  fees and the general waste service is the same in the five 2019 variants as in the main version.
+- `experiments.runIRR(..., on='product')`: κξ + Δ in every sector with internal recycling of m (through ξ = κξ/κ, so ξ
+  exceeds one in two sectors for metal and one for paper; read as a higher κ).
+- `experiments.runRCMandate(..., instrument='subsidy'|'shadow', init=...)`: target for `WTD_r`, met by endogenous `tauS`
+  on the treatment firm's recycled output or by a shadow value `WTD_shadow` in its recycling choice (no subsidy, cost
+  in the fee). Block in `gamsWaste.wasteTreatment(mandate=True)`, active once `experiments.addMandateSymbols` has added
+  the symbols. Two traps: module groups are cached and adjusted after initialisation, so the new variables are appended
+  to the existing groups (rebuilding them makes the model non-square); an emptied set is not written over a non-empty
+  one on merge, so the records are cleared explicitly. Old PE subsidy version kept as `runRCMandateSubsidyPE`.
+- `3_Shocks.ipynb` ported (`notes/stage5/port_shocks.py`) and run; keys: `IRRmetal`, `IRRplastic`, `IRRpaper`,
+  `IRRmetal_c0.5/1.0/1.5`, `RCEff`, `taxVirgin`, `RCmandate` (subsidy, 50%), `RCmandateShadow`, `RCmandatePath`,
+  `taxWasteGen`, `subsidyRecycledInputs`. `IRRall` is gone, so `4_Plots`, `py/paper_figures.py` and `5_Robust` need
+  porting before they run. "Real GDP" relabelled "real gross output" in the table code.
+- 2030 results: metal κξ+5: expected −54.6 kt, virgin +0.227%, rebound 1.10, gross output +0.027%; c = 0.5: 1.01;
+  c = 1: 0.92 (−0.182%); c = 1.5: 0.84. Plastic: expected −0.2 kt, rebound 3.65. Paper: expected −0.6 kt, 0.94.
+  Mandate textile 26% → 50%: subsidy rate 55% of the recycled price, or shadow value 1.4 DKK/kg with the fee up 0.7%;
+  virgin use +0.002% / +0.001%.
+
+**Next.** Decide whether plastic and paper stay as experiments given their size; port `4_Plots`, `paper_figures.py`,
+`5_Robust` (+ σ/ψ sweeps for metal, export-elasticity sweep); rewrite results 5.x and `app_shocks.tex`.

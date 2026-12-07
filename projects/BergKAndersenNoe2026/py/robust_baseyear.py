@@ -34,7 +34,7 @@ def effects(sh):
 	b = sh['Baseline']
 	return pd.DataFrame({EXPS[k]: {'Virgin use (%)': 100*sh[k]['ΔQvTot_QvTot'].xs(T), 'Recycled use (%)': 100*sh[k]['ΔQrTot_QrTot'].xs(T),
 								   'Rebound rate': sh[k]['RbvTot'].xs(T) if k in REBOUND + ['IRRplastic'] else np.nan,
-								   'Real GDP (%)': 100*(sh[k]['RealGDP']/b['RealGDP']-1).xs(T)} for k in EXPS}).T
+								   'Real gross output (%)': 100*(sh[k]['RealGDP']/b['RealGDP']-1).xs(T)} for k in EXPS}).T
 
 def baseYearStructure(dbname, t0):
 	""" Output and export shares of the manufacturing sectors in the base-year data (data/<v><t0>_db). """
