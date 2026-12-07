@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three checks before the rerun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout idea: one reading column; each finding is paper equation and code side by side, then the numbers, then the decision. */
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --ink:#1c2530; --muted:#5b6876; --line:#d9dee4;
+  --accent:#1f5f8b; --flag:#b4451f; --flag-bg:#fbe9e1; --ok:#2f6f4f;
+  --display:"Source Serif 4", Georgia, serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171d; --panel:#1a2129; --ink:#e4e9ee; --muted:#9aa7b4; --line:#2e3944;
+    --accent:#7db8e0; --flag:#f0946c; --flag-bg:#3a2219; --ok:#7fc79f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a2129; --ink:#e4e9ee; --muted:#9aa7b4; --line:#2e3944;
+  --accent:#7db8e0; --flag:#f0946c; --flag-bg:#3a2219; --ok:#7fc79f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main{max-width:1020px;margin:0 auto;padding:36px 20px 64px;display:flex;flex-direction:column;gap:34px}
+h1{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.25;margin:0;text-wrap:balance}
+h3{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+p{margin:0;max-width:68ch}
+.lede{color:var(--muted)}
+code,pre{font-family:var(--mono);font-size:.82rem}
+code{background:color-mix(in srgb,var(--line) 55%,transparent);padding:.05em .3em;border-radius:3px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.summary a{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--flag);border-radius:6px;padding:14px 16px;color:inherit;text-decoration:none}
+.summary a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.summary .n{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.summary .t{font-weight:600;line-height:1.3}
+.summary .s{font-size:.9rem;color:var(--muted)}
+.pill{align-self:flex-start;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--flag-bg);color:var(--flag)}
+section.finding{display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);padding-top:26px}
+.head{display:flex;flex-direction:column;gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.box .src{font-size:.82rem;color:var(--muted)}
+.eq{overflow-x:auto;padding:2px 0}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+mark{background:var(--flag-bg);color:var(--flag);font-weight:500;padding:0 .2em;border-radius:3px;outline:1px solid var(--flag)}
+.fix{color:var(--ok);font-weight:500}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.76rem;font-weight:600;color:var(--muted);vertical-align:bottom;white-space:normal}
+tbody tr:last-child td{border-bottom:0}
+td.hot{color:var(--flag);font-weight:600}
+caption{caption-side:bottom;text-align:left;font-size:.82rem;color:var(--muted);padding:9px 12px}
+.decide{border-left:3px solid var(--accent);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:6px}
+.decide p{max-width:72ch}
+ul{margin:0;padding-left:1.15em;max-width:70ch;display:flex;flex-direction:column;gap:4px}
+footer{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:760px){.summary,.pair{grid-template-columns:1fr} h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Three checks before the rerun</h1>
+  <p class="lede">Each one sets the paper's equation next to the code that implements it. All numbers are read from the saved baseline <code>data/vMain2019CGE</code>, year 2030. Prices are converted to DKK/kg and masses to kt. Nothing in the code or the draft has been changed.</p>
+</header>
+
+<nav class="summary" aria-label="Findings">
+  <a href="#price"><span class="n">1</span><span class="t">Recovered scrap is valued at the wrong price</span><span class="s">An index slip in one equation. Confirmed.</span><span class="pill">Code error</span></a>
+  <a href="#treatment"><span class="n">2</span><span class="t">The avoided treatment cost is mostly a calibration residual</span><span class="s">The code matches the paper. The numbers are the problem.</span><span class="pill">Calibration</span></a>
+  <a href="#gdp"><span class="n">3</span><span class="t">"Real GDP" is gross output</span><span class="s">The reported series counts intermediate purchases.</span><span class="pill">Reporting</span></a>
+</nav>
+
+<!-- 1 -->
+<section class="finding" id="price">
+  <div class="head">
+    <h2>1. Recovered scrap is valued at the wrong price</h2>
+    <p>The firm's marginal cost of waste should credit the sale of recovered scrap at the price of the recycled material. The code credits it at the price of the input that generated the waste.</p>
+  </div>
+  <div class="pair">
+    <div class="box">
+      <h3>Paper</h3>
+      <div class="src">Section 3.3, eq. <code>eq:WGD:pWn</code></div>
+      <div class="eq">\[ p_n^W=\sum_m\mu_{n,m}^{WG}\Big[(1-\xi_m\kappa_m)\,p_m^{W,ext}-\xi_m\kappa_m\,\underbrace{p_{m,R}^D}_{\text{recycled price}}\Big] \]</div>
+      <p class="src">The second term is the revenue from selling the recovered material.</p>
+    </div>
+    <div class="box">
+      <h3>Code</h3>
+      <div class="src"><code>py/WasteFiles/gamsWaste.py</code>, line 50, block <code>wasteGen_ExoIntRC</code></div>
+<pre>E_pW[t,s,n].. pW[t,s,n] =E= sum(m$(dWSnm[s,n,m]),
+  uWS[t,s,n,m] * (
+    (1-kxi) * pWext[t,s,m]
+    - kxi * sum(nn$(nr2m_D[nn,m]), <mark>p[t,n]</mark>)
+    + dRC * sum(nn$(dWTy[s,nn]), pD[t,s,nn])
+  ));</pre>
+      <p class="src">The sum runs over <code>nn</code>, the recycled material of group <code>m</code>, but the price inside is indexed by <code>n</code>, the equation's own input. It should read <span class="fix"><code>p[t,nn]</code></span>.</p>
+    </div>
+  </div>
+  <p>The dividend equation values the same sales at the correct price, so the accounts are right. Only the firm's incentive is wrong: it behaves as if each recovered tonne sold at the price of whatever input produced the waste. For waste assigned to services this is a price index near one, which is about 10 DKK/kg.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Sector, metal</th><th>Recovered in house (kt)</th><th>Price used by the code (DKK/kg)</th><th>Recycled metal price (DKK/kg)</th><th>Avoided treatment cost (DKK/kg)</th><th>Private gain, coded / correct</th></tr></thead>
+      <tbody>
+        <tr><td>other</td><td>485</td><td class="hot">9.8</td><td>2.9</td><td>14.6</td><td class="hot">1.40</td></tr>
+        <tr><td>man_met (metal products)</td><td>104</td><td>4.7</td><td>2.9</td><td>19.3</td><td>1.08</td></tr>
+        <tr><td>pub</td><td>98</td><td class="hot">9.8</td><td>2.9</td><td>63.6</td><td>1.10</td></tr>
+        <tr><td>man_oth</td><td>83</td><td>4.7</td><td>2.9</td><td>2.7</td><td class="hot">1.32</td></tr>
+        <tr><td>Energy</td><td>24</td><td>8.6</td><td>2.9</td><td>32.4</td><td>1.16</td></tr>
+        <tr><td>sale</td><td>19</td><td>3.4</td><td>2.9</td><td>2.5</td><td>1.10</td></tr>
+        <tr><td>constr</td><td>6</td><td>9.5</td><td>2.9</td><td>0.1</td><td class="hot">3.22</td></tr>
+      </tbody>
+      <caption>The price used by the code is the average of <code>p[t,n]</code> over the inputs that generate metal waste in the sector, weighted by the waste they generate. The private gain per tonne is that price plus the avoided treatment cost.</caption>
+    </table>
+  </div>
+  <div class="decide">
+    <h3>What follows</h3>
+    <ul>
+      <li>The fix is one index. The term enters input prices in the baseline, so the model has to be recalibrated (<code>2_CGE</code>) and every experiment rerun.</li>
+      <li>The costless rebound rate (2.25) will fall somewhat, since the incentive to expand is overstated in every sector.</li>
+      <li>The cost experiment set its cost from the correct gain, so <code>c = 1</code> did not neutralize the coded incentive exactly. The crossing still came out at 1.02 because metal products use 71% of virgin metal and the overstatement there is only 8%.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="finding" id="treatment">
+  <div class="head">
+    <h2>2. The avoided treatment cost is mostly a calibration residual</h2>
+    <p>Here the code does what the paper says. The issue is what the calibrated numbers imply for the return to recovering one more tonne.</p>
+  </div>
+  <div class="pair">
+    <div class="box">
+      <h3>Paper</h3>
+      <div class="src">Appendix B.2, cost of external waste management</div>
+      <div class="eq">\[ p_m^{W,ext}=\epsilon_m^D\big(\underbrace{\mu_W^D\,p_W^D}_{\text{residual}}+\underbrace{p_{W,m}^D}_{\text{fee}}\big)+(1-\epsilon_m^D)\big(\mu_W^F\,p_W^F+p_{W,m}^F\big) \]</div>
+      <p class="src">The residual service \(Y_W=\mu_W\sum_m\epsilon_m W_m\) reconciles the fees with each sector's payments to waste management in the input-output data.</p>
+    </div>
+    <div class="box">
+      <h3>Code</h3>
+      <div class="src"><code>gamsWaste.py</code>, line 49</div>
+<pre>E_pWext[t,s,m].. pWext[t,s,m] =E=
+  uWS_D[t,s,m] * ( sum(n$(n2m_D[n,m]), pD[t,s,n])
+    + sum(n$(dWTy[s,n]),  <mark>uWTy[s,n]</mark> * pD[t,s,n]) )
++ (1-uWS_D[t,s,m]) * ( sum(n$(n2m_F[n,m]), pD[t,s,n])
+    + sum(n$(dWTyF[s,n]), <mark>uWTyF[s,n]</mark> * pD[t,s,n]) );</pre>
+      <p class="src">Same equation. <code>uWTy</code> is \(\mu_W^D\), calibrated per sector, and it is proportional to tonnes of waste in the five material groups only.</p>
+    </div>
+  </div>
+  <p>The fee is close to 7 DKK/kg for metal in every sector. The residual then moves the total anywhere from 0.1 to 64 DKK/kg, and it is negative where fees times tonnes exceed what the sector actually pays.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Sector, metal</th><th>Waste to external treatment (kt)</th><th>Fee part (DKK/kg)</th><th>Residual part (DKK/kg)</th><th>\(p^{W,ext}\) (DKK/kg)</th><th>Relative to recycled price 2.9</th></tr></thead>
+      <tbody>
+        <tr><td>constr</td><td>470</td><td>6.8</td><td class="hot">−6.7</td><td>0.1</td><td>0.03</td></tr>
+        <tr><td>sale</td><td>177</td><td>6.9</td><td class="hot">−4.3</td><td>2.5</td><td>0.9</td></tr>
+        <tr><td>man_oth</td><td>140</td><td>6.8</td><td class="hot">−4.1</td><td>2.7</td><td>0.9</td></tr>
+        <tr><td>man_met</td><td>131</td><td>6.8</td><td>12.5</td><td>19.3</td><td>6.7</td></tr>
+        <tr><td>other</td><td>52</td><td>6.8</td><td>7.8</td><td>14.6</td><td>5.1</td></tr>
+        <tr><td>Energy</td><td>6</td><td>6.8</td><td>25.6</td><td>32.4</td><td>11</td></tr>
+        <tr><td>pub</td><td>5</td><td>6.9</td><td class="hot">56.7</td><td class="hot">63.6</td><td>22</td></tr>
+        <tr><td>man_met, plastic</td><td>1.8</td><td>8.1</td><td class="hot">111.1</td><td class="hot">119.2</td><td>66 (recycled plastic 1.8)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Sector, all five groups</th><th>Waste to external treatment (kt)</th><th>Fees (bn DKK)</th><th>Residual, domestic (bn DKK)</th><th>Residual, foreign (bn DKK)</th><th>Net payment (bn DKK)</th><th>Net per kg (DKK)</th></tr></thead>
+      <tbody>
+        <tr><td>constr</td><td>483</td><td>3.30</td><td class="hot">−0.41</td><td class="hot">−2.83</td><td>0.05</td><td>0.1</td></tr>
+        <tr><td>sale</td><td>423</td><td>2.52</td><td>0.78</td><td class="hot">−1.65</td><td>1.65</td><td>3.9</td></tr>
+        <tr><td>man_oth</td><td>245</td><td>1.50</td><td>0.63</td><td class="hot">−1.12</td><td>1.01</td><td>4.1</td></tr>
+        <tr><td>man_met</td><td>136</td><td>0.93</td><td>2.85</td><td class="hot">−0.80</td><td>2.98</td><td>21.9</td></tr>
+        <tr><td>other</td><td>138</td><td>0.80</td><td>4.15</td><td class="hot">−0.42</td><td>4.54</td><td>32.9</td></tr>
+        <tr><td>pub</td><td>28</td><td>0.15</td><td>4.38</td><td class="hot">−0.02</td><td>4.52</td><td class="hot">159</td></tr>
+      </tbody>
+      <caption>The foreign residual service is a negative quantity in every production sector, and the domestic one is negative in construction. Net per kg is what drives \(p^{W,ext}\).</caption>
+    </table>
+  </div>
+  <p>So the marginal saving from recovering a tonne is, in effect, the sector's whole payment to waste management divided by its tonnes of metal, paper, plastic, rubber and textile waste. Public services pay 4.5 bn DKK and send 28 kt of these materials, so each kilo recovered there saves 64 DKK. That payment surely covers mixed, organic and other waste that the model does not track.</p>
+  <div class="decide">
+    <h3>What to decide</h3>
+    <ul>
+      <li>This term is the larger of the two private returns in most sectors, so it sets the size of the scale effect and hence of the rebound rate. The sentence in section 5.2 that the avoided cost is two to three times the recycled price rests on it.</li>
+      <li>One option: the residual payment stays in the accounts but does not vary with tonnes at the margin, so the avoided cost is the fee alone (about 7 DKK/kg for metal). It is a small change to <code>E_pWext</code> and <code>E_qDWTy</code>.</li>
+      <li>The fee level deserves a look as well. Fees times tonnes are 3.3 bn DKK in construction against payments of 0.05 bn, and a fee of 6.8 DKK/kg to treat metal waste is more than twice the price of recycled metal.</li>
+      <li>I have not traced this back to <code>1_Data.ipynb</code> or the fee source; the table shows the outcome of the calibration, not its cause.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="finding" id="gdp">
+  <div class="head">
+    <h2>3. "Real GDP" is gross output</h2>
+    <p>Three tables report a change in real GDP. The series behind them is the value of all sectors' output, deflated by the consumer price index.</p>
+  </div>
+  <div class="pair">
+    <div class="box">
+      <h3>Paper</h3>
+      <div class="src">Tables 2, 3 and 5, column "Real GDP (%)". Section 5.2:</div>
+      <p>"Real GDP remains above its baseline level up to a cost share of roughly 1.5, so there is a range of moderately unprofitable improvements that raise output while lowering virgin material use."</p>
+      <p class="src">The paper gives no formula for the series.</p>
+    </div>
+    <div class="box">
+      <h3>Code</h3>
+      <div class="src"><code>py/report.py</code>, lines 96 to 100</div>
+<pre>def getRealGDPi(self, dbi, sGDP = None, **kwargs):
+    return adj.rc_pd(<mark>(dbi('qS') * dbi('p'))</mark>.dropna(),
+        noneInit(sGDP, dbi('s_p').union(dbi('s_i')))
+        ).groupby(['t','s']).sum() / self.getCpi(dbi)
+
+def getRealGDP(self, dbi, sGDP = None, **kwargs):
+    return self.getRealGDPi(dbi, sGDP = sGDP).groupby('t').sum()</pre>
+      <p class="src"><code>s_p</code> is the ten production sectors plus <code>Waste</code>; <code>s_i</code> is the investment sector <code>I_K</code>. Intermediate inputs are not subtracted.</p>
+    </div>
+  </div>
+  <div class="decide">
+    <h3>What follows</h3>
+    <ul>
+      <li>Any shock that raises intermediate purchases raises this series. In the current cost experiment the cost is a purchase of waste services, so a higher <code>c</code> adds waste-sector output. The quoted sentence may be an artefact of that; I have not recomputed it.</li>
+      <li>Under the new booking, where the cost is deducted from the firm's result, the series would not register the cost at all.</li>
+      <li>The series also moves with relative prices, since nominal output is deflated by the consumer price index.</li>
+      <li>Proposal: report value added at baseline prices, or consumption and the welfare measure the appendix already has. It needs no new simulations, only a new function in <code>report.py</code> applied to the saved solutions.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Sources: <code>writing/…/sections/numerical.tex</code>, <code>app_model.tex</code>, <code>results.tex</code>; <code>py/WasteFiles/gamsWaste.py</code>; <code>projects/BergKAndersenNoe2026/py/report.py</code>. Model units are 100 kt and bn DKK, so a model price of 1 is 10 DKK/kg.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+</script>
+</body>
+</html>

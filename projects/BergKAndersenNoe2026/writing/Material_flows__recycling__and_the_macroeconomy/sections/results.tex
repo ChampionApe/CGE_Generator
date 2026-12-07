@@ -1,6 +1,8 @@
 \section{Results}
 \label{s:results}
-We conduct seven experiments in the numerical model of \sref{s:CGE}: three technological improvements in recycling and four policy instruments (\tref{t:results:overview}). Improvements in internal recycling that come at no cost raise virgin material use (\sref{s:results:technology}). This backfire disappears where the improvement must pay for itself (\sref{s:results:technology:IRRcost}). The threshold does not move with the elasticity of substitution or with the supply elasticity of virgin materials, which only scale the rebound effect (\sref{s:results:backfire}). Among the policy instruments, the two taxes reduce virgin material use, and a tax on virgin material use does so at a fraction of the output cost of a waste tax (\sref{s:results:policy}).
+We conduct seven experiments in the numerical model of \sref{s:CGE}: three technological improvements in recycling and four policy instruments. Table \ref{t:results:overview} provides an overview. 
+
+Our numerical analysis leads to the following overall conclusions: (1) improvements in internal recycling that come at no cost raise virgin material use, (2) this backfire effect disappears when the private cost of the improvement equals the private gain, (3) taxes on virgin materials and waste reduce virgin material use, (4) a mandate to increase recycling and subsidies on recycling have a small positive effect on virgin material use, and (5) a tax on virgin materials is the most cost effective instrument in terms of reducing virgin material use.
 
 \begin{table}
   \centering
@@ -124,7 +126,7 @@ We repeat \exref{ex:results:technology:IRRall} while requiring that each additio
 \begin{align*}
   \gamma_{i,m}\,p_W^D = c\left(p_{m,R}^D + p_{i,m}^{W,ext}\right).
 \end{align*}
-The cost share $c$ is the single parameter of the exercise: $c=0$ is \exref{ex:results:technology:IRRall}, and at $c=1$ the improvement exactly breaks even for the firm at baseline prices. The expected effect \eqref{eq:shocks:technology:IRR:expected} is unchanged. \Aref{a:shocks:technology:IRRcost} gives the implementation.
+The cost share $c$ is the single parameter of the exercise: $c=0$ is \exref{ex:results:technology:IRRall}, and at $c=1$ the improvement exactly breaks even for the firm at baseline prices. The expected effect is unchanged. \Aref{a:shocks:technology:IRRcost} gives the implementation.
 
 \begin{table}
   \centering
@@ -177,9 +179,9 @@ The experiments share a pattern: costless improvements in internal recycling rai
 
 \subsubsection{The elasticity of substitution}
 \label{s:results:technology:sigma}
-\Pref{pro2} singles out the elasticity of substitution between labor and materials as the parameter that governs whether improved recycling backfires. Its counterpart in the numerical model is $\sigma_z$, the elasticity between the material-service aggregate and the aggregate of other production factors in \fref{fig:CGE:nestZYM}, calibrated at 0.64 together with the elasticity between services and materials, $\sigma_{zym}$. We vary $\sigma_z$ alone and both elasticities jointly from 0.1 to 1.5, recalibrate the model at each value, and repeat \exref{ex:results:technology:IRRall} at cost shares $c\in\{0, 0.5, 1, 1.5\}$.
+\Pref{prop:CES} singles out the elasticity of substitution between labor and materials as the parameter that governs whether improved recycling backfires. Its counterpart in the numerical model is $\sigma_z$, the elasticity between the material-service aggregate and the aggregate of other production factors in \fref{fig:CGE:nestZYM}, calibrated at 0.64 together with the elasticity between services and materials, $\sigma_{zym}$. We vary $\sigma_z$ alone and both elasticities jointly from 0.1 to 1.5, recalibrate the model at each value, and repeat \exref{ex:results:technology:IRRall} at cost shares $c\in\{0, 0.5, 1, 1.5\}$.
 
-The size of the rebound effect follows \pref{pro2}. For the costless improvement, the rebound rate rises with the elasticity of substitution, from 1.61 at $\sigma=0.1$ to 3.22 at $\sigma=1.5$ when both elasticities move, and from 2.13 to 2.42 when only $\sigma_z$ moves. But the rate stays above one over the entire range, including values far into the gross-complements region where \pref{pro2} leaves the sign open. Panel (a) of \fref{fig:results:sigma} shows why the elasticity does not decide the sign: the cost share at which virgin material use is unchanged stays between 0.95 and 1.05 for every elasticity. At break-even the cost of using materials is unchanged (\sref{s:results:technology:IRRcost}), so there is no price change for the elasticity to act on.
+The size of the rebound effect follows \pref{prop:CES}. For the costless improvement, the rebound rate rises with the elasticity of substitution, from 1.61 at $\sigma=0.1$ to 3.22 at $\sigma=1.5$ when both elasticities move, and from 2.13 to 2.42 when only $\sigma_z$ moves. But the rate stays above one over the entire range, including values far into the gross-complements region where \pref{prop:CES} leaves the sign open. Panel (a) of \fref{fig:results:sigma} shows why the elasticity does not decide the sign: the cost share at which virgin material use is unchanged stays between 0.95 and 1.05 for every elasticity. At break-even the cost of using materials is unchanged (\sref{s:results:technology:IRRcost}), so there is no price change for the elasticity to act on.
 
 \subsubsection{The supply of virgin materials}
 \label{s:results:backfire:virginSupply}
@@ -251,7 +253,7 @@ Consistent with theory, panel (a) of \fref{fig:results:policy} shows that virgin
 \noindent
 The tax amounts to a charge per tonne of waste that an input generates. It discourages the use of inputs that generate waste, including materials, other intermediate goods, and final goods, in proportion to their waste generation intensity $\mu_{n,m}^{WG}$ (see \sref{s:CGE:wasteGeneration} and \sref{s:CGE:calibration:wasteGeneration}).
 
-Panel (b) of \fref{fig:results:policy} shows relative changes in material use. For most material groups, total material use declines as the waste tax raises the cost of these inputs. But the tax also shifts demand from recycled towards virgin materials. Within a material group, virgin and recycled materials generate the same waste per tonne and therefore carry the same tax per tonne. Since recycled materials are cheaper per tonne, the tax raises their price by more in percentage terms. The use of recycled materials therefore declines in every material group and by more than the use of virgin materials; for paper, virgin material use even rises.
+Panel (b) of \fref{fig:results:policy} shows relative changes in material use. For most material groups, total material use declines as the waste tax raises the cost of these inputs. But the tax also shifts demand from recycled towards virgin materials. Within a material group, virgin and recycled materials generate the same waste per tonne and therefore carry the same tax per tonne. Since recycled materials are cheaper per tonne, the tax raises their price relatively more. The use of recycled materials therefore declines in every material group and by more than the use of virgin materials; for paper, virgin material use even rises.
 
 A waste tax is thus an imprecise instrument if the objective is to reduce virgin material use: it lowers aggregate virgin material use, but partly by discouraging the recycled materials that could replace it.
 
@@ -263,7 +265,7 @@ A waste tax is thus an imprecise instrument if the objective is to reduce virgin
 \noindent
 In general equilibrium, the subsidy raises the recycling rate only to 31\%, short of the 50\% target. Most recycled textile used in Denmark is imported, and the additional domestic supply largely displaces imports, so the use of recycled textile rises little and virgin textile use is essentially unchanged (panel (c) of \fref{fig:results:policy}). The use of other materials is only weakly affected through general equilibrium effects.
 
-The mandate therefore has little effect on virgin material use. This contrasts with standard LCA studies \citep[e.g.,][]{Sandin2025} with positive assessment of EU policies that target increased recycling rates \citep{EC2025,EP2025}. The difference is mainly that, in our study, the additional recycled material displaces imported recycled material rather than virgin material, a general equilibrium response that our more systemic approach captures.
+The mandate therefore has little effect on virgin material use. This contrasts standard LCA studies \citep[e.g.,][]{Sandin2025} with positive assessment of EU policies that target increased recycling rates \citep[e.g.,][]{EC2025a,EP2024a}. The difference is mainly that, in our study, the additional recycled material displaces imported recycled material rather than virgin material, a general equilibrium response that our more systemic approach captures.
 
 % EXPERIMENT 7
 \begin{experiment}[Subsidy on recycled material use]

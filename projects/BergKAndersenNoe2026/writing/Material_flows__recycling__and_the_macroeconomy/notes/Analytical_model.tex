@@ -4,7 +4,6 @@
 \input{0_preamble/hyperlinks}
 \input{0_preamble/layout}
 \input{0_preamble/notes}
-\input{0_preamble/ref_commands}
 
 %---------------------------------------------------------------
 %-------- TITLE PAGE AND TABLE OF CONTENTS ---------------------
@@ -12,212 +11,533 @@
 \input{sections/title_page}
 \begin{document}
 
-\section{The Material Rebound Effect}
+\section{Analytical model}
 \label{s:analytical}
-This section develops a simple analytical model. First, the model is used to illustrate the \textit{material rebound effect}. In particular, it is shown that increasing the share of materials that can be recycled, increases the use of virgin natural resources. Likewise, a better utilization of waste increases the virgin materials input. Secondly, it is shown that the first-best allocation can be obtained using a tax on natural resource use.
+This section develops a simple analytical model to illustrate the main mechanisms behind the material rebound effect. Specifically, we show how improved recycling and sorting affect the use of virgin materials through both a scale effect and a substitution effect. We use these insights to explain our numerical results. Additionally, we show under which conditions improved recycling or sorting results in increased virgin material use, implying a rebound rate above one (backfire case). Finally, we show that increasing extraction costs of virgin materials affect the magnitude, but not the direction, of these effects, that costly sorting and recycling make the backfire case less likely, and that higher sorting and recycling costs reduce virgin material use for a given scrap rate and recycling effectiveness.
 %
 \subsection{Overview of analytical model}
 \label{s:analytical:overview}
-We consider a small open market economy. Final goods are produced from labor services and a natural resource input. Parts on the resource input can be recycled. Hence, the resource input consists of both virgin natural resources and recycled materials. Final goods are aggregated to a consumption good which is either consumed domestically by households or exported. For simplicity, the virgin natural resource input is imported from abroad. This is, however, not a crucial assumption.
+Firms in the final goods sector produce final goods from labor services and material goods. Use of material inputs generates production waste, a part of which is sorted as recyclable scrap. Firms in the material goods sector purchase both virgin materials and recyclable scrap to produce material goods that are sold to firms in the final goods sector. Sorting and recycling scrap is costly. Firms in the extraction sector extract virgin materials at an increasing cost and sell them to the material goods sector. Households own all firms in the economy, supply labor services, and consume final goods.
 %
-\subsection{Final goods sectors}
+\subsection{Final goods sector}
 \label{s:analytical:finalGoods}
-There is a set of final goods sectors, $i \in \mathcal{I}$, all operating under perfect competition. A representative firm in sector $i \in \mathcal{I}$ solves the problem
+A representative firm operating under perfect competition solves the problem
 %
 \begin{subequations}\label{eq:analytical:finalGoods}
-\begin{align}
-    \max_{L_i, R_i} \pi_i &= p_i f_i (L_i, R_i) - w L_i - p^R R_i + R^W_i p^W \\
-    \text{st.} \quad R_i^W &= \mu_i \beta_i R_i, \quad 0<\mu_i<1 \quad \text{and} \quad 0<\beta_i<1,
+\begin{align}\label{eq:analytical:finalGoods:problem}
+    \max_{L,R,R^R}\ \pi^F = f(L,R) - wL - pR + p^R R^R - \zeta R^R
+    \quad \text{st.} \quad R^R \leq \kappa R, \quad 0 < \kappa < 1,
 \end{align}
 %
-where $\pi_i$ is profits, $L_i$ measures the labor input, $R_i$ measures the resource input, $p_i$ is the price of final goods produced by sector $i$, $f_i(\cdot)$ measures the output of final goods of type $i$, $w$ is the wage rate, $p^R$ is the resource price, $R^W_i$ measures the waste output from production which may be recycled and used in the production process again (e.g. scrap metals), and $p^W$ is the price of the waste output.\par
+where $\pi^F$ is profits, $L$ measures the labor input, $R$ measures the material input, $f(\cdot)$ measures the output of final goods, the price of final goods is normalized to one, $w$ is the wage rate, $p$ is the material good price, $R^R$ measures scrap recovered from the waste output of production, which may be recycled (e.g., scrap metal), and $p^R$ is the price of recyclable scrap. The production function $f(\cdot)$ is increasing and concave in both inputs and exhibits constant returns to scale in both inputs jointly. Sorting is costly: recovering one unit of recyclable scrap requires $\zeta \geq 0$ units of final goods (e.g., for separating, storing, and handling the scrap).\par
 %
-It is only physically possible to recycle a fraction $\mu_i$ of the resource input. The parameter $\beta_i$ reflects how effective sector $i$ recycles waste materials. We abstract from non-recyclable waste, as this is inconsequential to the material rebound effect.
+The constraint $R^R \leq \kappa R$ reflects that given the technological level, it is not feasible to recover more than $\kappa$ units of recyclable scrap per unit of material input. As $\kappa<1$, the model obeys the Law of Conservation of Mass. We abstract from non-recyclable waste, as this is inconsequential to the material rebound effect. One interpretation is that unsorted residual waste is disposed of in the natural environment at no private cost.\par
 %
-The first-order conditions associated with this problem are
+Assuming that recycling occurs ($p^R>\zeta$), the first-order conditions associated with problem \eqref{eq:analytical:finalGoods:problem} are
 %
-\begin{align}
-    p_i f_{iL}'(L_i,R_i) = w \quad \text{and} \quad  p_i f_{iR}'(L_i,R_i) + \mu_i \beta_i p^W = p^R,
+\begin{align}\label{eq:analytical:finalGoods:foc}
+    f'_L(L,R) = w \quad \text{and} \quad f'_R(L,R) + \kappa\left(p^R - \zeta\right) = p,
 \end{align}
 %
-where $f_{iL}'(\cdot)$ and $f_{iR}'(\cdot)$ are the partial derivatives of $f_i(\cdot)$ with respect to $L_i$ and $R_i$.\par 
+where $f'_L(\cdot)$ and $f'_R(\cdot)$ are the partial derivatives of $f(\cdot)$ with respect to $L$ and $R$, respectively.\par
 %
-The intuition is standard: the marginal revenue of a production factor must equal its marginal cost. However, in contrast to typical economic models, valuable waste is now part of the marginal revenue of the natural resource input. As a consequence, more effective recycling implies that the natural resource input becomes cheaper to use.  
+Intuitively, \eqref{eq:analytical:finalGoods:foc} reflects that the marginal revenue of a production factor must equal its marginal cost. However, in contrast to typical economic models, valuable scrap, net of sorting costs, is now part of the marginal revenue of the material input. As a consequence, more effective sorting implies that the material input becomes cheaper to use (assuming that $p^R>\zeta$).
 \end{subequations}
 
-\subsection{Aggregation sector}
-\label{s:analytical:aggregation}
-Final goods are aggregated into a consumption good. This task is conducted by a representative aggregation firm operating under perfect competition. The firm solves the problem
+\subsection{Material goods sector}
+\label{s:analytical:materialGoods}
+Aggregate supply of material goods, $R^S$, is given by
 %
-\begin{subequations}\label{eq:analytical:aggregation}
-\begin{align}
-    \max_{(y_i)_{i \in \mathcal{I}}} \pi^A = Y - \sum_{i \in \mathcal{I}} p_i y_i \quad \text{st.} \quad Y = F(\bm{y}),
+\begin{subequations}\label{eq:analytical:materialGoods}
+\begin{align}\label{eq:analytical:materialGoods:supply}
+    R^S = R^V + \phi R^R, \quad 0 < \phi \leq 1,
 \end{align}
 %
-where $\pi^A$ is profits, $Y$ measures the output of consumption goods, the price of the consumption good is set to one, $y_i$ measures the input of consumption good $i$, $\bm{y}$ is a vector containing all $y_i$, and $F$ is increasing and concave in all inputs individually and exhibits constant returns to scale to all inputs jointly.\par
+where $R^V$ measures the aggregate virgin material mass, and $R^R$ measures the aggregate recyclable scrap purchased from the final goods sector. The parameter $\phi$ reflects the effectiveness of recycling. As scrap contains impurities, it may take more than one tonne of recyclable scrap to replace one tonne of virgin materials, implying the boundary $\phi \leq 1$.\par
 %
-The first-order conditions are given by
+A representative resource supplier purchases virgin materials and recyclable scrap to produce and sell the material good. Recycling is costly: processing one unit of recyclable scrap requires $\xi \geq 0$ units of final goods (e.g., for transport, cleaning, and remelting). The supplier maximizes profit $\pi^R$, taking market prices as given:
 %
-\begin{align}
-    p_i = F'_i (\bm{y}),
+\begin{align}\label{eq:analytical:materialGoods:problem}
+    \max_{R^V,R^R}\ \pi^R = pR^S - p^V R^V - p^R R^R - \xi R^R
+    \quad \text{st.} \quad R^S = R^V + \phi R^R,
 \end{align}
 %
-where $F'_i(\cdot)$ is the partial derivative of $F(\cdot)$ with respect to $y_i$.
-\end{subequations}
-    
-\subsection{Natural resource sector}
-\label{s:analytical:resource}
-The aggregate natural resource supply, $\bar{R}$, is given by 
+where $p^V$ is the price of virgin materials.\par
 %
-\begin{subequations}\label{eq:analytical:resource}
-\begin{align}
-    \bar{R} = R^V + \alpha R^W, \quad 0<\alpha \leq 1,
+We consider an equilibrium where the resource supplier uses both virgin materials and recyclable scrap, implying the following first-order conditions:
+%
+\begin{align}\label{eq:analytical:materialGoods:foc}
+    p = p^V \quad \text{and} \quad \phi p = p^R + \xi.
 \end{align}
 %
-where $R^V$ measures the aggregate virgin natural resource mass, and $R^W$ measures the aggregate recyclable waste mass. The parameter $\alpha$ reflects to what extent recycled materials may substitute virgin materials. For instance, a ton of scrap metal contains impurities that cannot be used in the production process.\par
-%
-A representative resource supplier purchases virgin resources and waste materials to produce and sell the final resource input. The supplier maximizes profits, $\pi^R$, taking market prices as given:
-%
-\begin{align}
-    \max_{R^V,R^W} \pi^R = p^R \bar{R} - p^V R^V - p^W R^W \quad \text{st.} \quad \bar{R} = R^V + \alpha R^W.
-\end{align}
-\par
-%
-We consider an equilibrium where the resource supplier uses both virgin natural resources and recycled materials. Consequently, the following first-order conditions must apply:
-%
-\begin{align}\label{eq:analytical:resource:prices}
-    \alpha p^R = p^W \quad \text{and} \quad p^R = p^V.
-\end{align}
-%
-For simplicity, we assume that the virgin natural resource price $p^R$ is exogenous.
-This can be motivated in two ways. Either the economy is small and virgin resources are purchased at the global market, or the economy is closed and virgin resources are extracted domestically at a constant marginal cost. For expositional purposes, we take the open-economy interpretation.
+We further assume that sorting and recycling costs are not prohibitive, $\xi + \zeta < \phi p^V$, such that recyclable scrap has a positive net value for final goods firms.
 \end{subequations}
 
-\subsection{Households}
+\subsection{Extraction sector}
+\label{s:analytical:extraction}
+A representative extraction firm operating under perfect competition extracts virgin materials domestically. Extraction uses final goods as input: extracting $R^V$ units of virgin materials costs $\chi(R^V)R^V$ units of final goods, where $\chi(R^V)$ measures the unit extraction cost. We assume that $\chi'(\cdot) \geq 0$ and $\chi''(\cdot) \geq 0$, such that the unit extraction cost is non-decreasing and convex in the extracted amount, e.g., because extraction must move to increasingly costly deposits. The extraction firm maximizes profit $\pi^E$, taking the price of virgin materials as given:
+%
+\begin{subequations}\label{eq:analytical:extraction}
+\begin{align}\label{eq:analytical:extraction:problem}
+    \max_{R^V}\ \pi^E = p^V R^V - \chi(R^V) R^V.
+\end{align}
+%
+The first-order condition is
+%
+\begin{align}\label{eq:analytical:extraction:foc}
+    p^V = \Gamma(R^V), \qquad \Gamma(R^V) \equiv \chi(R^V) + \chi'(R^V) R^V,
+\end{align}
+%
+where $\Gamma(R^V)$ is the marginal extraction cost. When $\chi'(\cdot) > 0$, the price of virgin materials exceeds the unit extraction cost, and the extraction firm earns resource rents, $\pi^E = \chi'(R^V)\left(R^V\right)^2 > 0$. For $\chi'(\cdot) = 0$ there are no resource rents and the virgin material price is constant.
+\end{subequations}
+
+\subsection{Households and market clearing conditions}
 \label{s:analytical:households}
-A representative household solves the problem
+A representative household maximizes utility of consumption subject to a budget constraint. Given our static framework, the household simply spends its entire budget on consumption:
 %
 \begin{subequations}\label{eq:analytical:households}
-\begin{align}
-    \max_{C} u(C) \quad \text{st.} \quad w \bar{L} + \sum_{i\in \mathcal{I}} \pi_i + \pi^A + \pi^R = C,
+\begin{align}\label{eq:analytical:households:budget}
+    C = w\bar{L} + \pi^F + \pi^R + \pi^E,
 \end{align}
 %
-where $C$ measures consumption of the aggregate good, $\bar{L}$ measures the (exogenous) labor supply, and the utility function $u(\cdot)$ is increasing and concave.\par
+where $C$ measures consumption of final goods, and $\bar{L}$ measures the exogenous labor supply. As the household owns all firms, it receives the profits $\pi^F + \pi^R + \pi^E$.\par
 %
-The representative household spent all its income on consumption, implying that
+There are five market clearing conditions. The first two are implicitly stated above: (i) the supply and demand of recyclable scrap, $R^R$, must be equal, and (ii) the supply and demand of virgin materials, $R^V$, must be equal. Likewise, the supply and demand of the material good must equal:
 %
-\begin{align}
-    C = w \bar{L} + \sum_{i\in \mathcal{I}} \pi_i + \pi^A + \pi^R.
-\end{align}
-\end{subequations}
-
-\subsection{Market clearing conditions}
-\label{s:analytical:clearing}
-There are four market clearing conditions. First, the supply and demand of final good $i$ must equal:
-%
-\begin{subequations}\label{eq:analytical:clearing}
-\begin{align}
-    \label{eq:analytical:clearing:finalGoods}
-    y_i = f_i (L_i, R_i) \quad \forall i \in \mathcal{I}.
+\begin{align}\label{eq:analytical:clearing:material}
+    R^S = R.
 \end{align}
 %
-Second, the aggregate resource demand must equal the aggregate resource supply:
+In addition, the supply and demand of final goods must be equal:
 %
-\begin{align}\label{eq:analytical:clearing:resource}
-    \bar{R} = \sum_{i\in \mathcal{I}} R_i.
-\end{align}
-%
-Third, the supply of waste materials must equal the demand:
-%
-\begin{align}\label{eq:analytical:clearing:waste}
-    R^W = \sum_{i\in \mathcal{I}} R^W_i.
+\begin{align}\label{eq:analytical:clearing:finalGoods}
+    f(L,R) = C + \chi(R^V) R^V + (\xi + \zeta) R^R.
 \end{align}
 %
 Finally, aggregate labor supply must equal aggregate labor demand:
 %
 \begin{align}\label{eq:analytical:clearing:labor}
-    \bar{L} = \sum_{i\in \mathcal{I}} L_i.
+    \bar{L} = L.
 \end{align}
+\par
+%
+As $f(\cdot)$ exhibits constant returns to scale, $\pi^F = \pi^R = 0$ in equilibrium, and consumption equals labor income plus resource rents, which by \eqref{eq:analytical:clearing:finalGoods} amounts to $C = f(\bar{L},R) - \chi(R^V)R^V - (\xi + \zeta)R^R$.
 \end{subequations}
 
-\subsection{Solving the model}
-\label{s:analytical:Cobb-Douglas}
-To solve the model and obtain a prediction, we assume the following functional forms:
+\subsection{The scale and substitution effects}
+\label{s:analytical:effects}
 %
-\begin{align}\label{eq:analytical:Cobb-Douglas}
-    f_i(L_i, R_i) = A_i L_i^{1-\gamma} R_i^{\gamma}, \quad 0<\gamma<1, \quad A_i >0, \quad \text{and} \quad Y = \left( \sum_{i\in \mathcal{I}} y_i^{\frac{\epsilon-1}{\epsilon}}\right)^{\frac{\epsilon}{\epsilon-1}}, \quad \epsilon>0, \quad \epsilon \neq 1.
+\subsubsection{Improved recycling}
+\label{s:analytical:effects:recycling}
+We start by analyzing the effect of an improved recycling technology in the material goods sector, increasing the effectiveness of recyclable scrap $\phi$. From \eqref{eq:analytical:materialGoods:supply} it follows that
+%
+\begin{subequations}\label{eq:analytical:effects}
+\begin{align}\label{eq:analytical:effects:recycling}
+    \frac{\text{d} R^V}{\text{d} \phi} =
+    \underbrace{\frac{\text{d} R}{\text{d} \phi}}_{\text{scale effect}}
+    \;\underbrace{- R^R - \phi\frac{\text{d} R^R}{\text{d} \phi}}_{\text{substitution effect}}.
 \end{align}
 %
-\subsection{Effect of improved recycling}
-\label{s:analytical:effect}
-Solving the model implies that
+The first term on the right-hand side reflects a scale effect. Recyclable scrap becomes more valuable relative to virgin materials following the technological improvement, cf.\ \eqref{eq:analytical:materialGoods:foc}. This reduces the overall cost of using the material input for final goods firms, implying an increased demand for materials -- without regard to their source. Seen in isolation, this effect increases virgin material demand.\par
 %
-\begin{subequations}\label{eq:analytical:effect}
-\begin{align}
-    R^V = \frac{p^V}{\gamma}  \left( \sum_{i\in \mathcal{I}} \Omega_i^{\epsilon-1}\right)^{\frac{1-\gamma}{\epsilon-1}} \bar{L}, \quad \Omega_i \equiv (1-\gamma)^\gamma \left( \frac{\gamma}{1-\gamma} \cdot \frac{1}{p^V (1-\alpha \mu_i \beta_i)} \right)^{\frac{\gamma}{1-\gamma}} A_i
+The second and third terms reflect substitution effects. The second term captures that, assuming constant material demand by the final goods sector, the technological improvement increases the resource supplier's utilization of recyclable scrap, enabling it to substitute away from virgin materials.\par
+%
+But material demand is not constant. Thus, the third term captures that increased demand for materials by the final goods sector increases its waste generation, and thereby its supply of recyclable scrap. This dampens the resource supplier's demand for virgin materials.\par
+%
+In short, the scale effect comes into play as the economy becomes more material effective and thereby larger following the technological improvement. This increases the demand for all materials, including virgin materials. The substitution effect works in the opposite direction: more efficient recycling implies an increased utilization of recyclable scrap, decreasing demand for virgin materials. The net effect on virgin material use depends on the relative strength of these two effects.
+%
+\subsubsection{Improved sorting}
+\label{s:analytical:effects:sorting}
+The two counteracting effects are also present for improvements in the final goods sector's sorting and recovery of recyclable scrap from production waste:
+%
+\begin{align}\label{eq:analytical:effects:sorting}
+    \frac{\text{d} R^V}{\text{d} \kappa} =
+    \underbrace{\frac{\text{d} R}{\text{d} \kappa}}_{\text{scale effect}}
+    \;\underbrace{- \phi\frac{\text{d} R^R}{\text{d} \kappa}}_{\text{substitution effect}}.
 \end{align}
 %
-The following proposition follows almost directly from the above expression:
+The scale effect reflects that being able to recover more recyclable scrap, which has a positive net value, reduces the overall price of using material inputs, leading to an increased material demand.\par
 %
-\begin{proposition}
-    \label{prop:beta}
-    Improving the recycling possibilities in sector $i \in \mathcal{I}$ increases aggregate virgin material use of the domestic economy:
-    \begin{align}
-        \frac{\text{d}}{\text{d} \beta_i} R^V > 0. 
-    \end{align}
-\end{proposition}
-%
-The intuition behind this material rebound effect is as follows. As a higher fraction of the resource input can be recycled in sector $i$, it becomes cheaper to use resources in sector $i$. The sector, therefore, demands more resources. This demand is only partially meet by an increase in the supply of recycled materials for two reasons. Firstly, a unit increase in resource use, results in less than one unit of recyclable waste. Secondly, it takes more than one unit of recyclable waste to substitute for one unit of virgin natural resources.\par
-%
-Improving the utilization of recycled waste also results in a material rebound effect:
-%
-\begin{proposition}
-    Improving the utilization of the recycled waste increases aggregate virgin material use of the domestic economy:
-    \begin{align}
-        \frac{\text{d}}{\text{d} \alpha} R^V > 0. 
-    \end{align}
-\end{proposition}
-%
-Intuitively, as recycled waste is utilized to a higher degree, the price of recyclable waste increases. This follows from the conditions \eqref{eq:analytical:resource:prices} where
-\begin{align}
-    p^W = \alpha p^V = \alpha p^R.
-\end{align}
-Consequently, it becomes cheaper to use resources in production. This increases aggregate resource use. As only a fraction of the resources entering production can be recycled, and since the utilization of recyclable waste is not perfect, the increased resource demand is partly met by an increase in virgin material supply.
+A notable difference to improved recycling is that the substitution effect stems only from an increase in the supply of recyclable scrap, while the effectiveness of recycling is unchanged.
 \end{subequations}
 
-\subsection{Cost-effective regulation}
-\label{s:analytical:regulation}
-A key policy question is: how can the market economy be regulated effectively? To answer this question, we need to explicitly account for the negative externalities associated with material use. Here, it is natural to think about two externalities. Firstly, it has an environmental cost to extract natural resources in the foreign economy. Assuming that this environmental cost has not been fully internalized by foreign regulation, the domestic government might want to account for this. Secondly, a fraction of the natural resource input used in production ends up as non-recyclable waste. In the end, both externalities are proportional to virgin natural resource use. The objective function of the government is therefore assumed to be
+\subsection{Virgin material demand and the material rebound effect}
+\label{s:analytical:rebound}
+Our main interest is the net effect of improved recycling and sorting on virgin material use. Specifically, we want to know how increases in $\phi$ and $\kappa$ affect virgin material use in equilibrium. If virgin material use increases, the economy features a strong material rebound effect with a rebound rate above one (backfire case). Consider the proposition:
 %
-\begin{subequations}\label{eq:analytical:regulation}
-\begin{align}
-    SW =  u(C) - \eta R^V, \quad \eta \geq 0.
+\begin{proposition}
+    \label{prop:rebound}
+    The effects on virgin material use from an improvement in the utilization of recyclable scrap (increase in $\phi$) or an improvement in the recovery of recyclable scrap from production waste (increase in $\kappa$) are given by
+    \begin{align*}
+        \frac{\text{d}}{\text{d} \phi}\left(R^V\right) &\gtreqless 0
+        \quad \text{for} \quad \varepsilon \lesseqgtr 1 - \mu \quad \text{and} \\
+        \frac{\text{d}}{\text{d} \kappa}\left(R^V\right) &\gtreqless 0
+        \quad \text{for} \quad \varepsilon \lesseqgtr 1 - \frac{\mu}{\kappa\phi},
+    \end{align*}
+    where the elasticity of the marginal product of the material input $\varepsilon$ and the share of sorting and recycling costs in the marginal cost of the material input $\mu$ are given by
+    \begin{align*}
+        \varepsilon \equiv -\frac{f''_{RR}(\bar{L},R)}{f'_R(\bar{L},R)}R
+        \quad \text{and} \quad
+        \mu \equiv \frac{\kappa(\xi + \zeta)}{f'_R(\bar{L},R)}
+        = \frac{\kappa(\xi + \zeta)}{(1-\kappa\phi)p^V + \kappa(\xi + \zeta)}
+        \in [0,\kappa\phi).
+    \end{align*}
+\end{proposition}
+%
+\begin{proof}
+    See appendix~\ref{s:appendix:proofRebound}.
+\end{proof}
+\par
+%
+Proposition~\ref{prop:rebound} reveals that the substitution effect dominates the scale effect when the elasticity of the marginal product of the material input is above a threshold, which equals one in the absence of sorting and recycling costs ($\xi = \zeta = 0$). Intuitively, if $f(\bar{L},R)$ is very concave ($\varepsilon$ is high), the production gain from a greater material input is low, implying a weak scale effect. Hence, the scale effect is less likely to dominate the more concave the production function is.\par
+%
+Costly sorting or recycling ($\xi + \zeta > 0$) lowers both thresholds below one, making the backfire case less likely. An improvement in recycling or sorting does not reduce the unit costs of sorting and recycling. The cost reduction, and thereby the scale effect, is therefore weaker when such costs are present, while the physical substitution effect is unaffected. The threshold is lower for improved sorting than for improved recycling, as $\mu/(\kappa\phi) > \mu$. An improvement in sorting increases the amount of scrap that must be sorted and processed at the cost $\xi + \zeta$, such that each additional unit of recovered scrap only reduces the cost of the material input by its net value, $p^R - \zeta = \phi p^V - \xi - \zeta$. In contrast, an improvement in recycling increases the yield of the recovered scrap without increasing the amount of scrap to be sorted and processed.\par
+%
+Another way to frame the role of the elasticity $\varepsilon$ is that the backfire effect is more likely the easier it is to substitute between labor and materials. If it is easy to substitute between the two inputs, then increases in the material input from improved material circularity have strong effects on output, implying strong scale effects.\par
+%
+To illustrate this, we consider the well-known and widely-used constant elasticity of substitution (CES) production function:
+%
+\begin{align}\label{eq:analytical:CES}
+    f(L,R) = A\left[\alpha L^{\frac{\sigma-1}{\sigma}}
+    + (1-\alpha)R^{\frac{\sigma-1}{\sigma}}\right]^{\frac{\sigma}{\sigma-1}},
+    \quad A > 0, \quad 0 < \alpha < 1, \quad \sigma \in (0,\infty).
 \end{align}
 %
-In words, the government's objective is to maximize household welfare subtracting the social cost of virgin natural resource use. The unit cost of virgin natural resource use is $\eta$ in utils, and we allow the possibility that the government do not assign any cost to virgin natural resource use.\par
-%
-The following proposition shows how the government can obtain the first-best allocation:
+Using CES production as a case, proposition~\ref{prop:CES} highlights the importance of the elasticity of substitution in the determination of the rebound effect:
 %
 \begin{proposition}
-    The first-best allocation can be obtained by laying a uniform tax on virgin natural resource use in the final goods sector. The tax rate is increasing in $\eta$, and the tax rate is zero in the special case $\eta=0$.
+    \label{prop:CES}
+    Assume that $f(L,R)$ is given by \eqref{eq:analytical:CES}. The effects on virgin material use from an improvement in the utilization of recyclable scrap (increase in $\phi$) or an improvement in the recovery of recyclable scrap from production waste (increase in $\kappa$) are given by
+    \begin{align*}
+        \frac{\text{d}}{\text{d} \phi}\left(R^V\right) &\gtreqless 0
+        \quad \text{for} \quad s_L \lesseqgtr \sigma\left(1 - \mu\right)
+        \quad \text{and} \\
+        \frac{\text{d}}{\text{d} \kappa}\left(R^V\right) &\gtreqless 0
+        \quad \text{for} \quad s_L \lesseqgtr \sigma\left(1 - \frac{\mu}{\kappa\phi}\right),
+    \end{align*}
+    where $s_L \equiv w\bar{L}/f(\bar{L},R) \in (0,1)$ is the labor share in final goods production, with $s_L = \alpha$ in the Cobb-Douglas case ($\sigma = 1$), and $\mu$ is defined in proposition~\ref{prop:rebound}. Hence, in the absence of sorting and recycling costs ($\xi = \zeta = 0$), both improvements will always increase virgin material use if $\sigma > 1$ (gross substitutes) or if $\sigma = 1$ (Cobb-Douglas case). The effect is ambiguous if $\sigma < 1$ (gross complements), where the direction depends on $A$, $\alpha$, $\phi$, $\kappa$, $\sigma$, $\bar{L}$, and the extraction cost function $\chi(\cdot)$. With costly sorting or recycling ($\xi + \zeta > 0$), the effect is ambiguous also if $\sigma \geq 1$, and the direction additionally depends on $\xi + \zeta$.
 \end{proposition}
 %
-Intuitively, both externalities discussed above stem from virgin natural resource use. Hence, a tax on virgin natural resource use can ensure that final goods firms indirectly takes the social cost of virgin material use into account.\par
-%
-As stated in the following proposition, a tax on virgin natural resource use implies that fewer virgin natural resources are used, and that the relative price of recyclable waste increases.
+\begin{proof}
+    See appendix~\ref{s:appendix:proofCES}.
+\end{proof}
+
+\subsection{Sorting and recycling costs and virgin material demand}
+\label{s:analytical:costs}
+Finally, we consider how changes in the unit costs of sorting and recycling affect virgin material use. Such changes may, e.g., result from innovations that reduce the costs of sorting and recycling rather than improve the effectiveness of recycling. Consider the proposition:
 %
 \begin{proposition}
-    Imposing a uniform tax on virgin natural resource use in the final goods sector, $\tau>0$, reduces aggregate virgin natural resource use:
-    \begin{align}
-        \frac{\text{d}}{\text{d} \tau} R^V < 0.
-    \end{align}
-    In addition, the tax increases the relative price of recyclable waste:
-    \begin{align}
-        \frac{\text{d}}{\text{d} \tau} \left( \frac{p^W}{p^V}\right) > 0.
-    \end{align}
+    \label{prop:costs}
+    The effects on virgin material use from an increase in the unit cost of sorting (increase in $\zeta$) or an increase in the unit cost of recycling (increase in $\xi$) are given by
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \zeta} = \frac{\text{d} R^V}{\text{d} \xi}
+        = -\frac{(1-\kappa\phi)\kappa}
+        {(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)} < 0.
+    \end{align*}
 \end{proposition}
 %
-The intuition is straight forward: a higher tax implies that virgin natural resources become more expensive to use, reducing the demand for these resources. As recyclable waste is not taxed, the relative price of recyclable waste increases.
+\begin{proof}
+    See appendix~\ref{s:appendix:proofCosts}.
+\end{proof}
+\par
+%
+Proposition~\ref{prop:costs} shows that higher sorting or recycling costs unambiguously reduce virgin material use, and that lower costs unambiguously increase it. In contrast to improvements in $\phi$ and $\kappa$, a change in the sorting and recycling costs only gives rise to a scale effect. Higher costs increase the overall cost of the material input, $(1-\kappa\phi)p^V + \kappa(\xi + \zeta)$, reducing material demand. As the composition of the material input is determined by the technological parameters, $R^V = (1-\kappa\phi)R$, there is no substitution effect, and virgin material use declines proportionally with the material input. As only the sum $\xi + \zeta$ matters for the allocation, the two cost components have identical effects.
+
+%---------------------------------------------------------------
+%-------- ONLINE APPENDIX --------------------------------------
+%---------------------------------------------------------------
+\clearpage
+\section*{Online appendix}
+\appendix
+\setcounter{equation}{0}
+\renewcommand{\theequation}{A.\arabic{equation}}
+%
+\section{Proofs of propositions~\ref{prop:rebound}, \ref{prop:CES}, and~\ref{prop:costs}}
+\label{s:appendix:proofs}
+%
+\subsection{Proof of proposition~\ref{prop:rebound} and additional intuition}
+\label{s:appendix:proofRebound}
+We first provide a proof of proposition~\ref{prop:rebound} and then elaborate on the intuition behind the proposition.\par
+%
+\begin{subequations}\label{eq:appendix:rebound}
+\begin{proof}
+    From \eqref{eq:analytical:finalGoods:foc}, \eqref{eq:analytical:materialGoods:foc}, \eqref{eq:analytical:extraction:foc}, and \eqref{eq:analytical:clearing:labor} it follows that
+    %
+    \begin{align}\label{eq:appendix:rebound:foc}
+        f'_R(\bar{L},R) = (1-\kappa\phi)\Gamma(R^V) + \kappa(\xi + \zeta).
+    \end{align}
+    %
+    From the final goods firm's problem we know that: $R^R = \kappa R$. Substituting this expression and \eqref{eq:analytical:clearing:material} into \eqref{eq:analytical:materialGoods:supply}:
+    %
+    \begin{align}\label{eq:appendix:rebound:virgin}
+        R = R^V + \kappa\phi R \quad \Leftrightarrow \quad R^V = (1-\kappa\phi)R.
+    \end{align}
+    %
+    Differentiating \eqref{eq:appendix:rebound:foc} with respect to $\phi$:
+    %
+    \begin{align}\label{eq:appendix:rebound:dfoc}
+        f''_{RR}(\bar{L},R)\frac{\text{d} R}{\text{d} \phi}
+        = -\kappa\Gamma(R^V) + (1-\kappa\phi)\Gamma'(R^V)\frac{\text{d} R^V}{\text{d} \phi}.
+    \end{align}
+    %
+    Differentiating \eqref{eq:appendix:rebound:virgin} with respect to $\phi$:
+    %
+    \begin{align}\label{eq:appendix:rebound:dRV}
+        \frac{\text{d} R^V}{\text{d} \phi} = (1-\kappa\phi)\frac{\text{d} R}{\text{d} \phi} - \kappa R.
+    \end{align}
+    %
+    Substituting \eqref{eq:appendix:rebound:dRV} into \eqref{eq:appendix:rebound:dfoc} and rearranging:
+    %
+    \begin{align}\label{eq:appendix:rebound:dR}
+        \frac{\text{d} R}{\text{d} \phi}
+        = \kappa\,\frac{\Gamma(R^V) + (1-\kappa\phi)\Gamma'(R^V)R}
+        {(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)} > 0.
+    \end{align}
+    %
+    Substituting \eqref{eq:appendix:rebound:dR} into \eqref{eq:appendix:rebound:dRV}:
+    %
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \phi}
+        = \kappa\,\frac{(1-\kappa\phi)\Gamma(R^V) + f''_{RR}(\bar{L},R)R}
+        {(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)}.
+    \end{align*}
+    %
+    Substituting in \eqref{eq:appendix:rebound:foc}:
+    %
+    \begin{align}\label{eq:appendix:rebound:dRVphi}
+        \frac{\text{d} R^V}{\text{d} \phi}
+        = \kappa\,\frac{f'_R(\bar{L},R) + f''_{RR}(\bar{L},R)R - \kappa(\xi + \zeta)}
+        {(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)}.
+    \end{align}
+    %
+    The denominator is positive, as $\Gamma'(\cdot) \geq 0$ and $f''_{RR}(\cdot) < 0$. It follows that
+    %
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \phi} \gtreqless 0
+        \;\; \Leftrightarrow \;\;
+        f'_R(\bar{L},R) - \kappa(\xi + \zeta) \gtreqless -f''_{RR}(\bar{L},R)R
+        \;\; \Leftrightarrow \;\;
+        1 - \underbrace{\frac{\kappa(\xi + \zeta)}{f'_R(\bar{L},R)}}_{\equiv\mu}
+        \gtreqless \underbrace{-\frac{f''_{RR}(\bar{L},R)}{f'_R(\bar{L},R)}R}_{\equiv\varepsilon}.
+    \end{align*}
+    %
+    This is the first half of proposition~\ref{prop:rebound}.\par
+    %
+    Using a similar procedure, one can show that
+    %
+    \begin{align}
+        \frac{\text{d} R}{\text{d} \kappa}
+        &= \frac{\phi\Gamma(R^V) - \xi - \zeta + (1-\kappa\phi)\Gamma'(R^V)\phi R}
+        {(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)} > 0,
+        \label{eq:appendix:rebound:dRkappa}\\
+        \frac{\text{d} R^V}{\text{d} \kappa}
+        &= \frac{\phi f'_R(\bar{L},R) + \phi f''_{RR}(\bar{L},R)R - (\xi + \zeta)}
+        {(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)},
+        \label{eq:appendix:rebound:dRVkappa}
+    \end{align}
+    %
+    where the sign of \eqref{eq:appendix:rebound:dRkappa} follows from $\phi\Gamma(R^V) - \xi - \zeta = p^R - \zeta > 0$. It follows that
+    %
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \kappa} \gtreqless 0
+        \;\; \Leftrightarrow \;\;
+        \phi f'_R(\bar{L},R) - (\xi + \zeta) \gtreqless -\phi f''_{RR}(\bar{L},R)R
+        \;\; \Leftrightarrow \;\;
+        1 - \frac{\mu}{\kappa\phi}
+        \gtreqless \underbrace{-\frac{f''_{RR}(\bar{L},R)}{f'_R(\bar{L},R)}R}_{\equiv\varepsilon}.
+    \end{align*}
+    %
+    Finally, $\mu \geq 0$ as $\xi + \zeta \geq 0$, and $\mu < \kappa\phi$ as $\xi + \zeta < \phi p^V$.
+\end{proof}
+\par
+%
+Two further results follow from the proof. First, the overall cost of the material input for final goods firms, $(1-\kappa\phi)p^V + \kappa(\xi+\zeta)$, declines when $\phi$ increases. By \eqref{eq:appendix:rebound:foc}, this cost equals $f'_R(\bar{L},R)$, which declines as $f''_{RR}(\cdot) < 0$ and $\text{d} R/\text{d} \phi > 0$ by \eqref{eq:appendix:rebound:dR}. The same holds for an increase in $\kappa$, cf.\ \eqref{eq:appendix:rebound:dRkappa}.\par
+%
+Second, \eqref{eq:appendix:rebound:dRVphi} and \eqref{eq:appendix:rebound:dRVkappa} can be expressed in terms of elasticities. Let $\psi$ denote the elasticity of the marginal extraction cost in \eqref{eq:analytical:extraction:foc}, i.e., the inverse of the price elasticity of virgin material supply:
+%
+\begin{align*}
+    \psi \equiv \frac{\Gamma'(R^V)}{\Gamma(R^V)}R^V \geq 0.
+\end{align*}
+%
+Using \eqref{eq:appendix:rebound:foc} and \eqref{eq:appendix:rebound:virgin}, we have
+%
+\begin{align*}
+    (1-\kappa\phi)^2\Gamma'(R^V) = (1-\mu)\psi\,\frac{f'_R(\bar{L},R)}{R}
+    \quad \text{and} \quad
+    -f''_{RR}(\bar{L},R) = \varepsilon\,\frac{f'_R(\bar{L},R)}{R}.
+\end{align*}
+%
+Hence,
+%
+\begin{align}\label{eq:appendix:rebound:closedForm}
+    \frac{\text{d} R^V}{\text{d} \phi}
+    = \kappa R\,\frac{1-\varepsilon-\mu}{\varepsilon+(1-\mu)\psi}
+    \quad \text{and} \quad
+    \frac{\text{d} R^V}{\text{d} \kappa}
+    = \phi R\,\frac{1-\varepsilon-\frac{\mu}{\kappa\phi}}{\varepsilon+(1-\mu)\psi}.
+\end{align}
+%
+Holding the equilibrium allocation fixed, the absolute value of both expressions is decreasing in $\psi$, as $\mu < 1$. In the special case of a constant unit extraction cost ($\psi = 0$), \eqref{eq:appendix:rebound:closedForm} reduces to
+%
+\begin{align*}
+    \frac{\text{d} R^V}{\text{d} \phi}
+    = -\kappa\frac{f'_R(\bar{L},R) - \kappa(\xi + \zeta)}{f''_{RR}(\bar{L},R)} - \kappa R
+    \quad \text{and} \quad
+    \frac{\text{d} R^V}{\text{d} \kappa}
+    = -\frac{\phi f'_R(\bar{L},R) - \xi - \zeta}{f''_{RR}(\bar{L},R)} - \phi R.
+\end{align*}
+\par
+%
+To go deeper into the intuition behind these results, we focus on the case where $\phi$ increases marginally. We note that the economy is efficient in the sense that it maximizes the consumption of the representative household, $C = f(\bar{L},R) - \chi(R^V)R^V - (\xi + \zeta)R^R$, subject to $R^V = (1-\phi\kappa)R$ and $R^R = \kappa R$. This implies that the economy balances the marginal benefit of the material input, $f'_R(\bar{L},R)$, with the marginal cost, $\Gamma(R^V)(1-\phi\kappa) + \kappa(\xi + \zeta)$. This is reflected by \eqref{eq:appendix:rebound:foc}. The marginal cost of the material input is $\Gamma(R^V)(1-\phi\kappa) + \kappa(\xi + \zeta)$, as it takes only $(1-\phi\kappa)$ units of virgin materials to increase the economy-wide material input by one unit due to recycling, where each unit of virgin materials comes at the marginal extraction cost $\Gamma(R^V)$, while the $\kappa$ units of recyclable scrap generated must be sorted and processed at the cost $\xi + \zeta$ per unit. Holding the virgin material input constant, the relative increase in the material input following a marginal increase in $\phi$ is $\kappa/(1-\phi\kappa)$. This is clear from the two equations $R^R = \kappa R$ and $R = R^V + \phi R^R$ which imply that $R^V = (1-\phi\kappa)R$. As the marginal extraction cost $\Gamma(R^V)$ is also constant when holding the virgin material input constant, the marginal cost declines by $\kappa\Gamma(R^V)$, i.e., by the relative amount $(1-\mu)\kappa/(1-\phi\kappa)$. The sorting and recycling costs $\kappa(\xi + \zeta)$ are unaffected, which is why the relative decline in the marginal cost is smaller than the relative increase in the material input when $\xi + \zeta > 0$. When the elasticity of the marginal product of the material input equals the threshold ($\varepsilon = 1 - \mu$), the relative decline in the marginal benefit, $f'_R(\bar{L},R)$, is exactly $(1-\mu)\kappa/(1-\phi\kappa)$. Hence, the marginal cost and the marginal benefit decline by the same factor without changing the virgin material input. The optimal consumption level is thereby obtained without changing the virgin input. If the elasticity is below the threshold ($\varepsilon < 1 - \mu$), the marginal benefit declines by a lower factor than the marginal cost, holding the virgin input constant. Hence, the virgin input increases to balance the marginal cost and the marginal benefit. This lowers the marginal product of the material input and thereby the marginal benefit of the material input, and it raises the marginal extraction cost and thereby the marginal cost of the material input. The more steeply the marginal extraction cost increases (the higher $\psi$), the smaller an increase in the virgin input is needed to restore the balance. This is why increasing extraction costs dampen, but never reverse, the effect on virgin material use.\par
+%
+The intuition for an increase in $\kappa$ is analogous. Holding the virgin material input constant, the relative increase in the material input is $\phi/(1-\phi\kappa)$, while the marginal cost of the material input only declines by the net value of the additionally recovered scrap, $p^R - \zeta = \phi\Gamma(R^V) - \xi - \zeta$, as the additional scrap must be sorted and processed at the cost $\xi + \zeta$. This yields the lower threshold $1 - \mu/(\kappa\phi)$.
+\end{subequations}
+
+\subsection{Proof of proposition~\ref{prop:CES}}
+\label{s:appendix:proofCES}
+\begin{subequations}\label{eq:appendix:CES}
+\begin{proof}
+    We reformulate \eqref{eq:analytical:CES} as
+    %
+    \begin{align}\label{eq:appendix:CES:reformulation}
+        f(L,R) = AS^{\frac{1}{\rho}}, \qquad \rho \equiv \frac{\sigma-1}{\sigma},
+        \qquad S \equiv \alpha L^\rho + (1-\alpha)R^\rho.
+    \end{align}
+    %
+    The first- and second-order partial derivatives of $f(L,R)$ with respect to $R$ are given by
+    %
+    \begin{align}
+        f'_R(L,R) &= A(1-\alpha)R^{\rho-1}S^{\frac{1-\rho}{\rho}} \label{eq:appendix:CES:fR}\\
+        f''_{RR}(L,R) &= A(1-\alpha)(\rho-1)R^{\rho-2}S^{\frac{1-\rho}{\rho}}
+        + A(1-\alpha)^2(1-\rho)R^{2\rho-2}S^{\frac{1-2\rho}{\rho}} \notag\\
+        &= A(1-\alpha)(\rho-1)R^{\rho-2}S^{\frac{1-2\rho}{\rho}}
+        \left[S - (1-\alpha)R^\rho\right] \notag\\
+        &= A(1-\alpha)(\rho-1)R^{\rho-2}S^{\frac{1-2\rho}{\rho}}\alpha L^\rho.
+        \label{eq:appendix:CES:fRR}
+    \end{align}
+    %
+    We note that $\rho < 1$ (as $\sigma > 0$), implying that $f''_{RR} < 0$.\par
+    %
+    Using these two expressions, one can compute the elasticity of the marginal product of the material input:
+    %
+    \begin{align}\label{eq:appendix:CES:elasticity}
+        \varepsilon = \frac{s_L}{\sigma}, \qquad
+        s_L \equiv \frac{\alpha L^\rho}{\alpha L^\rho + (1-\alpha)R^\rho}.
+    \end{align}
+    %
+    The share variable $s_L$ is greater than zero and less than one. It equals the labor share in final goods production, as $f'_L(L,R)L/f(L,R) = \alpha L^\rho/S = s_L$ by \eqref{eq:appendix:CES:reformulation}, and $f'_L(\bar{L},R) = w$ by \eqref{eq:analytical:finalGoods:foc} and \eqref{eq:analytical:clearing:labor}. Substituting $\varepsilon = s_L/\sigma$ into proposition~\ref{prop:rebound}:
+    %
+    \begin{align*}
+        \frac{\text{d} R^V}{\text{d} \phi} \gtreqless 0
+        \quad &\Leftrightarrow \quad
+        \frac{s_L}{\sigma} \lesseqgtr 1 - \mu
+        \quad \Leftrightarrow \quad
+        s_L \lesseqgtr \sigma\left(1 - \mu\right), \\
+        \frac{\text{d} R^V}{\text{d} \kappa} \gtreqless 0
+        \quad &\Leftrightarrow \quad
+        \frac{s_L}{\sigma} \lesseqgtr 1 - \frac{\mu}{\kappa\phi}
+        \quad \Leftrightarrow \quad
+        s_L \lesseqgtr \sigma\left(1 - \frac{\mu}{\kappa\phi}\right),
+    \end{align*}
+    %
+    which is the first part of proposition~\ref{prop:CES}.\par
+    %
+    In the absence of sorting and recycling costs ($\xi = \zeta = 0$), we have $\mu = 0$, such that virgin material use increases when $\phi$ or $\kappa$ increase if and only if $s_L < \sigma$. As $s_L < 1$, this always holds if $\sigma > 1$.\par
+    %
+    In the limiting case where $\sigma \to 1$, the production function takes the Cobb-Douglas form:
+    %
+    \begin{align*}
+        f(L,R) = AL^\alpha R^{1-\alpha}.
+    \end{align*}
+    %
+    The labor share and the elasticity of the marginal product of the material input then both become equal to $\alpha$ which is less than one. Hence, in the absence of sorting and recycling costs, virgin material use increases when $\phi$ or $\kappa$ increase.\par
+    %
+    When $\sigma < 1$, the effect becomes ambiguous, also in the absence of sorting and recycling costs. This is clear since $\varepsilon = s_L/\sigma$, where both $s_L$ and $\sigma$ are less than one. To go a step further, we know that in equilibrium
+    %
+    \begin{align}\label{eq:appendix:CES:foc}
+        f'_R(\bar{L},R) = (1-\phi\kappa)p^V + \kappa(\xi + \zeta),
+        \qquad p^V = \Gamma(R^V).
+    \end{align}
+    %
+    One can show that in the CES case
+    %
+    \begin{align}\label{eq:appendix:CES:laborShare}
+        s_L = 1 - (1-\alpha)\left(\frac{A(1-\alpha)}{(1-\phi\kappa)p^V + \kappa(\xi + \zeta)}\right)^{\frac{\rho}{1-\rho}}.
+    \end{align}
+    %
+    Accordingly,
+    %
+    \begin{align}\label{eq:appendix:CES:elasticityClosedForm}
+        \varepsilon = \frac{1 - (1-\alpha)\left(\frac{A(1-\alpha)}{(1-\phi\kappa)p^V + \kappa(\xi + \zeta)}\right)^{\frac{\rho}{1-\rho}}}{\sigma},
+    \end{align}
+    %
+    where $p^V = \Gamma(R^V)$ is determined jointly with $R$ in equilibrium through \eqref{eq:appendix:rebound:foc} and \eqref{eq:appendix:rebound:virgin}. This expression can be both higher and lower than one. We see from proposition~\ref{prop:rebound} that virgin material use may increase or decrease depending on the parameter values and the extraction cost function when $\phi$ or $\kappa$ increase.\par
+    %
+    With costly sorting or recycling ($\xi + \zeta > 0$), the thresholds in proposition~\ref{prop:rebound} are below one. The threshold for improved recycling, $1-\mu$, lies between $1-\kappa\phi$ and one, and the threshold for improved sorting, $1-\mu/(\kappa\phi)$, lies between zero and one. As $\varepsilon = s_L/\sigma$ is positive, it can be above or below these thresholds, also if $\sigma \geq 1$. For instance, in the Cobb-Douglas case, virgin material use increases following an improvement in recycling if and only if $\alpha < 1-\mu$, and following an improvement in sorting if and only if $\alpha < 1-\mu/(\kappa\phi)$.
+\end{proof}
+\end{subequations}
+
+\subsection{Proof of proposition~\ref{prop:costs}}
+\label{s:appendix:proofCosts}
+\begin{subequations}\label{eq:appendix:costs}
+\begin{proof}
+    Differentiating \eqref{eq:appendix:rebound:foc} with respect to $\xi$:
+    %
+    \begin{align}\label{eq:appendix:costs:dfoc}
+        f''_{RR}(\bar{L},R)\frac{\text{d} R}{\text{d} \xi}
+        = (1-\kappa\phi)\Gamma'(R^V)\frac{\text{d} R^V}{\text{d} \xi} + \kappa.
+    \end{align}
+    %
+    Differentiating \eqref{eq:appendix:rebound:virgin} with respect to $\xi$, noting that $\kappa$ and $\phi$ are unchanged:
+    %
+    \begin{align}\label{eq:appendix:costs:dRV}
+        \frac{\text{d} R^V}{\text{d} \xi} = (1-\kappa\phi)\frac{\text{d} R}{\text{d} \xi}.
+    \end{align}
+    %
+    Substituting \eqref{eq:appendix:costs:dRV} into \eqref{eq:appendix:costs:dfoc} and rearranging:
+    %
+    \begin{align}\label{eq:appendix:costs:dR}
+        \frac{\text{d} R}{\text{d} \xi}
+        = -\frac{\kappa}{(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)} < 0,
+    \end{align}
+    %
+    as $\Gamma'(\cdot) \geq 0$ and $f''_{RR}(\cdot) < 0$. Substituting \eqref{eq:appendix:costs:dR} into \eqref{eq:appendix:costs:dRV}:
+    %
+    \begin{align}\label{eq:appendix:costs:dRVxi}
+        \frac{\text{d} R^V}{\text{d} \xi}
+        = -\frac{(1-\kappa\phi)\kappa}
+        {(1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)} < 0.
+    \end{align}
+    %
+    As $\xi$ and $\zeta$ only enter \eqref{eq:appendix:rebound:foc} through the sum $\xi + \zeta$, the derivative with respect to $\zeta$ is identical.
+\end{proof}
+\par
+%
+To express \eqref{eq:appendix:costs:dRVxi} in terms of elasticities, we use from appendix~\ref{s:appendix:proofRebound} that
+%
+\begin{align*}
+    (1-\kappa\phi)^2\Gamma'(R^V) - f''_{RR}(\bar{L},R)
+    = \left[\varepsilon + (1-\mu)\psi\right]\frac{f'_R(\bar{L},R)}{R}.
+\end{align*}
+%
+Together with $R^V = (1-\kappa\phi)R$, this gives
+%
+\begin{align*}
+    \frac{\text{d} R^V}{\text{d} \xi} = \frac{\text{d} R^V}{\text{d} \zeta}
+    = -\frac{\kappa R^V}{f'_R(\bar{L},R)\left[\varepsilon + (1-\mu)\psi\right]}.
+\end{align*}
+%
+Multiplying by $\xi/R^V$ and $\zeta/R^V$, respectively, yields the elasticities
+%
+\begin{align}\label{eq:appendix:costs:elasticities}
+    \frac{\text{d} R^V}{\text{d} \xi}\frac{\xi}{R^V}
+    = -\frac{\mu^\xi}{\varepsilon + (1-\mu)\psi}
+    \quad \text{and} \quad
+    \frac{\text{d} R^V}{\text{d} \zeta}\frac{\zeta}{R^V}
+    = -\frac{\mu^\zeta}{\varepsilon + (1-\mu)\psi},
+\end{align}
+%
+where $\mu^\xi \equiv \kappa\xi/f'_R(\bar{L},R)$ and $\mu^\zeta \equiv \kappa\zeta/f'_R(\bar{L},R)$ are the shares of recycling and sorting costs, respectively, in the marginal cost of the material input, such that $\mu^\xi + \mu^\zeta = \mu$.
 \end{subequations}
 
 \end{document}

@@ -198,3 +198,10 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
   - Decide how to frame the export of scrap (intro l. 25, conclusion, the rebound benchmark): at break-even 96% of the extra recycled metal is exported, so the rate is one rather than zero.
   - `push paper` to bring the separate Overleaf project in line (three files behind).
   - Still open: R2-5d (GreenREFORM), sources for the elasticity values, the resource-security tone in intro l. 3 and l. 39, "cost-effective" back in the abstract (R1-M4a), section 4 not yet reviewed for length (option: move calibration there).
+
+## 2026-12-07 — Draft read ahead of the new experiment design
+- Read the draft (local copy equals the shared Overleaf project; the separate project is 13 files behind) and the code behind experiments 1, 2 and 6. Nothing under `writing/` or `py/` was changed.
+- Proposed by Rasmus: internal-recycling experiment per material (metal, plastic, paper) instead of experiment 1; costly improvement for metal only; cost booked as a deduction from the firm's own result instead of purchases of waste services; mandate with an endogenous subsidy and a target equation, starting at 31%.
+- Found in `py/WasteFiles/gamsWaste.py`, `E_pW` of `wasteGen_ExoIntRC`: the recovered scrap is valued at `p[t,n]`, the price of the waste-generating input, where `p[t,nn]`, the recycled material price, is meant. In the 2030 baseline of `vMain2019CGE` this overstates the private gain per tonne recovered by 8% in metal products, 40% in `other`, 10% in `pub`. Not fixed yet; a fix needs a recalibration.
+- Also noted: `pWext` is 15-65 DKK/kg for metal in several sectors and 119 DKK/kg for plastic in metal products, against a recycled metal price of 2.9 DKK/kg. `report.getRealGDP` sums `p*qS` over sectors (gross output). Adjustment costs enter `divd` only, not goods-market clearing.
+- Next: decisions on the points above; then fix `E_pW`, recalibrate, and rerun.
