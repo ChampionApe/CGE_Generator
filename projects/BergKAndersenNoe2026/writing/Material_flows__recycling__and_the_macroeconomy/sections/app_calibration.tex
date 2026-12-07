@@ -20,6 +20,38 @@ Otherwise, we leave $\mu_{i,n,m}^{WG}$ at $1$ and let excess waste generation be
 \label{a:calibration:SWM}
 We can directly observe the material flows of primary waste imports $W_{m}^{im}$ and the share of domestic primary waste that is not exported $\epsilon_{i,m}^D$, giving us the primary waste mass of material group $m$ that is treated domestically $W_m^T$ from \eqref{eq:WTD:total}. Similarly, we observe the share of primary waste materials that is deposited as landfill $(D_m)$, used for waste incineration $(E_m)$, and recycled $(R_m)$. We currently assume that landfill is the technical lower bound $(\underline{D}_m = D_m)$ and fix this share throughout the analysis.
 
+\paragraph{The cost of collection and treatment per tonne.}
+The cost of having waste collected and treated is not observed by sector and material group. For households, we use the unit costs for household waste in Copenhagen \citep{KK2024}, which report the cost of collection and the cost of treatment net of sales revenue per tonne for each waste fraction. Collection is the larger component, and treatment has a negative net cost for metal and paper because the sorted material is sold. We use the sum of the two components, since both follow the waste mass.
+
+Household unit costs overstate what firms pay, since firms deliver larger and more homogeneous loads. For firms, we use the key figures of the Danish Environmental Protection Agency for the cost of collection and treatment of commercial packaging waste \citep{MST2025} relative to the household unit costs. This gives 12\% of the household unit cost for metal, 21\% for paper, and 50\% for plastic. The key figures do not cover rubber and textile. For rubber, we use the cost of the collection scheme for tyres (18\%), and for textile the key figure for residual waste (8\%). \Tref{t:calibration:rates} collects the numbers.
+
+\begin{table}[ht]
+  \centering
+  \caption{Cost of collection and treatment per kg of waste (DKK)}
+  \label{t:calibration:rates}
+  \begin{tabular}{lccccc}
+    \toprule
+     & Metal & Paper & Plastic & Rubber & Textile \\
+    \midrule
+    Households: collection & 8.22 & 5.09 & 5.46 & 5.46 & 17.04 \\
+    Households: treatment net of sales & $-1.41$ & $-0.58$ & 2.51 & 2.51 & 2.75 \\
+    Households: sum & 6.81 & 4.49 & 7.97 & 7.97 & 19.78 \\
+    Firms, share of household sum & 0.12 & 0.21 & 0.50 & 0.18 & 0.08 \\
+    \midrule
+    Model: mean payment per kg, $p_{W,m}^D$ & 1.42 & 2.14 & 6.20 & 2.51 & 16.93 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{0.9\textwidth}{\footnotesize Note: Household unit costs are from \citet{KK2024}, 2023 prices. Paper is the average of paper and cardboard. Rubber is not reported and is assigned the unit costs of plastic. The mean payment is weighted by the waste mass of households and firms that is treated at home.}
+\end{table}
+
+The service intensities $\phi_{i,m}^D$ of \aref{a:model:wasteCost} are the cost per tonne of the sector relative to the mean payment $p_{W,m}^D$. For metal, this gives 4.8 for households and 0.58 for firms. In construction, the cost that follows from the firm shares exceeds what the sector pays to domestic solid waste management firms in the input-output data, and we scale its intensities down by 26\% to match the payments. For waste that is treated abroad, we set $p_{W,m}^F = p_{W,m}^D$ in the baseline year and choose $\phi_{i,m}^F$ so that the cost of each sector equals its payments for foreign waste management services in the input-output data. These payments are small, 0.28 DKK per kg on average, and the intensities are correspondingly low in most sectors. A low cost is consistent with exported waste being largely sorted material that has a value to the receiver.
+
+With these intensities, tracked waste accounts for 2.1 billion DKK of the 25.1 billion DKK that domestic sectors, households, and exports pay to domestic solid waste management firms in 2019, of which households pay 1.5 billion DKK. This is in line with the coverage of the model: the material groups that we track amount to 2.2 million tonnes of waste, of which 0.7 million tonnes are treated at home, against around 12 million tonnes of waste treated in Denmark. The remaining 22.9 billion DKK are the general waste management service of \aref{a:model:wasteCost}, which enters the production structure as other services.
+
+The split matters for the experiments because it determines what a firm saves by sending one tonne less to external treatment. If all payments to solid waste management firms were tied to the tracked waste mass, the average cost would be around 40 DKK per kg of tracked waste treated at home, which is several times the price of the materials themselves. With the split above, the marginal cost of external treatment of metal is between 0.1 and 2.7 DKK per kg depending on the sector.
+
 For the output side of the solid waste management firm, we can identify the value of waste incineration $p_{we}^D E_W^D$ from particularly detailed national accounts data that splits out waste incineration as a specific industry from the rest of the solid waste management sector, cf. \fnref{fn:data:SWM}.
 With a normalization of $p_{we}^D = 1$ in the baseline year, this gives a target for $E_W^D$ and thus $\gamma_m^{we}$ from equation \eqref{eq:WTD:Technology:WE}. 
 

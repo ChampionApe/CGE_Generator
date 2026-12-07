@@ -71,6 +71,20 @@ class DynamicNCES_emission_WG(mProduction.DynamicNCES_emission_multOut):
 
 class DynamicNCES_emission_ExoIntRC(DynamicNCES_emission_WG):
 	""" Waste generation and exogenous, internal recycling """
+	def __init__(self, tree, **kwargs):
+		super().__init__(tree, **kwargs)
+		DynamicNCES_emission_ExoIntRC.addProperties(self)
+
+	@staticmethod
+	def initProperties(self, **kwargs):
+		super().initProperties(self, **kwargs)
+		DynamicNCES_emission_ExoIntRC.addProperties(self)
+
+	@staticmethod
+	def addProperties(self):
+		""" Cost of raising internal recycling efficiency booked as a deduction from the firm's own result (zero by default) """
+		self._addCosts += f"""-sum(m$(dWS_int[s,m]), {gamsWaste._dRCy}*qWS[t,s,m])"""
+
 	@property
 	def wasteGen(self):
 		return gamsWaste.wasteGen_ExoIntRC(f'{self.name}_WS', self.name)+gamsWaste.wasteGenCalib_ExoIntRC(f'{self.name}_WSCal', self.name)
@@ -83,6 +97,7 @@ class DynamicNCES_emission_ExoIntRC(DynamicNCES_emission_WG):
 		# Costly internal recycling (Sept 2026): baseline efficiency and cost of raising it (0 = costless, the default)
 		self.db.aom(self.get('intRcEff').copy(), name = 'intRcEff0', type = 'par', priority = 'first')
 		self.db.aom(pd.Series(0.0, index = adj.rc_pd(self.get('dWS_int'), self.get('sm'))), name = 'intRcCost', type = 'par', priority = 'first')
+		self.db.aom(pd.Series(0.0, index = self.get('intRcEff').index), name = 'intRcCostY', type = 'par', priority = 'first')
 
 	@property
 	def group_alwaysExo(self):

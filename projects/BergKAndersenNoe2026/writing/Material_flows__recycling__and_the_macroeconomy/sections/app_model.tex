@@ -32,22 +32,25 @@ The dashed lines of \fref{fig:CGE:nestY} indicate that capital, in the form of d
 
 \subsection{The cost of external waste management}
 \label{a:model:wasteCost}
-A share of the waste for external treatment is treated domestically, $\epsilon_m^D\in[0,1]$, while the rest is exported to foreign solid waste management firms. Solid waste management firms treat waste differently for each material group, but do not distinguish between the sectors that generate the waste. However, the monetary input-output data does not ensure that the solid waste management firm charges identical prices per kilotonne of waste across sectors.
+A share of the waste for external treatment is treated domestically, $\epsilon_m^D\in[0,1]$, while the rest is exported to foreign solid waste management firms. Solid waste management firms sell a service for each material group that covers both collection and treatment, at the prices $p_{W,m}^D$ at home and $p_{W,m}^F$ abroad.
 
-To square this, we assume that firms demand waste treatment services for primary waste $W_m$ for each material group $m$ and an additional sector-specific waste management service from solid waste management firms. This sector-specific service can, for instance, reflect heterogeneous transportation costs due to proximity and waste volumes. The required sector-specific domestic and foreign waste management services are given by
+The service required per kilotonne of waste differs across sectors. Households deliver small quantities from many addresses, whereas a manufacturing firm delivers large and homogeneous loads, so collecting and treating one kilotonne of a given material costs less from the firm. We therefore let sector $i$ require $\phi_{i,m}^D$ units of the domestic service and $\phi_{i,m}^F$ units of the foreign service per kilotonne of waste:
 \begin{align}
-    Y_W^D = \mu_W^D\sum_m \epsilon_m^D W_m \quad \text{and} \quad Y_W^F = \mu_W^F\sum_m (1-\epsilon_m^D) W_m,
+    q_{i,W,m}^D = \phi_{i,m}^D\,\epsilon_m^D W_{i,m} \quad \text{and} \quad q_{i,W,m}^F = \phi_{i,m}^F\,(1-\epsilon_m^D) W_{i,m}.
 \end{align}
-where $\mu_W^D$ and $\mu_W^F$ are calibration parameters included to identify the heterogeneity in costs across sectors.
+The service intensities $\phi_{i,m}^D$ and $\phi_{i,m}^F$ are fixed parameters. We normalize $\phi_{i,m}^D$ to have a mass-weighted mean of one in the baseline year, so that $p_{W,m}^D$ is the average payment per kilotonne treated at home.
 
-For a production firm, the total cost of external waste management $C_W$ consists of sector-specific waste management service charges plus domestic and foreign material-specific treatment fees:
+The total cost of external waste management that depends on the waste mass of the sector is then
 \begin{align*}
-    C_W =& p_W^D Y_W^D + p_W^F Y_W^F + \sum_m\left(p_{W,m}^D \epsilon_m^D W_m + p_{W,m}^F (1-\epsilon_m^D)W_m\right),
+    C_{i,W} =& \sum_m\left(p_{W,m}^D \phi_{i,m}^D\epsilon_m^D + p_{W,m}^F \phi_{i,m}^F(1-\epsilon_m^D)\right)W_{i,m},
 \end{align*}
-where $p_{W,m}^D$ and $p_{W,m}^F$ are material-specific treatment fees for domestic and foreign solid waste management firms. The marginal cost of external waste management of one kilotonne of waste mass of material group $m$, which enters \eqref{eq:WGD:pWn}, is then given by
+and the marginal cost of external waste management of one kilotonne of waste mass of material group $m$, which enters \eqref{eq:WGD:pWn}, is
 \begin{align*}
-    p_m^{W,ext} = \epsilon_m^D\left(\mu_W^Dp_W^D+p_{W,m}^D\right)+(1-\epsilon_m^D)\left(\mu_W^Fp_W^F+p_{W,m}^F\right).
+    p_{i,m}^{W,ext} = \epsilon_m^D\phi_{i,m}^Dp_{W,m}^D+(1-\epsilon_m^D)\phi_{i,m}^Fp_{W,m}^F.
 \end{align*}
+The share $\epsilon_m^D$ is fixed, so sectors do not choose between domestic and foreign treatment.
+
+The payments from each sector to solid waste management firms in the monetary input-output data exceed $C_{i,W}$ by a wide margin, because the material groups that we track are a small part of all waste. The remaining payments are a general waste management service that enters the production structure as any other service input, cf. \fref{fig:CGE:nestZYM}. It follows the activity of the sector, does not depend on the tracked waste mass, and does not enter $p_{i,m}^{W,ext}$: a firm that generates one kilotonne less of tracked waste saves $p_{i,m}^{W,ext}$ and nothing else. \Aref{a:calibration:SWM} describes the data behind the service intensities and the size of the two parts.
 
 \subsection{Solid waste management firms}
 \label{a:model:SWM}
