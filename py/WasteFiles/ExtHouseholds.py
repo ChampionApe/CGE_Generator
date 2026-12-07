@@ -49,8 +49,12 @@ class StaticGHH_WG(mHousehold.StaticGHH):
 	def textBlocks(self):
 		return super().textBlocks | {'wasteGeneration': self.wasteGen}
 	@property
+	def tiedGen(self):
+		""" General waste service tied to generated waste when the set dWTyGen is in the database (data step, tiedWaste = 'generated'). """
+		return 'dWTyGen' in self.db.symbols and len(self.db('dWTyGen')) > 0
+	@property
 	def wasteGen(self):
-		return gamsWaste.wasteGen(f'{self.name}_WS', self.name)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
+		return gamsWaste.wasteGen(f'{self.name}_WS', self.name, tiedGen = self.tiedGen)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
 
 	@property
 	def group_alwaysExo(self):
@@ -113,8 +117,12 @@ class RamseyGHH_WG(mHousehold.RamseyGHH):
 	def textBlocks(self):
 		return super().textBlocks | {'wasteGeneration': self.wasteGen}
 	@property
+	def tiedGen(self):
+		""" General waste service tied to generated waste when the set dWTyGen is in the database (data step, tiedWaste = 'generated'). """
+		return 'dWTyGen' in self.db.symbols and len(self.db('dWTyGen')) > 0
+	@property
 	def wasteGen(self):
-		return gamsWaste.wasteGen(f'{self.name}_WS', self.name)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
+		return gamsWaste.wasteGen(f'{self.name}_WS', self.name, tiedGen = self.tiedGen)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
 
 	@property
 	def group_alwaysExo(self):

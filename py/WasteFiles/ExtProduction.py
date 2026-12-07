@@ -47,8 +47,12 @@ class DynamicNCES_emission_WG(mProduction.DynamicNCES_emission_multOut):
 	def textBlocks(self):
 		return super().textBlocks | {'wasteGeneration': self.wasteGen}
 	@property
+	def tiedGen(self):
+		""" General waste service tied to generated waste when the set dWTyGen is in the database (data step, tiedWaste = 'generated'). """
+		return 'dWTyGen' in self.db.symbols and len(self.db('dWTyGen')) > 0
+	@property
 	def wasteGen(self):
-		return gamsWaste.wasteGen(f'{self.name}_WS', self.name)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
+		return gamsWaste.wasteGen(f'{self.name}_WS', self.name, tiedGen = self.tiedGen)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
 
 	@property
 	def group_alwaysExo(self):
@@ -86,8 +90,12 @@ class DynamicNCES_emission_ExoIntRC(DynamicNCES_emission_WG):
 		self._addCosts += f"""-sum(m$(dWS_int[s,m]), {gamsWaste._dRCy}*qWS[t,s,m])"""
 
 	@property
+	def tiedGen(self):
+		""" General waste service tied to generated waste when the set dWTyGen is in the database (data step, tiedWaste = 'generated'). """
+		return 'dWTyGen' in self.db.symbols and len(self.db('dWTyGen')) > 0
+	@property
 	def wasteGen(self):
-		return gamsWaste.wasteGen_ExoIntRC(f'{self.name}_WS', self.name)+gamsWaste.wasteGenCalib_ExoIntRC(f'{self.name}_WSCal', self.name)
+		return gamsWaste.wasteGen_ExoIntRC(f'{self.name}_WS', self.name, tiedGen = self.tiedGen)+gamsWaste.wasteGenCalib_ExoIntRC(f'{self.name}_WSCal', self.name)
 
 	def initData(self):
 		""" Add initial values to database (only the ones data we do not have from an IO database though)"""

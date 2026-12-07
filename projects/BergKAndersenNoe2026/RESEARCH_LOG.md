@@ -265,3 +265,16 @@ C7 and C8 ownership (both Thor-shaped), R2-5c and the R2-7 wording sweep. Nothin
 **Next.** Rewrite results 5.1–5.3 and `app_shocks.tex`; update experiment labels in the LaTeX table headers
 (`robust_baseyear.py`, `5_Robust` tables); decide whether to drop the κ/ξ-split robustness table; rerun the σ/ψ sweeps
 for metal, add the export-elasticity sweep, the matched-intensity table and the welfare appendix; push to Overleaf.
+
+### 2026-12-07 (cont. 4): variants for the general waste service (written, not run)
+
+- Decision: three variants for the 22.9 bn DKK of payments to the waste industry beyond per-tonne fees. `vMain`
+  (ordinary service input) is the optimistic case and not the intended baseline; `vTiedGen` (Leontief per tonne of
+  tracked waste generated, before in-house recovery) is the candidate baseline; `vTiedExt` (per tonne sent to
+  external treatment) is the draft's form. A fourth, other materials in the nest, is designed only.
+- `notes/stage5/patch_tied.py` applied: switch `tiedWaste` in `1_Data`, flag `tiedGen` in the waste blocks, wrappers
+  `G*` and `X*`. Model text unchanged with the switch off. Nothing run.
+- Co-author pages: `notes/changes_2026-12-07/index.html` (long, published privately) and `changes_short.html`.
+
+**Next.** `notes/stage5/PLAN_general_waste_service.md`: calibrate and run the two tied variants, compare, choose the
+baseline, then the light form of the fourth variant.
