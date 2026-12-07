@@ -22,10 +22,10 @@ from paper_figures import load_shocks, RESULTS_FIGS
 
 T = 2030
 VERSIONS = {'main': ('vMain', 2019, 'Base year 2019 (main)'), 'alt': ('vRbstT', 2020, 'Base year 2020')}
-EXPS = {'IRRall': '1 Internal recycling', 'IRRmetal': '2a Internal recycling, metal', 'IRRplastic': '2b Internal recycling, plastic',
-		'RCEff': '3 Recycling efficiency', 'taxVirgin': '4 Virgin material tax', 'taxWasteGen': '5 Waste tax',
-		'RCmandate': '6 Recycling mandate', 'subsidyRecycledInputs': '7 Recycled input subsidy'}
-REBOUND = ['IRRall', 'IRRmetal', 'RCEff', 'RCmandate'] # 2b (IRRplastic) is reported in the text: its rate is two orders of magnitude larger
+EXPS = {'IRRmetal': '1a Recovered share, metal', 'IRRplastic': '1b Recovered share, plastic', 'IRRpaper': '1c Recovered share, paper',
+		'RCEff': '2 Recycling efficiency', 'taxVirgin': '3 Virgin material tax', 'taxWasteGen': '4 Waste tax',
+		'RCmandate': '5 Recycling mandate', 'subsidyRecycledInputs': '6 Recycled input subsidy'}
+REBOUND = ['IRRmetal', 'IRRpaper', 'RCEff'] # 1b (IRRplastic) is reported in the text: the expected effect is close to zero, so the rate is large
 SECTORS = {'man_met': 'Metal products', 'man_rub_pla': 'Rubber and plastic', 'man_tex': 'Textiles', 'man_oth': 'Other manufacturing'}
 OUTDIR_NOTES = os.path.join(PROJ, 'notes', 'stage4')
 
@@ -49,7 +49,7 @@ def baseYearStructure(dbname, t0):
 
 def metalResponse(sh):
 	""" Change in output and exports of the material-intensive sectors in experiment 1, 2030 (%). """
-	b, e = sh['Baseline']['db'], sh['IRRall']['db']
+	b, e = sh['Baseline']['db'], sh['IRRmetal']['db']
 	g = lambda db, k: db(k).xs(T, level = 't')
 	qS0, qS1, qD0, qD1 = g(b, 'qS'), g(e, 'qS'), g(b, 'qD'), g(e, 'qD')
 	out = (100*(qS1.groupby(level = 'n').sum()/qS0.groupby(level = 'n').sum()-1))

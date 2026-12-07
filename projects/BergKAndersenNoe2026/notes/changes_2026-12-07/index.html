@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed since the submitted draft</title>
+<meta name="claude:search" content="A summary page for co-authors of a research paper on recycling and the material rebound effect in a CGE model. It lists the changes to the model, calibration and experiments since the submitted draft, shows step by step how each change moved the rebound rate from 2.25 to 1.10, tabulates the new results and lists open decisions. A single reading column with cards, equations and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Layout idea: one reading column. Bottom line first, then what changed, then how each change moved the headline number, then the new results and what is open. */
+:root{
+  --bg:#f6f7f8; --panel:#ffffff; --ink:#1c2530; --muted:#5b6876; --line:#d9dee4;
+  --accent:#1f5f8b; --flag:#b4451f; --flag-bg:#fbe9e1; --ok:#2f6f4f;
+  --display:"Source Serif 4", Georgia, serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171d; --panel:#1a2129; --ink:#e4e9ee; --muted:#9aa7b4; --line:#2e3944;
+    --accent:#7db8e0; --flag:#f0946c; --flag-bg:#3a2219; --ok:#7fc79f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a2129; --ink:#e4e9ee; --muted:#9aa7b4; --line:#2e3944;
+  --accent:#7db8e0; --flag:#f0946c; --flag-bg:#3a2219; --ok:#7fc79f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main{max-width:1020px;margin:0 auto;padding:36px 20px 64px;display:flex;flex-direction:column;gap:34px}
+h1{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.25;margin:0;text-wrap:balance}
+h3{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+p{margin:0;max-width:68ch}
+.lede{color:var(--muted)}
+code,pre{font-family:var(--mono);font-size:.82rem}
+code{background:color-mix(in srgb,var(--line) 55%,transparent);padding:.05em .3em;border-radius:3px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.summary a{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--flag);border-radius:6px;padding:14px 16px;color:inherit;text-decoration:none}
+.summary a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.summary .n{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.summary .t{font-weight:600;line-height:1.3}
+.summary .s{font-size:.9rem;color:var(--muted)}
+.pill{align-self:flex-start;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--flag-bg);color:var(--flag)}
+section.finding{display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);padding-top:26px}
+.head{display:flex;flex-direction:column;gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.box .src{font-size:.82rem;color:var(--muted)}
+.eq{overflow-x:auto;padding:2px 0}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+mark{background:var(--flag-bg);color:var(--flag);font-weight:500;padding:0 .2em;border-radius:3px;outline:1px solid var(--flag)}
+.fix{color:var(--ok);font-weight:500}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.76rem;font-weight:600;color:var(--muted);vertical-align:bottom;white-space:normal}
+tbody tr:last-child td{border-bottom:0}
+td.hot{color:var(--flag);font-weight:600}
+caption{caption-side:bottom;text-align:left;font-size:.82rem;color:var(--muted);padding:9px 12px}
+.decide{border-left:3px solid var(--accent);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:6px}
+.decide p{max-width:72ch}
+ul{margin:0;padding-left:1.15em;max-width:70ch;display:flex;flex-direction:column;gap:4px}
+footer{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:760px){.summary,.pair{grid-template-columns:1fr} h1{font-size:1.6rem}}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card .t{font-weight:600;line-height:1.3}
+.card p{font-size:.93rem}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi .v{font-family:var(--display);font-size:1.7rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .was{font-size:.86rem;color:var(--muted)}
+.kpi .l{font-size:.9rem}
+.bar{display:inline-block;height:.7em;background:var(--accent);border-radius:2px;vertical-align:baseline;margin-right:8px}
+.bar.old{background:var(--muted)}
+td.barcell{text-align:left;white-space:nowrap}
+tr.now td{font-weight:600}
+section.block{display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);padding-top:26px}
+@media (max-width:760px){.cards,.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>What changed since the submitted draft, and what it did to the results</h1>
+  <p class="lede">A summary for the co-authors, 7 December 2026. All numbers are for 2030 from the recalibrated main model on branch <code>fix-pW-price</code>. Prices are in DKK/kg and masses in kt. The draft text of sections 5 and the shock appendix has not been rewritten yet.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><span class="l">Rebound rate, costless improvement in firms' own recycling</span><span class="v">1.10</span><span class="was">was 2.25 in the draft</span></div>
+  <div class="kpi"><span class="l">Change in virgin material use, same experiment</span><span class="v">+0.23%</span><span class="was">was +1.59%</span></div>
+  <div class="kpi"><span class="l">Cost share at which virgin use is unchanged</span><span class="v">0.55</span><span class="was">was 1.02 (private break-even)</span></div>
+</div>
+
+<section class="block">
+  <h2>The bottom line</h2>
+  <p>Better recycling inside firms still does not reduce virgin material use. But the headline moves from <em>backfire</em> (a rebound rate above two) to <em>complete rebound</em> (a rate close to one). The reason is one number: what a firm saves when it sends one tonne less of waste to external treatment. In the draft this was 15 to 60 DKK/kg for metal, several times the price of the metal itself. It came from a price vector for household waste collection and from a calibration residual. With costs that match what firms pay, it is below 1 DKK/kg in most sectors, and the scale effect shrinks by a factor of seven.</p>
+  <p>The policy results are qualitatively unchanged: the virgin material tax and the waste tax reduce virgin use, the mandate and the subsidy to recycled inputs do not.</p>
+</section>
+
+<section class="block">
+  <h2>What we changed</h2>
+  <div class="cards">
+    <div class="card"><h3>1. Code error</h3><span class="t">Recovered scrap was valued at the wrong price</span>
+      <p>In the firm's marginal cost of waste, scrap recovered in-house was credited at the price of the input that generated the waste, not at the price of the recycled material. One index in <code>E_pW</code>. It overstated the private gain by 8% in metal manufacturing and 40% in other services.</p></div>
+    <div class="card"><h3>2. Calibration and model</h3><span class="t">The cost of external waste treatment</span>
+      <p>The per-tonne "treatment fee" turned out to be the sum of collection and treatment costs for <em>household</em> waste in Copenhagen. Firms now pay a share of it taken from the Danish EPA's key figures for commercial waste, and what sectors pay the waste industry beyond that is an ordinary service input that no longer depends on tracked tonnes.</p></div>
+    <div class="card"><h3>3. Experiments</h3><span class="t">One material at a time, cost on the firm's own result, a pure mandate</span>
+      <p>The experiment for all materials is dropped. The share of generated waste recovered in-house rises by 5 points for metal, plastic and paper separately. The costly variant is for metal, with the cost deducted from the firm's result like adjustment costs. The mandate is a target with an endogenous subsidy, or without subsidy.</p></div>
+    <div class="card"><h3>4. Reporting</h3><span class="t">"Real GDP" is now "real gross output"</span>
+      <p>The series is gross output of production and investment sectors deflated by the consumer price index. We keep it because the purpose is to show the scale effect, and label it for what it is.</p></div>
+  </div>
+</section>
+
+<section class="block" id="fee">
+  <h2>The external waste cost, before and after</h2>
+  <p>A firm that recovers one more tonne in-house gains the price of the recycled material plus the external waste cost it avoids. The second term drove the draft's result.</p>
+  <div class="pair">
+    <div class="box"><h3>Draft</h3>
+      <div class="eq">\[ p^{W,ext}_{i,m}=\epsilon_m^D\big(p^D_{W,m}+\mu^D_{i}\,p^D_W\big)+(1-\epsilon_m^D)\big(p^F_{W,m}+\mu^F_{i}\,p^F_W\big) \]</div>
+      <p class="src">\(p_{W,m}\): the Copenhagen household rate (metal 6.8 DKK/kg), charged at home and abroad. \(\mu_i\): a residual service per tonne that absorbed <em>all</em> remaining payments from sector \(i\) to the waste industry. Our five material groups are 17% of Danish waste, so the residual loaded the cost of the other 83% onto the tracked tonnes. At home it averaged 40 DKK/kg; abroad it was negative and cancelled the fee.</p></div>
+    <div class="box"><h3>Now</h3>
+      <div class="eq">\[ p^{W,ext}_{i,m}=\epsilon_m^D\,\phi^D_{i,m}\,p^D_{W,m}+(1-\epsilon_m^D)\,\phi^F_{i,m}\,p^F_{W,m} \]</div>
+      <p class="src">\(\phi_{i,m}\): service required per tonne, by sector. Households pay the Copenhagen rate; firms pay 12% of it for metal, 21% for paper, 50% for plastic (EPA key figures), 18% for rubber and 8% for textile (our mappings). Abroad, \(\phi^F\) matches what each sector actually pays for foreign waste services. The rest of the payments to the waste industry, 22.9 of 25.1 bn DKK, is a general service in the production nest.</p></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Sector, metal waste</th><th>Recovered in-house (kt)</th><th>Recycled metal price</th><th>External waste cost, draft</th><th>External waste cost, now</th><th>Private gain per kg, draft → now</th></tr></thead>
+      <tbody>
+        <tr><td>Other services</td><td>485</td><td>2.9</td><td class="hot">14.6</td><td>0.95</td><td>17.5 → 3.9</td></tr>
+        <tr><td>Metal manufacturing</td><td>104</td><td>2.9</td><td class="hot">19.3</td><td>0.11</td><td>22.2 → 3.0</td></tr>
+        <tr><td>Public sector</td><td>98</td><td>2.9</td><td class="hot">63.6</td><td>2.69</td><td>66.5 → 5.6</td></tr>
+        <tr><td>Other manufacturing</td><td>83</td><td>2.9</td><td>2.7</td><td>0.12</td><td>5.6 → 3.0</td></tr>
+        <tr><td>Energy</td><td>24</td><td>2.9</td><td class="hot">32.4</td><td>0.67</td><td>35.3 → 3.6</td></tr>
+        <tr><td>Wholesale and retail</td><td>19</td><td>2.9</td><td>2.5</td><td>0.15</td><td>5.4 → 3.1</td></tr>
+        <tr><td>Construction</td><td>6</td><td>2.9</td><td>0.1</td><td>0.08</td><td>3.0 → 3.0</td></tr>
+      </tbody>
+      <caption>DKK/kg, 2030. Recovered tonnes and the draft's costs are from the baseline before the redesign. The private gain is the recycled price plus the avoided external cost.</caption>
+    </table>
+  </div>
+  <p>Two changes to the treatment firm follow from the sector-specific service intensity: it supplies service units rather than tonnes, and its price per unit is the average net cost per tonne times tonnes per service unit. Its technology and recycling choice are untouched.</p>
+</section>
+
+<section class="block" id="steps">
+  <h2>How each change moved the headline</h2>
+  <p>The same experiment at each step: recycling efficiency up 5 points, costless. The last row is the new main experiment, which is a larger shock (it recovers 54.6 kt more metal instead of 29.4 kt), so compare its rebound rate, not its percentage change.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Step</th><th>Virgin material use</th><th>Rebound rate</th><th>Cost share with no change in virgin use</th></tr></thead>
+      <tbody>
+        <tr><td>Submitted draft, all materials</td><td>+1.59%</td><td class="barcell"><span class="bar old" style="width:117px"></span>2.25</td><td>1.02</td></tr>
+        <tr><td>+ recovered scrap at the recycled price</td><td>+1.31%</td><td class="barcell"><span class="bar old" style="width:106px"></span>2.03</td><td>0.89</td></tr>
+        <tr><td>+ external waste cost redesigned, cost on own result</td><td>+0.13%</td><td class="barcell"><span class="bar" style="width:57px"></span>1.10</td><td>0.56</td></tr>
+        <tr><td>Metal only</td><td>+0.12%</td><td class="barcell"><span class="bar" style="width:57px"></span>1.10</td><td>0.55</td></tr>
+        <tr class="now"><td>New experiment: recovered share of metal waste +5 points</td><td>+0.23%</td><td class="barcell"><span class="bar" style="width:57px"></span>1.10</td><td>0.55</td></tr>
+      </tbody>
+      <caption>A first pass with a uniform firm rate of 25% of the household rate gave 1.11 and 0.59, so the result does not hinge on the exact firm shares.</caption>
+    </table>
+  </div>
+  <div class="decide">
+    <h3>Why the break-even cost share fell below one</h3>
+    <p>The change in virgin use is \(\Delta V(c)=S+(1-c)K\): a substitution term \(S\) and a scale term \(K\) that is switched off when the cost equals the private gain \((c=1)\). So virgin use is unchanged at \(c^*=1+S/K\).</p>
+    <p>In the draft \(S\approx 0\) and \(K=1.57\%\), so \(c^*\approx 1\) and "backfire if and only if privately profitable" held. Fixing the price index gave \(S=-0.17\%\). The redesign moved \(S\) only to −0.10% and cut \(K\) from 1.48% to 0.22% for the same shock, because the private gain per tonne fell from around 20 to around 3 DKK/kg. For the new metal experiment \(S=-0.18\%\) and \(K=0.41\%\), which gives \(c^*=0.55\).</p>
+    <p>The clean statement in section 5.2 therefore no longer holds as written. An improvement that costs more than about half of the private gain reduces virgin material use, even though it is still privately profitable.</p>
+  </div>
+</section>
+
+<section class="block" id="results">
+  <h2>New results, all experiments</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Experiment</th><th>Expected change in virgin use (kt)</th><th>Virgin use, all materials</th><th>Recycled use</th><th>Rebound rate</th><th>Real gross output</th></tr></thead>
+      <tbody>
+        <tr><td>Recovered share +5 points, metal</td><td>−54.6</td><td>+0.227%</td><td>+4.97%</td><td>1.10</td><td>+0.027%</td></tr>
+        <tr><td>… metal, cost share 0.5</td><td>−54.6</td><td>+0.021%</td><td>+3.34%</td><td>1.01</td><td>+0.015%</td></tr>
+        <tr><td>… metal, cost share 1</td><td>−54.6</td><td>−0.182%</td><td>+1.81%</td><td>0.92</td><td>+0.002%</td></tr>
+        <tr><td>… metal, cost share 1.5</td><td>−54.6</td><td>−0.381%</td><td>+0.37%</td><td>0.84</td><td>−0.010%</td></tr>
+        <tr><td>Recovered share +5 points, plastic</td><td>−0.2</td><td>+0.021%</td><td>+0.31%</td><td>3.65</td><td>+0.001%</td></tr>
+        <tr><td>Recovered share +5 points, paper</td><td>−0.6</td><td>−0.002%</td><td>+0.15%</td><td>0.94</td><td>+0.001%</td></tr>
+        <tr><td>Better recycling technology in waste management</td><td></td><td>−0.036%</td><td>+2.13%</td><td>0.87</td><td>+0.002%</td></tr>
+        <tr><td>Tax on virgin materials, 10%</td><td></td><td>−8.47%</td><td>+6.03%</td><td></td><td>−0.125%</td></tr>
+        <tr><td>Tax on waste generation, 10%</td><td></td><td>−2.84%</td><td>−18.5%</td><td></td><td>−0.230%</td></tr>
+        <tr><td>Textile recycling mandate 50%, by subsidy</td><td></td><td>+0.002%</td><td>+0.02%</td><td></td><td>0.000%</td></tr>
+        <tr><td>Textile recycling mandate 50%, no subsidy</td><td></td><td>+0.001%</td><td>+0.03%</td><td></td><td>0.000%</td></tr>
+        <tr><td>Subsidy to recycled inputs, 10%</td><td></td><td>+0.106%</td><td>+13.1%</td><td></td><td>+0.018%</td></tr>
+      </tbody>
+      <caption>For comparison, the draft reported: all materials 2.25; metal only +1.41%, 2.11; plastic only +0.17%; recycling technology −0.02%, 0.94. The draft's implied effects of the two taxes (from the matched-intensity table) were of the same size as here.</caption>
+    </table>
+  </div>
+  <ul>
+    <li><strong>Metal carries the result.</strong> Firms recover about 820 kt of metal in-house, against 2.4 kt of plastic and 1.7 kt of paper. The plastic and paper experiments are kept as separate experiments, but their expected savings are below 1 kt, so the plastic rebound rate is a ratio of two very small numbers.</li>
+    <li><strong>Recycling technology in waste management</strong> now reduces virgin use slightly more than before (−0.036% against −0.02%).</li>
+    <li><strong>The mandate is now a real mandate.</strong> The draft computed a subsidy in partial equilibrium and reached 31% instead of 50%. Now the target is met exactly. Reaching 50% from the baseline 26% takes a subsidy of 55% of the recycled textile price. Without a subsidy, the shadow value of recycled output is 1.4 DKK/kg and the treatment fee rises 0.7%. Virgin use does not fall in either case.</li>
+  </ul>
+</section>
+
+<section class="block" id="open">
+  <h2>What is open</h2>
+  <ul>
+    <li><strong>Framing.</strong> Abstract, introduction, section 5 and the conclusion say "backfire". With a rate of 1.10 the accurate claim is that the improvement fails to reduce virgin use, and that it reduces it once the improvement costs more than about half of what firms gain from it.</li>
+    <li><strong>The firm shares rest on one source</strong> that we have not read ourselves yet: the Danish EPA key figures for commercial packaging waste (computed 2023). One collective scheme reports firms' documented costs at about 55% of these figures. Using lower shares would reduce the scale effect further.</li>
+    <li><strong>Experiment numbering.</strong> The code now uses 1a metal, 1b plastic, 1c paper, 2 recycling technology, 3 virgin tax, 4 waste tax, 5 mandate, 6 subsidy to recycled inputs. This is provisional.</li>
+    <li><strong>The shock is to the product \(\kappa\xi\)</strong>, the share of generated waste recovered in-house, by the same 5 points in every sector. Implemented through \(\xi\), this exceeds one in two sectors for metal and one for paper. Only the product enters the model, so it should be read as a higher recyclable share \(\kappa\).</li>
+    <li><strong>Not rerun yet:</strong> the elasticity and supply-elasticity sweeps of section 5.3 (to be redone for metal, with a sweep over the export demand elasticity of recycled metal), the matched-intensity table, and the welfare appendix. The robustness notebooks are being rerun now.</li>
+    <li><strong>Not rewritten yet:</strong> sections 5.1 to 5.3 and the shock appendix. Appendix B.2 (cost of external waste management) and D.2 (calibration, with a new table of costs per tonne) are rewritten, and the wording in section 3.5 that called the Copenhagen vector treatment prices is corrected.</li>
+  </ul>
+</section>
+
+<footer>Sources: <code>RESEARCH_LOG.md</code> (entries of 2026-12-07), <code>notes/stage5/</code> (scripts, logs and csv files), <code>py/WasteFiles/gamsWaste.py</code>, <code>py/experiments.py</code>, <code>3_Shocks.ipynb</code>. Rebound rates use the paper's definition with the expected effect valued at the recycled-to-virgin price ratio. Model units are 100 kt and bn DKK, so a model price of 1 is 10 DKK/kg.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+</script>
+</body>
+</html>

@@ -156,7 +156,21 @@ def _warmStart(Mi, db):
 		if k in Mi.db.symbols and db[k].type == 'var' and k not in ('WTD_rTarget',):
 			Mi.db.aom(db(k), name = k, priority = 'second')
 
-def runRCMandate(Mi, Rep, d0, targetRate = .31, m = None, instrument = 'subsidy', init = None, solDict = None, **kwargs):
+def runRCMandate(Mi, Rep, d0, targetRate = .31, m = None, instrument = 'subsidy', init = None, solDict = None, nSteps = 4, **kwargs):
+	""" Recycling mandate (see _runRCMandate). If the model does not solve from the starting values, the target is
+		approached in nSteps equal steps from the baseline rate, each step starting from the previous solution."""
+	try:
+		return _runRCMandate(Mi, Rep, d0, targetRate = targetRate, m = m, instrument = instrument, init = init, solDict = solDict)
+	except Exception:
+		if init is not None or not nSteps:
+			raise
+	r0 = float(adj.rc_pd(d0['db']('WTD_r'), noneInit(m, Mi.db('m'))).mean())
+	for i in range(1, nSteps+1):
+		di = _runRCMandate(Mi, Rep, d0, targetRate = r0+(targetRate-r0)*i/nSteps, m = m, instrument = instrument, init = init, solDict = None if i < nSteps else solDict)
+		init = di['db']
+	return di
+
+def _runRCMandate(Mi, Rep, d0, targetRate = .31, m = None, instrument = 'subsidy', init = None, solDict = None, **kwargs):
 	""" Recycling mandate: the treatment firm's recycling rate out of recyclable waste, WTD_r, equals targetRate for
 		materials m in all years.
 		instrument = 'subsidy': a subsidy on the treatment firm's supply of the recycled material (tauS < 0) adjusts

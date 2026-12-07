@@ -55,9 +55,9 @@ def composition(d, t=T):
 
 
 RESULTS = {  # file name: key in the shocks dictionary
-	'Tech_IRRall': 'IRRall', 'Tech_RCEff': 'RCEff',
+	'Tech_IRRmetal': 'IRRmetal', 'Tech_IRRplastic': 'IRRplastic', 'Tech_IRRpaper': 'IRRpaper', 'Tech_RCEff': 'RCEff',
 	'Policy_Vtax': 'taxVirgin', 'Policy_WasteTax': 'taxWasteGen',
-	'Policy_RCMandate': 'RCmandate', 'Policy_SubsidyRecyc': 'subsidyRecycledInputs',
+	'Policy_RCMandate': 'RCmandate', 'Policy_RCMandateShadow': 'RCmandateShadow', 'Policy_SubsidyRecyc': 'subsidyRecycledInputs',
 }
 
 
@@ -75,7 +75,8 @@ def results_table_tech(shocks=None):
 	""" Aggregate effects of the technological experiments in 2030, for the table in section 5.1. """
 	shocks = shocks if shocks is not None else load_shocks()
 	b, rows = shocks['Baseline'], {}
-	for name, key in (('1', 'IRRall'), ('2a', 'IRRmetal'), ('2b', 'IRRplastic'), ('3', 'RCEff')):
+	for name, key in (('1a metal', 'IRRmetal'), ('1b plastic', 'IRRplastic'), ('1c paper', 'IRRpaper'), ('metal, c = 0.5', 'IRRmetal_c0.5'),
+					  ('metal, c = 1', 'IRRmetal_c1.0'), ('metal, c = 1.5', 'IRRmetal_c1.5'), ('2', 'RCEff')):
 		d = shocks[key]
 		rows[name] = {'Expected change in virgin use (kt)': 100 * d['Δexp'].groupby('t').sum().xs(T),
 					  'Change in virgin use (kt)': 100 * (d['QvTot'] - b['QvTot']).xs(T),
