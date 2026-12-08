@@ -1,3 +1,9 @@
+**Decision 2026-12-08.** The paper uses two versions. `vMain` is the baseline: the general service is unrelated to the
+waste that we track, which gives a conservative estimate of the rebound effect. `vTiedExt` is the opposite extreme, with
+the whole service tied to tracked waste sent to external treatment, reported in the robustness appendix
+(`a:robust:wasteservice`, table from `notes/stage5/table_tied.py`). `vTiedGen` and `vTiedOth` are not used in the paper;
+their code stays behind the `tiedWaste` switch.
+
 # Plan: how to model the general waste service
 
 **Status 2026-12-08.** Steps 1, 2 and the light form of step 4 are done: all four variants are calibrated and run
