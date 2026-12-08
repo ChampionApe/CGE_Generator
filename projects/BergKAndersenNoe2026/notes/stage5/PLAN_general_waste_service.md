@@ -1,5 +1,10 @@
 # Plan: how to model the general waste service
 
+**Status 2026-12-08.** Steps 1, 2 and the light form of step 4 are done: all four variants are calibrated and run
+(`vTiedOth` is the fourth, `notes/stage5/patch_oth.py`). The comparison is `notes/stage5/compare_tied.py` with
+`compare_tied_effects.csv` and `compare_tied_checks.csv`; numbers in `RESEARCH_LOG.md`. The tonne-based variants need
+25 calibration steps. Step 3, the choice of baseline, is open. The text below is the plan as written on 2026-12-07.
+
 Written 2026-12-07 for the next session. Nothing below has been run. The code for steps 1 and 2 is written and
 committed, untested.
 

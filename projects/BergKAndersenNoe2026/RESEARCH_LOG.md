@@ -278,3 +278,30 @@ for metal, add the export-elasticity sweep, the matched-intensity table and the 
 
 **Next.** `notes/stage5/PLAN_general_waste_service.md`: calibrate and run the two tied variants, compare, choose the
 baseline, then the light form of the fourth variant.
+
+### 2026-12-08: four variants for the general waste service, calibrated and run
+
+- Fourth variant coded in its light form (`notes/stage5/patch_oth.py`, switch `tiedWaste = 'othermat'`, wrappers `O1/O2/O3`,
+  version `vTiedOth`): the general service is a Leontief input per unit of other manufacturing goods used (`man_oth`,
+  domestic and imported), which stay in the service branch. Its cost enters the price of those inputs through `pW`
+  (set `dWTyOth`, added to `dWSn`), its demand follows their quantity. Not tied: the waste industry's own use and
+  exports. Coefficients: 0.42 DKK per DKK in metal and in rubber and plastic manufacturing, 0.15 public sector,
+  0.12 trade, 0.05 households, 0.03 or less elsewhere.
+- `vTiedGen` and `vTiedExt` do not calibrate with five steps (negative CES base in the material nest, sectors `other`
+  and `Energy`). `2_CGE` now reads `nCalibSteps` (default 5); `G2_CGE` and `X2_CGE` set 25, and both calibrate.
+- Checks: payments to the waste industry equal the data in all four. `pWext` for metal in 2030 is 0.08 to 2.7 DKK/kg
+  in `vMain`, `vTiedGen`, `vTiedOth`, and 19 (metal manufacturing), 13 (other services), 61 (public) in `vTiedExt`.
+  In `vTiedGen` the service costs 12 DKK per kg generated in metal manufacturing, 35 in the public sector, 23 in
+  rubber and plastic, against a recycled metal price of 2.9.
+- Comparison (`notes/stage5/compare_tied.py`, csv beside it), 2030, order `vMain` / `vTiedGen` / `vTiedExt` / `vTiedOth`:
+  metal rebound 1.10 / 1.08 / 1.76 / 1.10; break-even cost share 0.55 / 0.55 / 1.01 / 0.55; plastic rebound
+  3.7 / 2.7 / 37 / 3.6; virgin tax, virgin use -8.5 / -7.2 / -7.3 / -8.5 % and recycled use +6.0 / +2.9 / +3.6 / +6.0 %;
+  waste tax, recycled use -18.5 / -6.7 / -9.1 / -18.5 %; subsidy to recycled inputs, recycled use +13.1 / +1.6 / +2.0 /
+  +13.1 %; mandate subsidy rate 55 / 71 / 172 / 54 %.
+- Reading: `vTiedOth` reproduces `vMain` to the second decimal. `vTiedGen` agrees on internal recycling but damps
+  substitution between virgin and recycled inputs in the policy experiments, since the tied cost is several times the
+  material price. `vTiedExt` alone gives a metal rebound well above one.
+
+**Next.** Choose the baseline (the rule in `PLAN_general_waste_service.md` points to `vMain`, with the other three as
+one robustness table); then rerun `3_Shocks` to `5_Robust` if the baseline changes, rewrite 5.1 to 5.3, the shock
+appendix and the general service paragraphs in B.2 and D.2.

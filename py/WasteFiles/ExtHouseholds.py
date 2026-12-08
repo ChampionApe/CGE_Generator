@@ -53,8 +53,12 @@ class StaticGHH_WG(mHousehold.StaticGHH):
 		""" General waste service tied to generated waste when the set dWTyGen is in the database (data step, tiedWaste = 'generated'). """
 		return 'dWTyGen' in self.db.symbols and len(self.db('dWTyGen')) > 0
 	@property
+	def tiedOth(self):
+		""" General waste service tied to other-material inputs when the set dWTyOth is in the database (data step, tiedWaste = 'othermat'). """
+		return 'dWTyOth' in self.db.symbols and len(self.db('dWTyOth')) > 0
+	@property
 	def wasteGen(self):
-		return gamsWaste.wasteGen(f'{self.name}_WS', self.name, tiedGen = self.tiedGen)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
+		return gamsWaste.wasteGen(f'{self.name}_WS', self.name, tiedGen = self.tiedGen, tiedOth = self.tiedOth)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
 
 	@property
 	def group_alwaysExo(self):
@@ -121,8 +125,12 @@ class RamseyGHH_WG(mHousehold.RamseyGHH):
 		""" General waste service tied to generated waste when the set dWTyGen is in the database (data step, tiedWaste = 'generated'). """
 		return 'dWTyGen' in self.db.symbols and len(self.db('dWTyGen')) > 0
 	@property
+	def tiedOth(self):
+		""" General waste service tied to other-material inputs when the set dWTyOth is in the database (data step, tiedWaste = 'othermat'). """
+		return 'dWTyOth' in self.db.symbols and len(self.db('dWTyOth')) > 0
+	@property
 	def wasteGen(self):
-		return gamsWaste.wasteGen(f'{self.name}_WS', self.name, tiedGen = self.tiedGen)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
+		return gamsWaste.wasteGen(f'{self.name}_WS', self.name, tiedGen = self.tiedGen, tiedOth = self.tiedOth)+gamsWaste.wasteGenCalib(f'{self.name}_WSCal', self.name)
 
 	@property
 	def group_alwaysExo(self):

@@ -15,15 +15,18 @@ $ENDFUNCTION
 # 2. Waste generation blocks:
 _TY = "sum(nn$(dWTy[s,nn]), uWTy[s,nn] * pD[t,s,nn])" # general waste service per tonne (tied variants)
 ## 2.1. Simple waste generation, no internal recycling
-def wasteGen(name, m, tiedGen = False):
-	""" tiedGen = True: the general waste service (dWTy) is tied to generated waste, at home and abroad alike. """
+def wasteGen(name, m, tiedGen = False, tiedOth = False):
+	""" tiedGen = True: the general waste service (dWTy) is tied to generated waste, at home and abroad alike.
+		tiedOth = True: it is tied to the other-material inputs in dWTyOth, and its cost enters their price through pW. """
 	tyExt, tyGen, tyBase = ('', f'+{_TY}', '') if tiedGen else (f'+{_TY}', '', 'uWS_D[t,s,m]*')
+	tyOth, tyQ = '', f'sum(m$(dWS[s,m]), {tyBase}qWS[t,s,m])'
+	if tiedOth: tyExt, tyGen, tyOth, tyQ = '', '', f'+({_TY})$(dWTyOth[s,n])', 'sum(nn$(dWTyOth[s,nn]), qD[t,s,nn])' # per unit of other-material inputs
 	return f"""
 $BLOCK B_{name}
-	E_{name}_pW[t,s,n]$({m}_sm[s] and dWSn[s,n] and txE[t])..						pW[t,s,n]	=E= sum(m$(dWSnm[s,n,m]), uWS[t,s,n,m] * (uWS_D[t,s,m] * (uWTD[s,m]*sum(nn$(n2m_D[nn,m]), pD[t,s,nn]){tyExt}) + (1-uWS_D[t,s,m])* (uWTF[s,m]*sum(nn$(n2m_F[nn,m]), pD[t,s,nn])+sum(nn$(dWTyF[s,nn]), uWTyF[s,nn]*pD[t,s,nn])){tyGen}));
+	E_{name}_pW[t,s,n]$({m}_sm[s] and dWSn[s,n] and txE[t])..						pW[t,s,n]	=E= sum(m$(dWSnm[s,n,m]), uWS[t,s,n,m] * (uWS_D[t,s,m] * (uWTD[s,m]*sum(nn$(n2m_D[nn,m]), pD[t,s,nn]){tyExt}) + (1-uWS_D[t,s,m])* (uWTF[s,m]*sum(nn$(n2m_F[nn,m]), pD[t,s,nn])+sum(nn$(dWTyF[s,nn]), uWTyF[s,nn]*pD[t,s,nn])){tyGen})){tyOth};
 	E_{name}_qWS[t,s,m]$({m}_sm[s] and dWS[s,m] and txE[t])..						qWS[t,s,m]	=E= sum(n$(dWSnm[s,n,m]), uWS[t,s,n,m] * qD[t,s,n]); # Total waste generation, domestic firms
 	E_{name}_qDWTD[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_D[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), uWTD[s,m] * uWS_D[t,s,m] * qWS[t,s,m]); # waste management demand in service units, domestic treatment
-	E_{name}_qDWTyD[t,s,n]$({m}_sm[s] and dWTy[s,n] and txE[t])..					qD[t,s,n]	=E= uWTy[s,n] * sum(m$(dWS[s,m]), {tyBase}qWS[t,s,m]); # demand for domestic residual waste service
+	E_{name}_qDWTyD[t,s,n]$({m}_sm[s] and dWTy[s,n] and txE[t])..					qD[t,s,n]	=E= uWTy[s,n] * {tyQ}; # demand for domestic residual waste service
 	E_{name}_qDWTF[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_F[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), uWTF[s,m] * (1-uWS_D[t,s,m]) * qWS[t,s,m])+WTFpar[s,n]; # waste management demand, foreign treatment
 	E_{name}_qDWTyF[t,s,n]$({m}_sm[s] and dWTyF[s,n] and txE[t])..					qD[t,s,n]	=E= uWTyF[s,n] * sum(m$(dWS[s,m]), (1-uWS_D[t,s,m])*qWS[t,s,m]); # demand for foreign residual waste service
 $ENDBLOCK
@@ -50,17 +53,20 @@ _dRC = "(uWS_int[t,s,m]*(intRcEff[t,s,m]-intRcEff0[t,s,m])*intRcCost[s,m])$(dWS_
 #	the numeraire per additional tonne recovered. It enters dividends (as adjustment costs do) and the marginal cost
 #	of waste, but no goods market.
 _dRCy = "(uWS_int[t,s,m]*(intRcEff[t,s,m]-intRcEff0[t,s,m])*intRcCostY[t,s,m])$(dWS_int[s,m])"	# cost in value per tonne generated waste
-def wasteGen_ExoIntRC(name, m, tiedGen = False):
-	""" tiedGen = True: the general waste service (dWTy) is tied to generated waste W^G, so in-house recovery does not avoid it. """
+def wasteGen_ExoIntRC(name, m, tiedGen = False, tiedOth = False):
+	""" tiedGen = True: the general waste service (dWTy) is tied to generated waste W^G, so in-house recovery does not avoid it.
+		tiedOth = True: it is tied to the other-material inputs in dWTyOth, and its cost enters their price through pW. """
 	tyExt, tyGen, tyBase = ('', f'+{_TY}', '') if tiedGen else (f'+{_TY}', '', f'uWS_D[t,s,m]*(1-{_kxi})*')
+	tyOth, tyQ = '', f'sum(m$(dWS[s,m]), {tyBase}qWS[t,s,m])'
+	if tiedOth: tyExt, tyGen, tyOth, tyQ = '', '', f'+({_TY})$(dWTyOth[s,n])', 'sum(nn$(dWTyOth[s,nn]), qD[t,s,nn])' # per unit of other-material inputs
 	return f"""
 $BLOCK B_{name}
 	E_{name}_pWext[t,s,m]$({m}_sm[s] and dWS[s,m] and txE[t])..		pWext[t,s,m]	=E= (uWS_D[t,s,m] * (uWTD[s,m]*sum(n$(n2m_D[n,m]), pD[t,s,n]){tyExt}) + (1-uWS_D[t,s,m])* (uWTF[s,m]*sum(n$(n2m_F[n,m]), pD[t,s,n])+sum(n$(dWTyF[s,n]), uWTyF[s,n]*pD[t,s,n])));
-	E_{name}_pW[t,s,n]$({m}_sm[s] and dWSn[s,n] and txE[t])..		pW[t,s,n]		=E= sum(m$(dWSnm[s,n,m]), uWS[t,s,n,m] * (((1-{_kxi}) * pWext[t,s,m])-{_kxi}*sum(nn$(nr2m_D[nn,m]), p[t,nn]) + {_dRC} * sum(nn$(dWTy[s,nn]), pD[t,s,nn]) + {_dRCy}{tyGen}));
+	E_{name}_pW[t,s,n]$({m}_sm[s] and dWSn[s,n] and txE[t])..		pW[t,s,n]		=E= sum(m$(dWSnm[s,n,m]), uWS[t,s,n,m] * (((1-{_kxi}) * pWext[t,s,m])-{_kxi}*sum(nn$(nr2m_D[nn,m]), p[t,nn]) + {_dRC} * sum(nn$(dWTy[s,nn]), pD[t,s,nn]) + {_dRCy}{tyGen})){tyOth};
 	E_{name}_qSR[t,s,n]$({m}_sm[s] and dqSR[s,n] and txE[t])..		qS[t,s,n]		=E= sum(m$(nr2m_D[n,m]), uWS_int[t,s,m]*intRcEff[t,s,m] * qWS[t,s,m]); # internally recycled output, Y_R = kappa*xi*W^G
 	E_{name}_qWS[t,s,m]$({m}_sm[s] and dWS[s,m] and txE[t])..						qWS[t,s,m]	=E= sum(n$(dWSnm[s,n,m]), uWS[t,s,n,m] * qD[t,s,n]); # Total waste generation W^G, domestic firms
 	E_{name}_qDWTD[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_D[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), uWTD[s,m] * uWS_D[t,s,m] * (1-{_kxi}) * qWS[t,s,m]); # waste management demand in service units, domestic treatment
-	E_{name}_qDWTyD[t,s,n]$({m}_sm[s] and dWTy[s,n] and txE[t])..					qD[t,s,n]	=E= uWTy[s,n] * sum(m$(dWS[s,m]), {tyBase}qWS[t,s,m]) + sum(m$(dWS_int[s,m]), {_dRC} * qWS[t,s,m]); # demand for domestic residual waste service (+ inputs to costly internal recycling)
+	E_{name}_qDWTyD[t,s,n]$({m}_sm[s] and dWTy[s,n] and txE[t])..					qD[t,s,n]	=E= uWTy[s,n] * {tyQ} + sum(m$(dWS_int[s,m]), {_dRC} * qWS[t,s,m]); # demand for domestic residual waste service (+ inputs to costly internal recycling)
 	E_{name}_qDWTF[t,s,n]$({m}_sm[s] and dWTn[s,n] and nw_F[n] and txE[t])..		qD[t,s,n]	=E= sum(m$(n2m[n,m]), uWTF[s,m] * (1-uWS_D[t,s,m]) * (1-{_kxi}) * qWS[t,s,m])+WTFpar[s,n]; # waste management demand, foreign treatment
 	E_{name}_qDWTyF[t,s,n]$({m}_sm[s] and dWTyF[s,n] and txE[t])..					qD[t,s,n]	=E= uWTyF[s,n] * sum(m$(dWS[s,m]), (1-uWS_D[t,s,m])*(1-{_kxi})*qWS[t,s,m]); # demand for foreign residual waste service
 $ENDBLOCK
