@@ -322,3 +322,13 @@ appendix and the general service paragraphs in B.2 and D.2.
 **Next.** Rewrite results 5.1 to 5.3 and `app_shocks.tex` for the new experiments, with a reference to the new
 subsection in the paragraph on other parameters; update experiment labels in the robustness tables; check the Overleaf
 differences before pushing.
+
+### 2026-12-08 (cont. 2): plan for the rewrite of section 5
+
+- New structure from the co-authors: 5.1 technology shocks, 5.2 policy instruments, 5.3 robustness (short, only what
+  moves results). Plan in `notes/stage5/PLAN_section5_rewrite.md`; nothing rewritten yet.
+- Check across the robustness versions: uniform waste intensities (`vRbstB`) move results as much as the candidates
+  named so far (metal rebound 1.00; waste tax, recycled use -0.6 against -18.5%). `vRbstA_L` and `vRbstC_L` result
+  files are from spring and lack the new experiments.
+
+**Next.** Settle the open points in the plan, then the runs listed there.
