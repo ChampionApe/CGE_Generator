@@ -64,6 +64,9 @@ RESULTS = {  # file name: key in the shocks dictionary
 def results_figures(shocks=None, outdir=RESULTS_FIGS):
 	shocks = shocks if shocks is not None else load_shocks()
 	os.makedirs(outdir, exist_ok=True)
+	matched = os.path.join(PROJ, 'results', 'vMain_shocks_matched')  # the two taxes at the rates that lower virgin use by 1 % (notes/stage5/sec5_runs.py)
+	if os.path.exists(matched):
+		shocks = dict(shocks, **{k: v for k, v in load_shocks(matched).items() if k != 'rates'})
 	for fname, key in RESULTS.items():
 		fig, ax = plt.subplots(figsize=(fs.HALF, 2.6))
 		fs.hbar_materials(ax, composition(shocks[key]))
@@ -118,6 +121,77 @@ def sigma_figures(sigmadir=os.path.join(PROJ, 'notes', 'stage2'), psidir=os.path
 		ax.set_ylabel(r'Change in virgin material use (\%)')
 		fs.legend_top(ax, handlelength=2.2)
 		fs.save(fig, os.path.join(outdir, f'{fname}.pdf'))
+
+
+# ----------------------------------------------------------------------------------------------------------
+# Robustness (section 5.3): what moves the results
+# ----------------------------------------------------------------------------------------------------------
+# Rebound rate of the metal experiment under assumptions that leave it nearly unchanged: (low, high). From the
+# robustness tables of 5_Robust, 5b_RobustMarkup and results/vRbstT_shocks (RESEARCH_LOG 2026-12-07, cont. 3).
+MINOR = (('Virgin against recycled', 1.07, 1.12), ('Across material groups', 1.09, 1.12), ('Domestic against foreign', 1.10, 1.10),
+		 ('Markups', 1.09, 1.10), ('Base year', 1.10, 1.10))
+
+def robust_rows(rundir=os.path.join(PROJ, 'notes', 'stage5')):
+	""" Rows of the range plot: (label, low, high, note at the low end, note at the high end). """
+	cost = pd.read_csv(os.path.join(rundir, 'sec5_cost.csv')); sig = pd.read_csv(os.path.join(rundir, 'sec5_sigma.csv'))
+	psi = pd.read_csv(os.path.join(rundir, 'sec5_psi.csv')); pol = pd.read_csv(os.path.join(rundir, 'sec5_other.csv'), index_col=0)
+	main = cost[cost.version == 'vMain'].set_index('c').Rb; tied = cost[cost.version == 'vTiedExt'].set_index('c').Rb
+	s0 = lambda nest: sig[(sig.nest == nest) & (sig.c == 0)].set_index('sigma').Rb
+	p0 = psi[psi.c == 0].set_index('psi').Rb
+	base = main[0.0]
+	rows = [('Cost of the improvement', main[1.5], base, '$c=1.5$', '$c=0$'),
+			('Materials against services', s0('RxE').iloc[0], s0('RxE').iloc[-1], rf'$\sigma={s0("RxE").index[0]:g}$', rf'$\sigma={s0("RxE").index[-1]:g}$'),
+			('Supply of virgin materials', p0.iloc[-1], base, rf'$\psi={p0.index[-1]:g}$', r'$\psi=0$'),
+			('General waste service', base, tied[0.0], 'unrelated', 'tied'),
+			('Waste intensities', pol.loc['vRbstB', 'Rb'], base, 'uniform', 'by input')]
+	return base, rows, s0('KELM')
+
+def robust_figures(rundir=os.path.join(PROJ, 'notes', 'stage5'), outdir=RESULTS_FIGS):
+	""" (a) Range of the rebound rate of the metal experiment by assumption; (b) virgin material use against the cost
+		share under the assumptions that move it most. """
+	os.makedirs(outdir, exist_ok=True)
+	base, rows, kelm = robust_rows(rundir)
+	minor = list(MINOR) + [('Materials against other factors', kelm.min(), kelm.max())]
+	fig, ax = plt.subplots(figsize=(0.57 * fs.TEXTWIDTH, 3.0))
+	y = 0
+	for label, lo, hi, nlo, nhi in rows:
+		ax.plot([lo, hi], [y, y], color=fs.VIRGIN, linewidth=3.2, solid_capstyle='butt', zorder=2)
+		ax.annotate(nlo, xy=(min(lo, hi), y), xytext=(-4, 0), textcoords='offset points', ha='right', va='center', fontsize=7, color=fs.MUTED)
+		ax.annotate(nhi, xy=(max(lo, hi), y), xytext=(6, 0), textcoords='offset points', ha='left', va='center', fontsize=7, color=fs.MUTED)
+		y += 1
+	y += 0.3; ysep = y - 0.65
+	for label, lo, hi in minor:
+		ax.plot([lo, hi], [y, y], color=fs.MUTED, linewidth=3.2, solid_capstyle='butt', zorder=2)
+		y += 0.8
+	labels = [r[0] for r in rows] + [r[0] for r in minor]
+	ypos = list(range(len(rows))) + [len(rows) + 0.3 + 0.8 * i for i in range(len(minor))]
+	ax.set_yticks(ypos, labels)
+	[t.set_color(fs.MUTED) for t in ax.get_yticklabels()[len(rows):]]
+	ax.axhline(ysep, color=fs.GRID, linewidth=0.6, zorder=1)
+	ax.plot([base] * len(ypos), ypos, linestyle='none', marker='o', markersize=3.2, markerfacecolor='white', markeredgecolor=fs.INK, markeredgewidth=0.8, zorder=4)
+	fs.reference(ax, x=1)
+	ax.set_ylim(y - 0.3, -0.75)
+	ax.xaxis.grid(True); ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
+	ax.set_xlim(0.5, 1.95); ax.set_xticks([0.75, 1.0, 1.25, 1.5, 1.75])
+	ax.set_xlabel('Rebound rate')
+	fs.save(fig, os.path.join(outdir, 'Robust_Range.pdf'))
+
+	cost = pd.read_csv(os.path.join(rundir, 'sec5_cost.csv')); sig = pd.read_csv(os.path.join(rundir, 'sec5_sigma.csv'))
+	fig, ax = plt.subplots(figsize=(0.42 * fs.TEXTWIDTH, 3.0))
+	g = cost[cost.version == 'vMain'].sort_values('c')
+	ax.plot(g.c, g.dQv_pct, label='Baseline', zorder=4, color=fs.INK, marker='o', markerfacecolor=fs.INK)
+	g = cost[cost.version == 'vTiedExt'].sort_values('c')
+	ax.plot(g.c, g.dQv_pct, label='Tied waste service', zorder=3, color=fs.VIRGIN, linestyle=(0, (4, 2)), marker='o', markerfacecolor='white', markeredgewidth=0.9)
+	r = sig[sig.nest == 'RxE']
+	for i, σ in enumerate(sorted(r.sigma.unique())):
+		g = r[r.sigma == σ].sort_values('c')
+		ax.plot(g.c, g.dQv_pct, label=rf'$\sigma={σ:g}$', zorder=2, color=fs.MUTED, linewidth=1.0, linestyle=((0, (1, 1.5)), '-')[i], marker=None)
+	fs.reference(ax, y=0)
+	ax.yaxis.grid(True)
+	ax.set_xticks([0, 0.5, 1, 1.5])
+	ax.set_xlabel(r'Cost share, $c$'); ax.set_ylabel(r'Change in virgin material use (\%)')
+	ax.legend(loc='upper right', handlelength=2.2, fontsize=7.5)
+	fs.save(fig, os.path.join(outdir, 'Robust_Cost.pdf'))
 
 
 # ----------------------------------------------------------------------------------------------------------
@@ -204,6 +278,8 @@ if __name__ == '__main__':
 		print(results_table_tech(shocks).round(3).to_string())
 	if 'sigma' in groups:
 		sigma_figures()
+	if 'robust' in groups:
+		robust_figures()
 	if 'tech' in groups:
 		tech_figures()
 	if 'data' in groups:

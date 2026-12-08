@@ -332,3 +332,24 @@ differences before pushing.
   files are from spring and lack the new experiments.
 
 **Next.** Settle the open points in the plan, then the runs listed there.
+
+### 2026-12-08 (cont. 3): first draft of the new section 5
+
+- Runs (`notes/stage5/sec5_runs.py`, csv files `sec5_*.csv` beside it), metal experiment, 2030:
+  cost share 0 to 1.5 in `vMain`: rebound 1.10 to 0.84, one at about 0.55; in `vTiedExt`: 1.76 to 0.65, one at about 1.0.
+  Elasticity materials against services 0.35 / 0.95: 1.03 / 1.17; all lines meet at c = 1 (virgin use -0.18%).
+  Material-service aggregate against other factors 0.35 / 0.9: 1.09 / 1.10. Both jointly 0.1 / 1.5: 0.96 / 1.30.
+  Supply elasticity of virgin materials 0.5 / 1 / 2: 1.07 / 1.05 / 1.04.
+- Policy at matched intensity: virgin tax 1.08% and waste tax 3.46% each lower virgin use by 1% (23.2 kt); recycled
+  use +0.65% against -7.73%, real gross output -0.014% against -0.080%. Same rates in `vTiedExt` and `vRbstB`:
+  virgin -0.85 / -0.98% (virgin tax), -0.89 / -0.39% (waste tax). Solutions for the figures in
+  `results/vMain_shocks_matched`.
+- `sections/results.tex` rewritten: 5.1 technology shocks (metal, plastic, paper, primary waste recycling), 5.2 policy
+  instruments (matched rates from the start), 5.3 robustness (range plot and cost-share panel from
+  `paper_figures.py robust`, policy table, six short paragraphs). The supply equation moved to `app_shocks.tex`.
+  Old labels are kept as aliases so the draft compiles; not pushed to Overleaf.
+- Not trusted: the vMain run of the recycled subsidy at 25% in `sec5_policy.csv` (same recycled use as at 10%) and
+  the welfare number for the subsidy in `vMain` (exactly zero). Neither is used in the draft.
+
+**Next.** Go through the flagged language outside section 5 (abstract, introduction, conclusion, 3.x, appendices on
+shocks, benchmark, welfare and robustness tables); rerun `vRbstA_L` and `vRbstC_L`.

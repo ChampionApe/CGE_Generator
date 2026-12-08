@@ -36,7 +36,12 @@ Thus $c=0$ reproduces \exref{ex:results:technology:IRRall}, and at $c=1$ the imp
 
 \subsection{Endogenous supply of virgin materials}
 \label{a:shocks:virginSupply}
-In \sref{s:results:backfire:virginSupply}, the foreign price of virgin material $m$ follows \eqref{eq:results:virginSupply} instead of being fixed. Since the price depends on virgin material use and use depends on the price, the experiment is a fixed point: starting from the baseline price vector, we solve the model, evaluate \eqref{eq:results:virginSupply} at the resulting $X_m$, update the price vector, and repeat until the largest change in any log price is below $10^{-5}$. Updates are damped to secure convergence. Because \eqref{eq:results:virginSupply} holds with equality when $X_m=\overline{X}_m$, the baseline is a fixed point of the procedure and the baseline path is unchanged for every $\psi$.
+In \sref{s:results:robust}, the foreign price of virgin material $m$ is not fixed but rises with the quantity used,
+\begin{align}
+  \label{eq:results:virginSupply}
+  \frac{p_{m,V}^{F}}{\overline{p}_{m,V}^{F}} = \left(\frac{X_m}{\overline{X}_m}\right)^{\psi},
+\end{align}
+where $X_m$ is economy-wide use of virgin material $m$, $\overline{X}_m$ its baseline path, and $\psi\geq 0$ the elasticity of the supply price with respect to that use. The parameter has two readings. If Denmark alone improves its recycling, $\psi=\omega_m/\eta_m$, where $\eta_m$ is the elasticity of world supply and $\omega_m$ Denmark's share of the world market for material $m$. That share is small enough to make $\psi$ indistinguishable from zero, which is the baseline treatment. If instead the improvement is adopted everywhere, $\omega_m=1$ and $\psi=1/\eta_m$, so values between $0.5$ and $2$ correspond to world supply elasticities between $2$ and $0.5$. Since the price depends on virgin material use and use depends on the price, the experiment is a fixed point: starting from the baseline price vector, we solve the model, evaluate \eqref{eq:results:virginSupply} at the resulting $X_m$, update the price vector, and repeat until the largest change in any log price is below $10^{-5}$. Updates are damped to secure convergence. Because \eqref{eq:results:virginSupply} holds with equality when $X_m=\overline{X}_m$, the baseline is a fixed point of the procedure and the baseline path is unchanged for every $\psi$.
 
 The same price enters foreign demand for the corresponding domestic material, so a higher world price for virgin material $m$ both raises the cost of importing it and makes domestic supply of it more competitive abroad. This is the intended reading of $\psi$: it is a world market price, not an import price alone.
 
