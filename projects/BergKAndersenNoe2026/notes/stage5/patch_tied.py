@@ -85,6 +85,6 @@ for pre, v, tied, txt in (('G', 'vTiedGen', 'generated', 'tied to the tracked wa
                           ('X', 'vTiedExt', 'external', 'tied to the tracked waste a sector sends to domestic external treatment, as in the submitted draft')):
     for nbn, run in ((f'{pre}1_Data', '1_Data'), (f'{pre}2_CGE', '2_CGE'), (f'{pre}3_shocks', '3_Shocks')):
         out = dict(meta); out['cells'] = [{'cell_type': 'markdown', 'metadata': {}, 'source': f"# Variant `{v}`: general waste service {txt}\n\nPayments to the waste industry net of per-tonne fees are a Leontief input per tonne instead of an ordinary service input. See `notes/stage5/patch_tied.py`."},
-                                          code(f"v = '{v}'\ntiedWaste = '{tied}'\n%run {run}.ipynb")]
+                                          code(f"v = '{v}'\ntiedWaste = '{tied}'\n" + ("nCalibSteps = 25 # the tied service is several times the material price in some sectors; five steps fail\n" if run == '2_CGE' else '') + f"%run {run}.ipynb")]
         json.dump(out, open(nbn + '.ipynb', 'w', encoding = 'utf-8'), indent = 1, ensure_ascii = False)
 print('wrappers written')
