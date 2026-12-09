@@ -426,3 +426,11 @@ terms-of-trade check for the welfare appendix if we want the numbers back.
   to expect an elasticity this high; it is only a check of the mechanism in the welfare appendix.
 
 **Next.** Push the welfare appendix to the shared project when asked.
+
+### 2026-12-09 (cont. 4): wrap-up
+
+- Welfare appendix with the export elasticity check pushed to the shared Overleaf project. One wording edit made online
+  in the opening of 5.3 ("to some extent") pulled into the local draft. Local folder and shared project are identical.
+- The separate `paper` Overleaf project still holds the version from before the rewrite of section 5.
+
+**Next.** Co-author reactions to the new section 5; sync the `paper` project if it is still in use.
