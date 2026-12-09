@@ -369,3 +369,13 @@ shocks, benchmark, welfare and robustness tables); rerun `vRbstA_L` and `vRbstC_
   give the lowest rate only for cheap improvements.
 
 **Next.** Language outside section 5 as flagged; appendix on the mandate still describes both forms.
+
+### 2026-12-09 (cont.): figure 6 as a single figure
+
+- Figure 6 is now one figure (`Robust_CostAll.pdf`, from `paper_figures.py robust`): one row for the baseline and for
+  each of the five alternatives, with the rebound rate of the metal experiment at no cost and at break-even.
+  No cost / break-even: baseline 1.10 / 0.92, elasticity materials against services 0.35: 1.03 / 0.92, 0.95: 1.17 / 0.92,
+  supply elasticity 2: 1.04 / 0.97, tied waste service 1.76 / 1.01, uniform waste intensities 1.00 / 0.94.
+- Text of 5.3 adjusted to the figure. New sentence: at break-even all versions lie between 0.92 and 1.01, so the
+  assumptions mainly move the rebound effect of cheap improvements.
+- `Robust_Range.pdf` and `Robust_Cost.pdf` are still written by the script but no longer used in the draft.
