@@ -409,3 +409,17 @@ shocks, benchmark, welfare and robustness tables); rerun `vRbstA_L` and `vRbstC_
 
 **Next.** Forced push to shared when confirmed. Open: whether 5% is the rate we want for experiment 6; rerun the
 terms-of-trade check for the welfare appendix if we want the numbers back.
+
+### 2026-12-09 (cont. 3): pushed to shared; terms-of-trade check for the welfare appendix
+
+- Experiment 6 stays at 5% (decision). Forced push to the shared Overleaf project done after checking that the online
+  edits of 7 December were all in the local history.
+- `notes/stage5/welfare_tot.py` (`welfare_tot.csv`): model recalibrated with export demand elasticity 12 and 20, same
+  intensities, all solves checked. Welfare change at 6 / 12 / 20: virgin tax +0.006 / +0.004 / +0.002%, waste tax
+  +0.003 / -0.003 / -0.007%, metal +0.033 / +0.036 / +0.037%, subsidy -0.043 / -0.040 / -0.039%. Added as a lower
+  panel of the welfare table and one sentence.
+- Side finding, not in the paper: the export demand elasticity moves the metal rebound rate, 1.10 / 1.15 / 1.19 at
+  6 / 12 / 20 (virgin use +0.23 / +0.36 / +0.47%). This is as large as the effect of the materials/services elasticity
+  and is not among the checks in 5.3 or the appendix.
+
+**Next.** Decide whether the export demand elasticity belongs in 5.3 and the robustness appendix.
