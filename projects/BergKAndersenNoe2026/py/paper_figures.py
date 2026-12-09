@@ -176,6 +176,32 @@ def robust_figures(rundir=os.path.join(PROJ, 'notes', 'stage5'), outdir=RESULTS_
 	ax.legend(loc='upper right', handlelength=2.2, fontsize=7.5)
 	fs.save(fig, os.path.join(outdir, 'Robust_Cost.pdf'))
 
+	# (b), all checks: rebound rate when the improvement is free and when it breaks even, one row per version
+	sig = pd.read_csv(os.path.join(rundir, 'sec5_sigma.csv')); psi = pd.read_csv(os.path.join(rundir, 'sec5_psi.csv'))
+	r = sig[sig.nest == 'RxE']; pick = lambda g: (float(g[g.c == 0].Rb.iloc[0]), float(g[g.c == 1].Rb.iloc[0]))
+	σlo, σhi = r.sigma.min(), r.sigma.max(); ψhi = psi.psi.max()
+	rows = [('Baseline', pick(cost[cost.version == 'vMain'])),
+			(rf'Materials against services, $\sigma={σlo:g}$', pick(r[r.sigma == σlo])),
+			(rf'Materials against services, $\sigma={σhi:g}$', pick(r[r.sigma == σhi])),
+			(rf'Supply of virgin materials, $\psi={ψhi:g}$', pick(psi[psi.psi == ψhi])),
+			('Tied waste service', pick(cost[cost.version == 'vTiedExt'])),
+			('Uniform waste intensities', pick(cost[cost.version == 'vRbstB']))]
+	fig, ax = plt.subplots(figsize=(0.62 * fs.TEXTWIDTH, 2.4))
+	for y, (label, (free, even)) in enumerate(rows):
+		col = fs.INK if y == 0 else fs.VIRGIN
+		ax.plot([even, free], [y, y], color=col, linewidth=1.2, zorder=2)
+		ax.plot([free], [y], linestyle='none', marker='o', markersize=4.5, markerfacecolor=col, markeredgecolor=col, zorder=4, label='No cost, $c=0$' if y == 0 else None)
+		ax.plot([even], [y], linestyle='none', marker='o', markersize=4.5, markerfacecolor='white', markeredgecolor=col, markeredgewidth=0.9, zorder=4, label='Break-even, $c=1$' if y == 0 else None)
+	ax.set_yticks(range(len(rows)), [r[0] for r in rows])
+	fs.reference(ax, x=1)
+	ax.set_ylim(len(rows) - 0.4, -0.6)
+	ax.xaxis.grid(True); ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
+	ax.set_xlim(0.85, 1.85); ax.set_xticks([1.0, 1.25, 1.5, 1.75])
+	ax.set_xlabel('Rebound rate')
+	ax.legend(loc='upper right', handlelength=1.0, fontsize=7.5)
+	fs.save(fig, os.path.join(outdir, 'Robust_CostAll.pdf'))
+	print(pd.DataFrame({k: v for k, v in rows}, index=['c=0', 'c=1']).T.round(3).to_string())
+
 
 # ----------------------------------------------------------------------------------------------------------
 # Recycling technology (section 3.3.2)
