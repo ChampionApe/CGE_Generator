@@ -46,7 +46,7 @@ Firms generate waste proportional to their demand for inputs. Letting $q_n$ deno
     W_m^G = \sum_n \mu_{n,m}^{WG} q_{n},
 \end{align}
 where $W_m^G$ is the waste mass of material group $m$. A share $\kappa_m$ of this waste is recycled internally (processed by the firm and sold directly on the market for recycled materials) with efficiency $\xi_m\in[0,1)$, which results in recycled materials\footnote{
-  We do not have data on the costs related to internal recycling. Thus, it depends on exogenous parameters on share $\kappa_m$ and efficiency $\xi_m$; only their product is identified from the data (\aref{a:calibration:wasteGeneration}), and \tref{table:robust_IRE} of \aref{a:robust:treatment_generation} shows that the assumed split has limited effect on our results. The cost of \emph{improving} internal recycling is the subject of \sref{s:results:technology:IRRcost}.
+  We do not have data on the costs related to internal recycling. Thus, it depends on exogenous parameters on share $\kappa_m$ and efficiency $\xi_m$; only their product is identified from the data and enters the model (\aref{a:calibration:wasteGeneration}), so the assumed split does not affect our results. The cost of \emph{improving} internal recycling is the subject of \sref{s:results:robust}.
 }
 \begin{align}\label{eq:WGD:YR}
     Y_{m,R}^D = \xi_m \kappa_m W_m^G.
@@ -62,7 +62,7 @@ Because waste follows from the use of inputs, the firm takes the cost of waste i
 \begin{align}\label{eq:WGD:pWn}
     p_n^W = \sum_m\mu_{n,m}^{WG} \left[\left(1-\xi_m\kappa_m\right)p_m^{W,ext}-\xi_m\kappa_mp_{m,R}^D\right].
 \end{align}
-The first term in the square bracket is the cost of external treatment of the waste that is not recovered. The second term is the revenue from selling the recovered material at the price $p_{m,R}^D$. A higher internal recycling efficiency $\xi_m$ therefore lowers the cost of using materials in two ways: the firm has more recycled material to sell and less waste to pay for treating. These are the two private returns to recovery behind the results of \sref{s:results:technology} and \sref{s:results:technology:IRRcost}.
+The first term in the square bracket is the cost of external treatment of the waste that is not recovered. The second term is the revenue from selling the recovered material at the price $p_{m,R}^D$. A higher internal recycling efficiency $\xi_m$ therefore lowers the cost of using materials in two ways: the firm has more recycled material to sell and less waste to pay for treating. These are the two private returns to recovery behind the results of \sref{s:results:technology} and \sref{s:results:robust}.
 
 \subsection{Waste management}
 \label{s:CGE:SWM}
@@ -131,4 +131,4 @@ which is based on an advanced engineering model.\footnote{
 }
 With a target of $\beta_m=1$, the average yield $A_m/R_m$ and the marginal yield identify $\underline{\alpha}_m$ and $\overline{\alpha}_m$, and the observed recycling rates identify the cost parameters $\gamma_m^e$ and $\gamma_m^r$.
 
-Robustness analyses in \sref{s:results:backfire} and \aref{a:robust} confirm that our results in \sref{s:results} are not driven by any of our assumptions regarding elasticities of substitution, internal recycling efficiency, waste generating intensities, or technical parameters in the recycling function.
+Robustness analyses in \sref{s:results:robust} and \aref{a:robust} show that our finding of strong rebound effects in \sref{s:results} holds across our assumptions regarding elasticities of substitution, waste generating intensities, and technical parameters in the recycling function, and they show how far each assumption moves the size of the effect.

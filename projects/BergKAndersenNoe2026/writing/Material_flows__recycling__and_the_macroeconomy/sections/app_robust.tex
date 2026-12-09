@@ -1,232 +1,29 @@
 \section{Robustness}
 \label{a:robust}
-
+This appendix repeats the experiments of \sref{s:results} under alternative parameter values and alternative data. Every table reports the change in virgin and recycled material use for all experiments and the rebound rate for the experiments with an expected effect. The rebound rate of improved internal recycling of plastic (\exref{ex:results:technology:IRR}b) is left out because its expected effect is close to zero (\sref{s:results:technology}). The policy instruments are applied at the intensities of \tref{t:results:policy} in every scenario, so the two taxes lower virgin material use by exactly 1\% only in the base scenario.
 
 \subsection{Sensitivity to elasticities of substitution}
 \label{a:robust:elasticities}
-The tables report the change in virgin material use and, where an expected effect exists, the rebound rate. Some reported rates are large because the expected effect is close to zero, so a modest change in virgin material use yields a large ratio: this applies to \exref{ex:results:technology:MetalVsPlastic}b throughout and to the mandate of \exref{ex:results:policy:RCMandate} at the high elasticity in \tref{table:robust_ZMY}. For these, the change in virgin material use in the upper panel is the quantity to read across scenarios.
+Tables \ref{table:robust_ZMm}--\ref{table:robust_Z} vary the elasticities of substitution of the production structure in \fref{fig:CGE:nestZYM} one at a time, recalibrating the model for each value. No experiment changes sign. The rebound rate of improved internal recycling of metal stays between 1.03 and 1.16. It falls with the elasticity between virgin and recycled materials (1.12 to 1.07), since recycled metal then replaces virgin metal more easily, and it rises with the elasticity between material groups (1.09 to 1.12). The elasticity between domestic and foreign materials and the elasticity between the material-service aggregate and other production factors hardly matter (1.10 in all cases).
 
+The elasticity between materials and services matters the most (\tref{table:robust_ZMY}): the rebound rate of improved internal recycling of metal is 1.03 at an elasticity of 0.35 and 1.16 at 0.95, and virgin material use rises by 0.07\% and 0.39\%, respectively. The same elasticity governs how strongly the taxes work. At the rates that lower virgin material use by 1\% in the base scenario, the tax on virgin materials lowers it by 0.78\% at the low elasticity and by 1.23\% at the high elasticity, and the waste tax by 0.64\% and 1.37\%. The recycling mandate and the subsidy on recycled materials raise virgin material use in every scenario.
 
-\begin{table}
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- substitution between virgin and recycled materials $(\sigma_{zm,m})$}
-  \label{table:robust_ZMm}
-  {\footnotesize
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-      \hline
-      & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-      \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{a} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{b} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-      \hline 
-      \multirow{3}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Low ($\sigma = 2$) & 1.62& 1.44& 0.17& 0.01& -7.24& -2.68& 0.0& 0.07 \\
-      & Base ($\sigma = 3$) & 1.59& 1.41& 0.17& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-      & High ($\sigma = 4$) & 1.56& 1.38& 0.17& -0.03& -7.72& -2.53& 0.0& -0.03 \\
-      \hline
-      \multirow{3}{*}{\parbox{2.5cm}{Rebound rate}} & Low ($\sigma = 2$) & 2.27& 2.14& 84.65& 1.02& --& --& 1.05& -- \\
-      & Base ($\sigma = 3$) & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-      & High ($\sigma = 4$) & 2.22& 2.09& 82.01& 0.87& --& --& 1.05& -- \\
-      \hline
-    \end{tabularx}
-  }
-  \begin{tablenotes}
-    \footnotesize
-    \item[a] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-    \item[b] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-  \end{tablenotes}
-  \end{threeparttable}
-\end{table}
-
-\begin{table}
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- substitution between different material groups $(\sigma_{zm})$}
-  \label{table:robust_ZM}
-  {\footnotesize
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-      \hline
-      & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-      \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{a} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{b} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-      \hline 
-      \multirow{3}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Low ($\sigma = 0$) & 1.51& 1.33& 0.18& -0.02& -7.48& -2.52& 0.0& 0.02 \\
-      & Base ($\sigma = 0.1$) & 1.59& 1.41& 0.17& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-      & High ($\sigma = 0.5$) & 2.12& 1.98& 0.13& -0.02& -7.5& -2.93& 0.0& 0.03 \\
-      \hline
-      \multirow{3}{*}{\parbox{2.5cm}{Rebound rate}} & Low ($\sigma = 0$) & 2.19& 2.04& 87.35& 0.94& --& --& 1.05& -- \\
-      & Base ($\sigma = 0.1$) & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-      & High ($\sigma = 0.5$) & 2.66& 2.56& 65.69& 0.94& --& --& 1.05& -- \\
-      \hline
-    \end{tabularx}
-  }
-  \begin{tablenotes}
-    \footnotesize
-    \item[a] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-    \item[b] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-  \end{tablenotes}
-  \end{threeparttable}
-\end{table}
-
-\vspace{-1pt} % reduce vertical space between floats
-
-\begin{table}[H] % H prevents float from being pushed to the next page
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- substitution between domestic and foreign materials $(\sigma_{zv,m},\sigma_{zr,m})$}
-  \label{table:robust_ZMo}
-  {\footnotesize
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-      \hline
-      & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-      \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{a} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{b} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-      \hline 
-      \multirow{3}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Low ($\sigma = 2$) & 1.59& 1.41& 0.17& -0.02& -7.41& -2.6& 0.0& 0.02 \\
-      & Base ($\sigma = 3$) & 1.59& 1.41& 0.17& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-      & High ($\sigma = 5$) & 1.59& 1.41& 0.17& -0.02& -7.58& -2.61& 0.0& 0.01 \\
-      \hline
-      \multirow{3}{*}{\parbox{2.5cm}{Rebound rate}} & Low ($\sigma = 2$) & 2.25& 2.11& 83.2& 0.93& --& --& 1.05& -- \\
-      & Base ($\sigma = 3$) & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-      & High ($\sigma = 5$) & 2.25& 2.11& 82.72& 0.94& --& --& 1.06& -- \\
-      \hline
-    \end{tabularx}
-  }
-  \begin{tablenotes}
-    \footnotesize
-    \item[a] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-    \item[b] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-    \end{tablenotes}
-  \end{threeparttable}
-\end{table}
-
-\begin{table}
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- substitution between services and materials as well as between the service-material aggregate and the aggregate of other production factors $(\sigma_{zym},\sigma_z)$}
-  \label{table:robust_ZMY}
-  {\footnotesize
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-      \hline
-      & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-      \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{a} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{b} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-      \hline 
-      \multirow{3}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Low ($\sigma = 0.35$) & 1.23& 1.09& 0.14& -0.03& -6.15& -1.87& 0.0& -0.01 \\
-      & Base ($\sigma = 0.64$) & 1.59& 1.41& 0.17& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-      & High ($\sigma = 0.95$) & 2.08& 1.87& 0.42& 0.21& -8.65& -3.17& 0.21& 0.26 \\
-      \hline
-      \multirow{3}{*}{\parbox{2.5cm}{Rebound rate}} & Low ($\sigma = 0.35$) & 1.97& 1.86& 66.96& 0.89& --& --& 1.05& -- \\
-      & Base ($\sigma = 0.64$) & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-      & High ($\sigma = 0.95$) & 2.63& 2.47& 200.99& 1.75& --& --& 15.09& -- \\
-      \hline
-    \end{tabularx}
-  }
-  \begin{tablenotes}
-    \footnotesize
-    \item[a] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-    \item[b] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-    \end{tablenotes}
-  \end{threeparttable}
-\end{table}
-
+\input{1_tables/tab_robust_ZMm}
+\input{1_tables/tab_robust_ZM}
+\input{1_tables/tab_robust_ZMo}
+\input{1_tables/tab_robust_ZMY}
+\input{1_tables/tab_robust_Z}
 
 \subsection{Sensitivity to waste generation and recycling parameters}
 \label{a:robust:treatment_generation}
+\Tref{table:robust_WGI} evaluates the importance of the tight link between material use and waste generation for our results. Under a uniform set of waste generating intensities $\mu_{n,m}^{WG}$ of \eqref{eq:WGD:WG} in \sref{s:CGE:wasteGeneration}, every waste-generating input produces the same waste per unit of value. The rebound rate of improved internal recycling of metal is then 1.00 instead of 1.10, and virgin material use is unchanged ($-0.01$\% against 0.23\%): when waste is no longer tied to material inputs, improved internal recycling lowers the cost of all inputs and not of materials in particular, which weakens the incentive to expand material use. The waste tax (\exref{ex:results:policy:WasteTax}) loses most of its effect, since it no longer falls predominantly on materials: virgin material use falls by 0.39\% instead of 1\%, and recycled material use by 0.2\% instead of 7.7\%. The subsidy on recycled materials raises recycled material use by 0.9\% instead of 3.2\%.
 
+The internal recycling parameters $\kappa_m$ and $\xi_m$ of \eqref{eq:WGD:YR} need no separate check. Only their product is identified from the data and enters the model, and the experiments change the product directly (\aref{a:calibration:wasteGeneration}), so the results do not depend on how it is split.
 
-\Tref{table:robust_WGI} evaluates the importance of the tight link between material use and waste generation for our results. Under a uniform set of waste generating intensities $\mu_{n,m}^{WG}$ of \eqref{eq:WGD:WG} in \sref{s:CGE:wasteGeneration}, where every waste-generating input produces the same waste per unit of value, the rebound effects of the internal-recycling experiments are smaller but remain well above one (1.70 against 2.25 for \exref{ex:results:technology:IRRall}): when waste is no longer tied to material inputs, improved recovery lowers the cost of all inputs rather than of materials in particular, which weakens the incentive to expand material use. The waste tax (\exref{ex:results:policy:WasteTax}) then reduces virgin material use less, since it no longer falls predominantly on materials.
-\begin{table}
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- waste generating intensities $(\mu_{n,m}^{WG})$}
-  \label{table:robust_WGI}
-  {\footnotesize 
-  \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-    \hline
-     & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-    \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}\tnote{a}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{b} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{c} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-    \hline 
-    \multirow{2}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Baseline & 1.59& 1.41& 0.17& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-     & Uniform & 0.89& 0.79& 0.1& -0.02& -8.09& -1.1& 0.0& 0.02 \\
-    \hline
-    \multirow{2}{*}{\parbox{2.5cm}{Rebound rate}} & Baseline & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-     & Uniform & 1.7& 1.62& 48.96& 0.93& --& --& 1.06& -- \\
-    \hline
-  \end{tabularx}
-  }
-  \begin{tablenotes}
-  \footnotesize
-  \item[a] In the "Baseline" scenario, waste generating intensities are tied primarily to the use of the material inputs. In the "Uniform" all inputs except a few are assumed to produce the same amount of waste. 
-  \item[b] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-  \item[c] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-  \end{tablenotes}
-  \end{threeparttable}
-\end{table}
+\Tref{table:robust_RT} shows that the target for the $\beta_m$ parameter of \eqref{eq:WTD:Technology:A} regarding the recycling technology of solid waste management firms (see \sref{s:CGE:SWM:Technology}) is inconsequential for our results. It only affects the experiments that work through the recycling of primary waste: the rebound rate of \exref{ex:results:technology:RCEff} is between 0.86 and 0.88, and the subsidy that implements the recycling mandate is between 45 and 71\% of the price of recycled textile.
 
-\Tref{table:robust_IRE} shows that our results are largely insensitive to the size of the internal recycling efficiency parameter $\xi_m$ of \eqref{eq:WGD:YR}. The only visible differences are seen for experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic} (both involving an improved internal recycling efficiency). Here, a lower initial level leads to amplified results, i.e., larger increases in virgin material throughput and higher rebound rates.
-\begin{table}[H] % H places this table exactly here, between the two paragraphs
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- internal recycling efficiencies $(\xi_m)$}
-  \label{table:robust_IRE}
-  {\footnotesize 
-  \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-    \hline
-     & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-    \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}\tnote{a}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{b} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{c} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-    \hline 
-    \multirow{3}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Low ($-20$ p.p.) & 1.84& 1.62& 0.21& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-     & Base ($-10$ p.p.) & 1.59& 1.41& 0.17& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-     & High ($-$) & 1.42& 1.25& 0.16& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-    \hline
-    \multirow{3}{*}{\parbox{2.5cm}{Rebound rate}} & Low ($-20$ p.p.) & 2.38& 2.22& 61.19& 0.94& --& --& 1.05& -- \\
-     & Base ($-10$ p.p.) & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-     & High ($-$) & 2.16& 2.03& 94.31& 0.94& --& --& 1.05& -- \\
-    \hline
-  \end{tabularx}
-  }
-  \begin{tablenotes}
-  \footnotesize
-  \item[a] In the "Base" scenario, the internal recycling efficiency is assumed 10 percentage points lower than in the solid waste management sector. In the "Low" scenario, the internal recycling efficiency is 10 percentage points lower than this (i.e., 20 points total), while the "High" scenario assumes that the internal recycling efficiency is equal to the recycling efficiency in the solid waste management sector.
-  \item[b] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-  \item[c] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-  \end{tablenotes}
-  \end{threeparttable}
-\end{table}
-
-\Tref{table:robust_RT} shows that the target for the $\beta_m$ parameter of \eqref{eq:WTD:Technology:A} regarding the recycling technology of solid waste management firms (see \sref{s:CGE:SWM:Technology}) is inconsequential for our results, besides a very slight impact on \exref{ex:results:technology:RCEff} (improved recycling technology).
-\begin{table}
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- recycling technology of solid waste management firms (target for $\beta_m$)}
-  \label{table:robust_RT}
-  {\footnotesize 
-  \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-    \hline
-     & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-    \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}\tnote{a}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{b} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{c} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-    \hline 
-    \multirow{3}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Low ($  0.5$) & 1.59& 1.41& 0.17& -0.03& -7.48& -2.6& 0.0& 0.02 \\
-     & Base ($  1.0$) & 1.59& 1.41& 0.17& -0.02& -7.48& -2.6& 0.0& 0.02 \\
-     & High ($  1.5$) & 1.59& 1.41& 0.17& -0.01& -7.48& -2.6& 0.0& 0.02 \\
-    \hline
-    \multirow{3}{*}{\parbox{2.5cm}{Rebound rate}} & Low ($  0.5$) & 2.25& 2.11& 83.03& 0.91& --& --& 1.03& -- \\
-     & Base ($  1.0$) & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-     & High ($  1.5$) & 2.25& 2.11& 83.03& 0.95& --& --& 1.08& -- \\
-    \hline
-  \end{tabularx}
-  }
-  \begin{tablenotes}
-  \footnotesize
-  \item[a] Scenarios look into the target vector for the parameter $\beta_m$. As explained in \aref{a:calibration:SWM}, the actual value of $\beta_m$ is changed for most material groups $m$ in the calibration to ensure that the model fits average and marginal recycling intensities.
-  \item[b] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-  \item[c] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-  \end{tablenotes}
-  \end{threeparttable}
-\end{table}
+\input{1_tables/tab_robust_WGI}
+\input{1_tables/tab_robust_RT}
 
 \subsection{Sensitivity to the general waste management service}
 \label{a:robust:wasteservice}
@@ -234,81 +31,24 @@ The material groups that we track account for 2.1 of the 25.1 billion DKK that a
 
 Here we consider the opposite extreme, where the whole service is tied to the tracked waste. Each sector buys the general service in fixed proportion to the tonnes of tracked waste that it sends to external treatment, with the proportion calibrated to the sector's payments in the base year. The payments to solid waste management firms are the same in the two versions; what differs is the cost of having one more tonne treated externally. For metal, this cost is between 0.1 and 2.7 DKK per kg across sectors in the main version. In the tied version it is 19 DKK per kg in the manufacture of metal products and 61 DKK per kg in the public sector, several times the price of the recycled material itself. We regard this as an upper bound, since the 22.9 billion DKK then pay for the 1.5 million tonnes of tracked waste that are not treated at home, against around 12 million tonnes of waste treated in Denmark.
 
-\Tref{table:robust_wasteservice} compares the two versions. With the service tied to tracked waste, each tonne recycled internally saves a large waste management cost, so improved internal recycling lowers production costs by much more. For metal, real gross output rises by 0.07 instead of 0.03\%, virgin material use by 1.79 instead of 0.23\%, and the rebound rate is 1.76 instead of 1.10. Internal recycling of paper backfires in the tied version (1.50 against 0.94). When the improvement is costly, the rebound rate reaches one at a cost share of 1.01 instead of 0.55. The cost share is measured relative to the private gain, which includes the avoided cost of external treatment, so the same cost share is a much larger resource cost in the tied version. In both versions, backfire requires that the improvement is privately profitable at baseline prices or close to it.
+\Tref{table:robust_wasteservice} compares the two versions. With the service tied to tracked waste, each tonne recycled internally saves a large waste management cost, so improved internal recycling lowers production costs by much more. For metal, real gross output rises by 0.07 instead of 0.03\%, virgin material use by 1.79 instead of 0.23\%, and the rebound rate is 1.76 instead of 1.10. Internal recycling of paper backfires in the tied version (1.50 against 0.94). When the improvement is costly, the rebound rate reaches one at a cost share of 1.01 instead of 0.55 (\sref{s:results:robust}). The cost share is measured relative to the private gain, which includes the avoided cost of external treatment, so the same cost share is a much larger resource cost in the tied version. In both versions, backfire requires that the improvement is privately profitable at baseline prices or close to it.
 
-The improved recycling technology for primary waste is hardly affected (0.90 against 0.87). The two taxes reduce virgin material use by somewhat less in the tied version, and recycled material use responds much less to the instruments: by 3.6 instead of 6.0\% to the tax on virgin materials, and by 2.0 instead of 13.1\% to the subsidy on recycled materials. The cost of waste management is then large relative to material prices and falls on virgin and recycled inputs alike, so a given tax or subsidy changes the relative cost of the two by less. For the same reason, the subsidy that implements the recycling mandate is around three times as large. No policy instrument changes sign.
+The improved recycling technology for primary waste is hardly affected (0.90 against 0.87). At the same rates, the two taxes reduce virgin material use by somewhat less in the tied version (0.85 and 0.89\% instead of 1\%), and recycled material use responds much less to the instruments: by 0.4 instead of 0.7\% to the tax on virgin materials, and by 0.9 instead of 3.2\% to the subsidy on recycled materials. The cost of waste management is then large relative to material prices and falls on virgin and recycled inputs alike, so a given tax or subsidy changes the relative cost of the two by less. For the same reason, the subsidy that implements the recycling mandate is around three times as large. No policy instrument changes sign.
 
 \input{1_tables/tab_robust_wasteservice}
 
 \subsection{Sensitivity to markups}
 \label{a:robust:markups}
-Firms in the numerical model set prices as a markup over marginal cost, and the markups are calibrated to match observed profits in the base year (\sref{s:CGE:production}). \Tref{table:robust_markup} reports how the results depend on them. We scale all markups towards zero by 10\%, 50\% and 100\% as a permanent shock in the base year, solve the model, and use the resulting path as a new baseline against which we run the seven experiments. Removing the markups altogether raises real GDP in 2030 by 13.0\%, virgin material use by 21\% and recycled material use by 17\%, which lowers the share of recycled materials by 0.5 percentage points. It barely moves the experiments. No experiment changes sign, apart from the recycled material subsidy, whose effect on virgin material use is close to zero in every case. The rebound rate of improved internal recycling for all materials rises from 2.25 to 2.27. The markups therefore mainly affect the level of activity, not the margins between virgin and recycled materials that drive the rebound effect.
-\begin{table}
-  \centering
-  \begin{threeparttable}
-  \caption{Robustness -- markups}
-  \label{table:robust_markup}
-  {\footnotesize
-    \renewcommand{\arraystretch}{1.5}
-    \begin{tabularx}{\textwidth}{|p{2.5cm}|p{2.5cm}|YYYYYYYY|}
-      \hline
-      & & \multicolumn{8}{c|}{\textbf{Experiment}} \\ \cline{3-10}
-      \multicolumn{1}{|c|}{\textbf{Variable}} & \multicolumn{1}{c|}{\textbf{Scenario}} & \ref{ex:results:technology:IRRall} & \ref{ex:results:technology:MetalVsPlastic}a\tnote{a} & \ref{ex:results:technology:MetalVsPlastic}b\tnote{b} & \ref{ex:results:technology:RCEff} & \ref{ex:results:policy:Vtax} & \ref{ex:results:policy:WasteTax} & \ref{ex:results:policy:RCMandate} & \ref{ex:results:policy:SubsidyRecyc} \\
-      \hline
-      \multirow{4}{*}{\parbox{2.5cm}{Change in the virgin material throughput (\%)}} & Base & 1.59& 1.41& 0.17& -0.02& -7.48& -2.60& 0.0& 0.02 \\
-      & $-10$\% & 1.58& 1.40& 0.17& -0.02& -7.42& -2.59& 0.0& 0.02 \\
-      & $-50$\% & 1.54& 1.37& 0.16& -0.02& -7.20& -2.55& 0.0& 0.01 \\
-      & No markups & 1.50& 1.34& 0.16& -0.02& -6.92& -2.49& 0.0& -0.0 \\
-      \hline
-      \multirow{4}{*}{\parbox{2.5cm}{Rebound rate}} & Base & 2.25& 2.11& 83.03& 0.94& --& --& 1.05& -- \\
-      & $-10$\% & 2.25& 2.11& 83.87& 0.94& --& --& 1.05& -- \\
-      & $-50$\% & 2.26& 2.12& 87.58& 0.93& --& --& 1.05& -- \\
-      & No markups & 2.27& 2.13& 93.26& 0.94& --& --& 1.05& -- \\
-      \hline
-    \end{tabularx}
-  }
-  \begin{tablenotes}
-    \footnotesize
-    \item Note: Scenarios scale every sector's markup towards zero by the stated share, permanently from the base year; results are changes relative to the corresponding baseline in 2030.
-    \item[a] \Exref{ex:results:technology:MetalVsPlastic}a refers to the increase in internal recycling efficiency of metal only.
-    \item[b] \Exref{ex:results:technology:MetalVsPlastic}b refers to the increase in internal recycling efficiency of plastic only.
-  \end{tablenotes}
-  \end{threeparttable}
-\end{table}
+Firms in the numerical model set prices as a markup over marginal cost, and the markups are calibrated to match observed profits in the base year (\sref{s:CGE:production}). \Tref{table:robust_markup} reports how the results depend on them. We scale all markups towards zero by 10\%, 50\% and 100\% as a permanent shock in the base year, solve the model, and use the resulting path as a new baseline against which we run the experiments. Removing the markups altogether raises real gross output in 2030 by 12.7\% and the use of virgin and recycled materials by 23\% each, which leaves the share of recycled materials nearly unchanged. It barely moves the experiments. No experiment changes sign, and the rebound rate of improved internal recycling of metal falls from 1.10 to 1.09. The markups therefore mainly affect the level of activity, not the margins between virgin and recycled materials that drive the rebound effect.
+
+\input{1_tables/tab_robust_markup}
 
 \subsection{Sensitivity to the base year}
 \label{a:robust:baseyear}
 The main version of the model combines input-output data for 2019 with the material flow accounts for 2020, the only year for which the detailed accounts are available (\sref{s:data:PSUTs}). We calibrate the monetary data to 2019 because the economy in 2020 was shaped by the COVID-19 pandemic. As a check, we recalibrate the whole model to the input-output data for 2020, so that market values and physical quantities refer to the same year, and rerun all experiments. The material quantities, the material prices, the waste treatment data and all parameters are the same in the two versions; only the monetary data change.
 
-\paragraph{What changes from 2019 to 2020.}
-The material flows are allocated to industries within the 2020 instead of the 2019 input-output table. The material-using industries look much the same in both years: their shares of total output barely move, and so does the share of materials in their costs (6.96 against 6.90\% for metal products, 10.58 against 10.48\% for rubber and plastic products). The main difference is trade. Exports fell by more than production in 2020, so the export share of industry output is 25.7 instead of 26.4\%, and that of metal products 32.2 instead of 33.1\% (\fref{fig:robust:baseyear:mechanism}a).
+The material flows are then allocated to industries within the 2020 instead of the 2019 input-output table. The material-using industries look much the same in both years: their shares of total output barely move, and so does the share of materials in their costs (6.96 against 6.90\% for metal products, 10.58 against 10.48\% for rubber and plastic products). The main difference is trade. Exports fell by more than production in 2020, so the export share of industry output is 25.7 instead of 26.4\%, and that of metal products 32.2 instead of 33.1\%.
 
-\paragraph{Results.}
-\Tref{table:robust_baseyear} and \fref{fig:robust:baseyear:effects} compare the two versions. No experiment changes sign, and the ranking of the experiments by their rebound rates is the same. The effects of improved internal recycling are somewhat smaller with 2020 as the base year: virgin material use rises by 1.48 instead of 1.59\% in \exref{ex:results:technology:IRRall}, and the rebound rate is 2.18 instead of 2.25 (2.05 instead of 2.11 for metal alone). The rate for \exref{ex:results:technology:MetalVsPlastic}b falls from 83.0 to 74.8, but its expected effect is close to zero (\sref{s:results:technology}), so the ratio moves a lot for a small change in virgin material use. The improved recycling technology, the recycling mandate and the policy instruments are practically unchanged; the virgin material tax, for instance, reduces virgin material use by 7.54 instead of 7.48\%, and the effects on real GDP differ by less than 0.01 percentage points.
-
-\paragraph{Why the rebound is smaller.}
-The rebound from improved internal recycling arises because cheaper materials lower the cost of material-intensive production, above all of metal products, which then expands. A large part of that expansion is sold abroad, and export demand is the most price-elastic part of demand in the model. With a smaller export share in 2020, the same fall in costs expands metal production by less: output rises by 1.24 instead of 1.36\% and exports by 2.32 instead of 2.51\% in 2030 (\fref{fig:robust:baseyear:mechanism}b). Because the material flows are the same in both versions, the expected saving of virgin materials is almost the same ($-29.7$ against $-29.4$ thousand tonnes in 2030), so the smaller expansion translates directly into a lower rebound rate. The increase in virgin material use is 4\% smaller in tonnes; it is 7\% smaller in percent because the baseline level of virgin material use in 2030 is 2.6\% higher in the 2020 version. The base year thus affects the size of the rebound through how exposed the material-intensive industries are to foreign demand, but not the conclusion that improved internal recycling raises virgin material use.
+\Tref{table:robust_baseyear} compares the two versions. The results are practically the same. No experiment changes sign, the rebound rate of improved internal recycling of metal is 1.10 in both versions, and that of the improved recycling technology for primary waste is 0.86 instead of 0.87. At the same rates, the tax on virgin materials and the waste tax lower virgin material use by 0.99\% each instead of 1\%.
 
 \input{1_tables/tab_robust_baseyear}
-
-\begin{figure}
-  \centering
-  \caption{Robustness -- base year: effects of the experiments in 2030}
-  \label{fig:robust:baseyear:effects}
-  \includegraphics[width=\textwidth]{1_figures/Results_Nov26/Robust_BaseYear_Effects.pdf}
-  \caption*{
-    \footnotesize
-    Note: (a) Percentage change in economy-wide virgin material use relative to the baseline. (b) Rebound rates of the experiments with an expected effect; the rate of \exref{ex:results:technology:MetalVsPlastic}b (83.0 and 74.8) is left out for scale. The rate of one marks full offset of the expected saving.
-  }
-\end{figure}
-
-\begin{figure}
-  \centering
-  \caption{Robustness -- base year: exports and the expansion of metal production}
-  \label{fig:robust:baseyear:mechanism}
-  \includegraphics[width=\textwidth]{1_figures/Results_Nov26/Robust_BaseYear_Mechanism.pdf}
-  \caption*{
-    \footnotesize
-    Note: (a) Exports in percent of output in the base-year input-output data, by manufacturing industry and for all industries. (b) Percentage change in the output and exports of metal products in 2030 after improved internal recycling of all materials [\exref{ex:results:technology:IRRall}].
-    }
-\end{figure}

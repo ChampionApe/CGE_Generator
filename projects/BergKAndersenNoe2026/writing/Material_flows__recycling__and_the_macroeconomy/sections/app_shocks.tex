@@ -4,35 +4,33 @@ To evaluate our experiments in \sref{s:results}, we always measure how the shock
 
 \subsection{Improved internal recycling efficiency}
 \label{a:shocks:technology:IRR}
-For our first two experiments of \sref{s:results:technology}, we consider a technological shock where the parameter $\xi_m$ of \eqref{eq:WGD:YR} increases by 5 percentage points either simultaneously for all internally recycled material groups $m\in\{\text{metal, paper, plastic}\}$ (\exref{ex:results:technology:IRRall}) or separately for metal and plastic, respectively (\exref{ex:results:technology:MetalVsPlastic}).
+In \exref{ex:results:technology:IRR}, the share of generated waste that is recycled internally, $\kappa_m\xi_m$ in \eqref{eq:WGD:YR}, increases by 5 percentage points in every sector that recycles material group $m$ internally. The shock is applied to one material group at a time: metal, plastic, and paper. Only the product $\kappa_m\xi_m$ enters the model (\aref{a:calibration:wasteGeneration}), so the shock does not depend on how the share splits into $\kappa_m$ and $\xi_m$.
 
-To measure the rebound effect for experiments \ref{ex:results:technology:IRRall} and \ref{ex:results:technology:MetalVsPlastic}, we first need to define the expected effect. Given $\kappa_m$ and the generated waste $W_m^G$ of \eqref{eq:WGD:YR}, both held at their baseline levels, the output of recycled materials increases by:
+To measure the rebound effect, we first need to define the expected effect. With the generated waste $W_m^G$ of \eqref{eq:WGD:YR} held at its baseline level, the output of recycled materials increases by:
 \begin{align}
   \label{eq:shocks:technology:IRR:YR}
-  \Delta Y_{m,R} = \Delta \xi_m \kappa_m W_m^G,
+  \Delta Y_{m,R} = \Delta\left(\kappa_m\xi_m\right) W_m^G,
 \end{align}
 while the waste mass sent to external treatment falls by the same amount, cf. \eqref{eq:WGD:W}. How much virgin material this additional supply is expected to release depends on how much virgin material one tonne of recycled material replaces. Virgin and recycled materials are imperfect substitutes within the material nest of \fref{fig:CGE:nestZYM}, and at the calibrated optimum the marginal rate of technical substitution between them equals their relative price, cf. \sref{s:CGE:production}. Holding output and relative prices fixed, the ceteris paribus reduction in virgin material use is therefore
 \begin{align}
   \label{eq:shocks:technology:IRR:expected}
   \Delta_m^{\text{exp}} \equiv -\dfrac{p_{m,R}}{p_{m,V}}\Delta Y_{m,R},
 \end{align}
-where $p_{m,R}/p_{m,V}$ is the baseline price ratio for material group $m$, computed as a quantity-weighted average over domestic and imported materials. Because recycled materials trade below virgin materials in every group (\tref{t:data:prices}), a tonne of recovered scrap is expected to displace less than a tonne of virgin material.
+where $p_{m,R}/p_{m,V}$ is the baseline price ratio for material group $m$, computed as a quantity-weighted average over domestic and imported materials. Because recycled materials trade below virgin materials in every group (\tref{t:data:prices}), a tonne of additional recycled material is expected to displace less than a tonne of virgin material.
 
 Letting $\Delta_m^{\text{T}}$ denote the economy-wide reduction in use of virgin materials of type $m$, the rebound rate is found by inserting \eqref{eq:shocks:technology:IRR:YR} and \eqref{eq:shocks:technology:IRR:expected} in \eqref{eq:Rebound}. \Aref{a:benchmark} reports the rebound rates obtained under the alternative convention $\Delta_m^{\text{exp}} = -\Delta Y_{m,R}$, in which one tonne of recycled material is assumed to displace one tonne of virgin material.
 
 \subsection{Costly internal recycling}
 \label{a:shocks:technology:IRRcost}
-In \sref{s:results:technology:IRRcost}, the improvement of \exref{ex:results:technology:IRRall} is made costly. Each additional tonne recovered in-house requires $\gamma_{i,m}$ units of the domestic residual waste management service $Y_W^D$ of \sref{s:CGE:wasteGeneration}, so that the firm's demand for this service and its marginal cost of waste generation, \eqref{eq:WGD:pWn}, gain the terms
+In \sref{s:results:robust}, the improvement of \exref{ex:results:technology:IRR}a is made costly. Each additional tonne recycled internally costs the firm $\gamma_{i,m}$ in value. The cost is deducted from the firm's result, so the improvement absorbs resources, and the firm's marginal cost of waste generation, \eqref{eq:WGD:pWn}, gains the term
 \begin{align*}
-  \Delta Y_{W}^{D} = \sum_m \gamma_{i,m}\,\kappa_{i,m}\left(\xi_{i,m}-\xi_{i,m}^0\right)W_{i,m}^G
-  \qquad\text{and}\qquad
-  \Delta p_n^W = \sum_m \mu_{n,m}^{WG}\,\kappa_{i,m}\left(\xi_{i,m}-\xi_{i,m}^0\right)\gamma_{i,m}\,p_W^D,
+  \Delta p_n^W = \sum_m \mu_{n,m}^{WG}\left(\kappa_{i,m}\xi_{i,m}-\kappa_{i,m}^0\xi_{i,m}^0\right)\gamma_{i,m},
 \end{align*}
-where $\xi_{i,m}^0$ is the baseline efficiency. Both terms vanish in the baseline, so no recalibration is involved. The cost is parameterized relative to the private gain from recovering one more tonne, the recycled material price plus the avoided external treatment cost $p_m^{W,ext}$ of \sref{s:CGE:wasteGeneration}, evaluated at baseline prices:
+where $\kappa_{i,m}^0\xi_{i,m}^0$ is the baseline share. The term vanishes in the baseline, so no recalibration is involved. The cost is parameterized relative to the private gain from recycling one more tonne internally, the recycled material price plus the avoided external treatment cost $p_{i,m}^{W,ext}$ of \sref{s:CGE:wasteGeneration}, evaluated at baseline prices:
 \begin{align*}
-  \gamma_{i,m}\,p_W^D = c\left(p_{m,R}^D + p_{i,m}^{W,ext}\right).
+  \gamma_{i,m} = c\left(p_{m,R}^D + p_{i,m}^{W,ext}\right).
 \end{align*}
-Thus $c=0$ reproduces \exref{ex:results:technology:IRRall}, and at $c=1$ the improvement exactly breaks even for the firm. The expected effect \eqref{eq:shocks:technology:IRR:expected} is unchanged by the cost.
+Thus $c=0$ reproduces \exref{ex:results:technology:IRR}a, and at $c=1$ the improvement exactly breaks even for the firm. The expected effect \eqref{eq:shocks:technology:IRR:expected} is unchanged by the cost.
 
 \subsection{Endogenous supply of virgin materials}
 \label{a:shocks:virginSupply}
@@ -48,25 +46,24 @@ The same price enters foreign demand for the corresponding domestic material, so
 \begin{table}
   \centering
   \begin{threeparttable}
-    \caption{Improved internal recycling [\exref{ex:results:technology:IRRall}] with an upward-sloping supply of virgin materials, 2030}
+    \caption{Improved internal recycling of metal [\exref{ex:results:technology:IRR}a] with an upward-sloping supply of virgin materials, 2030}
     \label{t:results:virginSupply}
     \footnotesize
-    \begin{tabular}{lrrrrrr}
+    \begin{tabular}{lrrrr}
     \toprule
-    & \multicolumn{4}{c}{Change in virgin material use (\%)} & & \\
-    \cmidrule(lr){2-5}
-    $\psi$ & $c=0$ & $c=0.5$ & $c=1$ & $c=1.5$ & Rebound rate, $c=0$ & $c^*$ \\
+    & \multicolumn{2}{c}{Change in virgin material use (\%)} & \multicolumn{2}{c}{Rebound rate} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+    $\psi$ & $c=0$ & $c=1$ & $c=0$ & $c=1$ \\
     \midrule
-    $0$ & 1.59 & 0.78 & 0.02 & -0.70 & 2.25 & 1.02 \\
-    $0.25$ & 1.38 & 0.68 & 0.02 & -0.62 & 2.09 & 1.02 \\
-    $0.5$ & 1.23 & 0.60 & 0.02 & -0.55 & 1.97 & 1.02 \\
-    $1$ & 1.00 & 0.49 & 0.01 & -0.45 & 1.79 & 1.02 \\
-    $2$ & 0.74 & 0.36 & 0.01 & -0.34 & 1.58 & 1.02 \\
+    $0$ & 0.23 & $-0.18$ & 1.10 & 0.92 \\
+    $0.5$ & 0.16 & $-0.13$ & 1.07 & 0.94 \\
+    $1$ & 0.12 & $-0.10$ & 1.05 & 0.96 \\
+    $2$ & 0.08 & $-0.07$ & 1.04 & 0.97 \\
     \bottomrule
     \end{tabular}
     \caption*{
       \footnotesize
-      Note: $\psi$ is the elasticity of the virgin material supply price with respect to virgin material use, \eqref{eq:results:virginSupply}; $\psi=0$ is the model of \sref{s:results:technology}. $c$ is the cost share of \sref{s:results:technology:IRRcost}, and $c^*$ the cost share at which the change in virgin material use crosses zero.
+      Note: $\psi$ is the elasticity of the virgin material supply price with respect to virgin material use, \eqref{eq:results:virginSupply}; $\psi=0$ is the model of \sref{s:results:technology}. $c$ is the cost share of \aref{a:shocks:technology:IRRcost}.
     }
   \end{threeparttable}
 \end{table}
@@ -79,26 +76,10 @@ Specifically, take $\overline{R}_m$ and $\zeta_m$ as given, and use equations \e
 
 \subsection{Mandate to increase recycling rate of primary waste}
 \label{a:shocks:policy:RCMandate}
-\Exref{ex:results:policy:RCMandate} mimics a mandate to increase the recycling rate of primary textile waste. The shock is implemented as a subsidy on recycled textile from the domestic solid waste management sector that is sufficient to increase its recycling of primary textile waste to $50\%$. Specifically, we target $R_{\text{textile}}/\overline{R}_{\text{textile}}$ to increase it from baseline roughly $27$\%.
+\Exref{ex:results:policy:RCMandate} requires that the solid waste management sector recycles 50\% of the recyclable primary textile waste, $R_{\text{textile}}/\overline{R}_{\text{textile}}$ in \eqref{eq:WTD:Technology:A}, up from 26\% in the baseline. The requirement holds in all years. A subsidy on the recycled textile that the domestic solid waste management sector supplies adjusts such that the target is met in general equilibrium, and the public budget pays for it. The required subsidy is 55\% of the price of recycled textile in 2030.
 
-The expected effect is that a higher $R_m$ increases the supply of recycled material $A_m$, cf. \eqref{eq:WTD:Technology:A}, displacing virgin materials at the relative price of the two as in \eqref{eq:shocks:technology:IRR:expected}. From \eqref{eq:WTD:opt:r}, we can write:
-\begin{align*}
-    \zeta_{m} = \overline{\alpha}_m-(\overline{\alpha}_m-\underline{\alpha}_m)\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}.
-\end{align*}
-With prices being set as a markup $\kappa$ over marginal costs, the marginal cost as a function of an ad valorem tax $\tau$ and the equilibrium price is given by:
-\begin{align*}
-    mc_{m, R}^D = p_{m,R}^D \frac{1-\tau(1+\kappa)}{1+\kappa}.
-\end{align*}
-From \eqref{eq:WTD:opt:r}, we can then compute the subsidy that, in partial equilibrium, ensures this new recycling rate for textile, given the condition
-\begin{align*}
-    p_{m,R}^D \frac{1-\tau(1+\kappa)}{1+\kappa} = \frac{p_{zw}(\gamma_m^r-\gamma_m^e)+\gamma_m^{we} p_{we}^D}{\overline{\alpha}_m-(\overline{\alpha}_m-\underline{\alpha}_m)\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}},
-\end{align*}
-such that we can compute the subsidy $\tau$ that ensures 
-\begin{align*}
-    \tau = \frac{1}{1+\kappa}-\frac{p_{zw}(\gamma_m^r-\gamma_m^e)+\gamma_m^{we} p_{we}^D}{p_{m,R}^D\left(\overline{\alpha}_m-(\overline{\alpha}_m-\underline{\alpha}_m)\left(\frac{R_m}{\overline{R}_m}\right)^{\beta_m}\right)}
-\end{align*}
-We note that in general equilibrium, prices such as $p_{m,R}^D, p_{zw}, p_{we}^D$ can change such that the resulting recycling rate may differ from the target.
+In a variant, there is no subsidy. The solid waste management sector is required to meet the target, the shadow value of the requirement enters its recycling choice \eqref{eq:WTD:opt:r}, and the additional cost passes into the price of its waste management services. The shadow value is 1.4 DKK per kilogram of recycled textile, the fee for treating textile waste rises by 0.7\%, and virgin material use rises by 0.001\% against 0.002\% with the subsidy.
 
 \subsection{Price instruments}
 \label{a:shocks:policy:priceInstruments}
-No well-defined rebound effect exists regarding pure price instruments for inputs. Thus, we can only use the change in virgin material use $\Delta_m^{\text{T}}$ to evaluate the effects of a tax or subsidy on material use. This applies to the virgin material tax in \exref{ex:results:policy:Vtax}, the waste tax in \exref{ex:results:policy:WasteTax}, and the recycled material subsidy in \exref{ex:results:policy:SubsidyRecyc}.
+No well-defined rebound effect exists regarding pure price instruments for inputs. Thus, we can only use the change in virgin material use $\Delta_m^{\text{T}}$ to evaluate the effects of a tax or subsidy on material use. This applies to the virgin material tax in \exref{ex:results:policy:Vtax}, the waste tax in \exref{ex:results:policy:WasteTax}, and the recycled material subsidy in \exref{ex:results:policy:SubsidyRecyc}, and we evaluate the recycling mandate of \exref{ex:results:policy:RCMandate} in the same way. The rates of the two taxes are found by a secant search on the rate such that economy-wide virgin material use in 2030 is 1\% below the baseline.

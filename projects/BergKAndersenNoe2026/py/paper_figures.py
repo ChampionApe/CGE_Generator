@@ -61,12 +61,19 @@ RESULTS = {  # file name: key in the shocks dictionary
 }
 
 
+CHECKED = {'IRRmetal': '1a', 'IRRplastic': '1b', 'IRRpaper': '1c', 'RCEff': '2', 'taxVirgin': '3', 'taxWasteGen': '4', 'RCmandate': '5',
+		   'subsidyRecycledInputs': '6'}
+
 def results_figures(shocks=None, outdir=RESULTS_FIGS):
 	shocks = shocks if shocks is not None else load_shocks()
 	os.makedirs(outdir, exist_ok=True)
 	matched = os.path.join(PROJ, 'results', 'vMain_shocks_matched')  # the two taxes at the rates that lower virgin use by 1 % (notes/stage5/sec5_runs.py)
 	if os.path.exists(matched):
 		shocks = dict(shocks, **{k: v for k, v in load_shocks(matched).items() if k != 'rates'})
+	checked = os.path.join(PROJ, 'results', 'vMain_shocks_checked')  # every experiment at the intensities of section 5, solver status checked (notes/stage5/robust_runs.py)
+	if os.path.exists(checked):
+		c = load_shocks(checked)
+		shocks = dict(shocks, **{k: c[e] for k, e in CHECKED.items() if e in c})
 	for fname, key in RESULTS.items():
 		fig, ax = plt.subplots(figsize=(fs.HALF, 2.6))
 		fs.hbar_materials(ax, composition(shocks[key]))

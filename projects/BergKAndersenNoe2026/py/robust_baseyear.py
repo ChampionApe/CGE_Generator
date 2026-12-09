@@ -6,7 +6,7 @@
 Writes, for the appendix on the base year:
     1_figures/Results_Nov26/Robust_BaseYear_Effects.pdf     (a) change in virgin use, (b) rebound rate, 2030
     1_figures/Results_Nov26/Robust_BaseYear_Mechanism.pdf   (a) export shares in the base year, (b) metal sector in exp. 1
-    sections/tab_robust_baseyear.tex                       the appendix table (generated; \input in app_robust.tex)
+    1_tables/tab_robust_baseyear.tex                       the appendix table (generated; \input in app_robust.tex)
     notes/stage4/robust_baseyear_effects.csv, robust_baseyear_structure.csv   every number used in the table and text
 Run in the GAMS46 environment with PYTHONUTF8=1 (the results pickles hold model objects; no solve).
 """
@@ -74,7 +74,7 @@ def hbar_variants(ax, df, xlabel, labels, fmt = None):
 	ax.set_xlim(lo - (0.22*span if lo < 0 else 0), hi + 0.15*span) # room for the value labels on both sides
 	ax.set_xlabel(xlabel)
 
-TABLE = os.path.join(PROJ, 'writing', 'Material_flows__recycling__and_the_macroeconomy', 'sections', 'tab_robust_baseyear.tex')
+TABLE = os.path.join(PROJ, 'writing', 'Material_flows__recycling__and_the_macroeconomy', '1_tables', 'tab_robust_baseyear.tex')
 COLS = list(EXPS)  # order of the experiment columns, as in the other robustness tables
 
 def writeTable(e0, e1, lab0 = 'Base year 2019', lab1 = 'Base year 2020'):

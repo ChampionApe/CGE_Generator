@@ -379,3 +379,33 @@ shocks, benchmark, welfare and robustness tables); rerun `vRbstA_L` and `vRbstC_
 - Text of 5.3 adjusted to the figure. New sentence: at break-even all versions lie between 0.92 and 1.01, so the
   assumptions mainly move the rebound effect of cheap improvements.
 - `Robust_Range.pdf` and `Robust_Cost.pdf` are still written by the script but no longer used in the draft.
+
+### 2026-12-09 (cont. 2): text outside section 5, solver checks, robustness appendix regenerated
+
+- `Model.solve` returns a database also when GAMS stops without a solution. `notes/stage5/solvecheck.py` reads the
+  solver and model status from the newest listing file; `notes/stage5/robust_runs.py` runs every experiment in the main
+  version and in every robustness version with that check (`robust_runs.csv`, `results/vMain_shocks_checked`).
+- Finding: the main version run of the subsidy on recycled inputs at 10% was never a solution (model status 6,
+  intermediate infeasible), so the +13.1% recycled use and +0.11% virgin use were wrong. Reason
+  (`check_subsidy3.py`): in the sector "other" the price of recycled metal net of scrap revenue is 13% of the market
+  price (25% in energy), so a 10% subsidy on the price cuts the net cost by about 80%. Experiment 6 is now a 5% subsidy,
+  which solves from the baseline: virgin +0.13%, recycled +3.17%, real gross output +0.012%. All other main version
+  experiments pass the check and reproduce the stored numbers. All 152 rows of `robust_runs.csv` pass.
+- Robustness appendix: all tables are generated (`notes/stage5/robust_tables.py` -> `1_tables/tab_robust_*.tex`) with
+  the new experiment numbers, the instruments at the intensities of section 5, and recycled use added. New table for
+  the elasticity between the material-service aggregate and other factors. The table on the split of κξ is dropped
+  (identical by construction), and so are the two base year figures and the paragraph on why the rebound was smaller
+  (1.10 in both base years now). `py/robust_baseyear.py` and `notes/stage5/table_tied.py` no longer feed the paper.
+- Metal rebound across checks: virgin/recycled elasticity 2 to 4: 1.12 to 1.07; material groups: 1.09 to 1.12;
+  domestic/foreign: 1.10; materials/services 0.35 to 0.95: 1.03 to 1.16 (1.16, not 1.17 as written before); material-service
+  aggregate/other factors: 1.09 to 1.10; uniform intensities 1.00; β: 1.10; base year 2020: 1.10; no markups: 1.09.
+- Text outside section 5: abstract and introduction (rebound close to one), model section references, appendices on
+  shocks (κξ shock, cost deducted from the firm's result, mandate with endogenous subsidy, supply table), benchmark
+  (1a 1.10 / 1.06, 1b 3.65 / 1.38, 1c 0.94 / 0.99, 2 0.87 / 0.97), welfare (new table; the check with a higher export
+  elasticity is not rerun and its numbers are removed). Alias labels removed from `results.tex`.
+- `sections/tab_robust_baseyear.tex` moved to `1_tables/` to match the shared Overleaf project.
+- Push to the shared project was refused (four files edited online by Peter on 7 December). Those edits are all in the
+  local history (online versions identical to commit fced3b2), so a forced push loses nothing; waiting for the go-ahead.
+
+**Next.** Forced push to shared when confirmed. Open: whether 5% is the rate we want for experiment 6; rerun the
+terms-of-trade check for the welfare appendix if we want the numbers back.

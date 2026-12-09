@@ -37,8 +37,6 @@ We first consider technological improvements that come at no cost. One can think
 % EXPERIMENT 1
 \begin{experiment}[Improved internal recycling of one material]
   \label{ex:results:technology:IRR}
-  \label{ex:results:technology:IRRall}
-  \label{ex:results:technology:MetalVsPlastic}
   Considering \eqref{eq:WGD:YR}, we increase the share of generated waste that is recycled internally, $\kappa_m\xi_m$, by 5 percentage points in every sector that recycles the material internally. We apply the shock to one material group at a time: (a) metal, (b) plastic, and (c) paper.
 \end{experiment}
 \noindent
@@ -114,7 +112,6 @@ The rebound effect in \exref{ex:results:technology:RCEff} is weaker than for int
 
 \subsection{Policy instruments}
 \label{s:results:policy}
-\label{s:results:policy:matched}
 The policy instruments change virgin material use through economic behavior alone and have no ceteris paribus effect (\sref{s:intro:rebound}), so we evaluate them by the change in virgin material use itself. Where possible, we evaluate the instruments at the rates that achieve a 1\% reduction in virgin material use in 2030 to make them comparable. For experiments \ref{ex:results:policy:RCMandate} and \ref{ex:results:policy:SubsidyRecyc}, no policy rate achieves this reduction: both instruments backfire and increase virgin material use, so we evaluate them at simple illustrative rates. \Tref{t:results:policy} collects the aggregate effects and \fref{fig:results:policy} shows the changes by material group.
 
 \begin{table}
@@ -122,7 +119,6 @@ The policy instruments change virgin material use through economic behavior alon
   \begin{threeparttable}
     \caption{Aggregate effects of the policy instruments, 2030}
     \label{t:results:policy}
-    \label{t:welfare:matched}
     \footnotesize
     \begin{tabular}{llrrrr}
     \toprule
@@ -134,7 +130,7 @@ The policy instruments change virgin material use through economic behavior alon
     \ref{ex:results:policy:WasteTax} & Tax rate of 3.46\% & $-1.00$ & $-23.2$ & $-7.73$ & $-0.080$ \\
     \addlinespace
     \ref{ex:results:policy:RCMandate} & Target of 50\% & 0.002 & 0.05 & 0.02 & 0.000 \\
-    \ref{ex:results:policy:SubsidyRecyc} & Subsidy rate of 10\% & 0.11 & 2.5 & 13.13 & 0.018 \\
+    \ref{ex:results:policy:SubsidyRecyc} & Subsidy rate of 5\% & 0.13 & 3.0 & 3.17 & 0.012 \\
     \bottomrule
     \end{tabular}
     \caption*{
@@ -208,25 +204,21 @@ The mandate therefore has no effect on virgin material use. This contrasts stand
 % EXPERIMENT 6
 \begin{experiment}[Subsidy on recycled material use]
   \label{ex:results:policy:SubsidyRecyc}
-  We introduce a subsidy on recycled material inputs in the production process. Specifically, the subsidy reduces the cost of all domestic use of recycled materials by 10$\%$.
+  We introduce a subsidy on recycled material inputs in the production process. Specifically, the subsidy reduces the price of all domestic use of recycled materials by 5$\%$.
 \end{experiment}
 \noindent
-As shown in panel (d) of \fref{fig:results:policy}, the subsidy raises recycled material use by 13.1\%, driven by metal, and it raises total material use in every material group. Virgin material use does not fall: it rises by 0.11\%. Intuitively, the subsidy not only reduces the cost of recycled materials, it also reduces the cost of the aggregate material input. The associated scale effect outweighs the substitution away from virgin materials.
+As shown in panel (d) of \fref{fig:results:policy}, the subsidy raises recycled material use by 3.2\%, driven by metal, and it raises total material use in every material group. Virgin material use does not fall: it rises by 0.13\%.\footnote{
+  The response is strongly convex in the subsidy rate. Sectors that recycle most of their metal waste internally earn back a large part of what they pay for recycled metal, so a subsidy on the price is a much larger reduction in the cost of recycled metal net of this revenue. The model has no solution at a subsidy rate of 10\%.
+} Intuitively, the subsidy not only reduces the cost of recycled materials, it also reduces the cost of the aggregate material input. The associated scale effect outweighs the substitution away from virgin materials.
 
 \subsection{Robustness}
 \label{s:results:robust}
-\label{s:results:backfire}
-\label{s:results:technology:IRRcost}
-\label{s:results:technology:sigma}
-\label{s:results:backfire:virginSupply}
 Our finding of strong rebound effects is robust to many different assumptions and parameter values: varying one assumption at a time, the rebound rate of improved internal recycling of metal (\exref{ex:results:technology:IRR}a) lies between 0.84 and 1.76. \Aref{a:robust} goes through the checks in full. They cover the elasticities of substitution, the parameters of waste generation and recycling, the general waste management service, markups, and the base year. This section presents the five assumptions that move the rebound rate materially. \Fref{fig:results:robust} shows the rebound rate under each of them, both when the improvement is costless and when it breaks even for the firm.
 
 \begin{figure}
   \centering
   \caption{What moves the rebound effect of improved internal recycling of metal [\exref{ex:results:technology:IRR}a]}
   \label{fig:results:robust}
-  \label{fig:results:sigma}
-  \label{t:results:IRRcost}
   \includegraphics[width=.66\textwidth]{1_figures/Results_Nov26/Robust_CostAll.pdf}
   \caption*{
     \footnotesize
@@ -238,7 +230,7 @@ Our finding of strong rebound effects is robust to many different assumptions an
 Costless improvements might amplify the rebound effect, since a costly improvement absorbs productive resources and weakens the scale effect \citep[cf.][]{Fullerton2020}. We let each additional tonne recycled internally cost the share $c$ of the private gain from recycling it, which is the recycled material price plus the avoided cost of external treatment at baseline prices (\aref{a:shocks:technology:IRRcost}). At $c=1$ the improvement breaks even for the firm. Virgin material use falls close to linearly in the cost share. The rebound rate is one at a cost share of around 0.55, and it is 0.92 at break-even (first row of \fref{fig:results:robust}) and 0.84 at $c=1.5$. Backfire thus requires that the improvement is clearly profitable for the firm. At break-even, the cost of using materials is unchanged and no sector has a reason to expand. What remains is the additional scrap, of which the part that is not exported replaces virgin material at home. The cost matters under every other assumption as well: at break-even, the rebound rate lies between 0.92 and 1.01 in all rows of \fref{fig:results:robust}, so the assumptions below mainly move the rebound effect of improvements that are cheap.
 
 \paragraph{The elasticity of substitution between materials and services.}
-Among the elasticities of the production structure, the one between materials and services, $\sigma_{zym}$ in \fref{fig:CGE:nestZYM}, is the one that matters. With a value of 0.35 instead of the calibrated 0.64, the rebound rate is 1.03, and with 0.95 it is 1.17 (\tref{table:robust_ZMY}). This is the counterpart of \pref{prop:CES}: the easier it is to substitute towards materials when they become cheaper, the stronger is the rebound effect. The elasticity changes how fast virgin material use falls with the cost share and not the outcome at break-even, where the rebound rate is 0.92 for both values: there is no price change for the elasticity to act on.
+Among the elasticities of the production structure, the one between materials and services, $\sigma_{zym}$ in \fref{fig:CGE:nestZYM}, is the one that matters. With a value of 0.35 instead of the calibrated 0.64, the rebound rate is 1.03, and with 0.95 it is 1.16 (\tref{table:robust_ZMY}). This is the counterpart of \pref{prop:CES}: the easier it is to substitute towards materials when they become cheaper, the stronger is the rebound effect. The elasticity changes how fast virgin material use falls with the cost share and not the outcome at break-even, where the rebound rate is 0.92 for both values: there is no price change for the elasticity to act on.
 
 \paragraph{The supply of virgin materials.}
 The model buys virgin materials abroad at a price that does not respond to the quantity bought. This is the natural assumption if Denmark alone improves its recycling. If the improvement is adopted everywhere, the supply price of virgin materials rises with their use. We let the price respond to virgin material use with the elasticity $\psi$, where $\psi=1$ corresponds to a world supply elasticity of one (\aref{a:shocks:virginSupply}). An upward-sloping supply curve dampens the response in both directions and pulls the rebound rate towards one: for the costless improvement it is 1.05 at $\psi=1$ and 1.04 at $\psi=2$, and at break-even it rises from 0.92 to 0.97 at $\psi=2$.
@@ -250,7 +242,7 @@ Most payments to solid waste management firms are not explained by the waste tha
 The baseline assigns waste to the inputs that generate it, so that waste of a material group arises from the use of that material. If every waste-generating input instead generates the same waste per unit of value, the gain from improved internal recycling is spread over all inputs and does not lower the cost of materials in particular. The rebound rate is then 1.00 (\tref{table:robust_WGI}), the lowest among the checks for the costless improvement. The cost of the improvement also matters less in this version: virgin material use falls slowly in the cost share, and the rebound rate is 0.94 at break-even and 0.91 at $c=1.5$.
 
 \paragraph{Policy instruments.}
-The last two assumptions also move the policy results, whereas the elasticities and the other assumptions of \aref{a:robust} do not. \Tref{t:results:robust:policy} applies the instruments at the intensities of \tref{t:results:policy}. No instrument changes sign, and the tax on virgin materials is nearly unaffected. The other instruments work through the price of recycled relative to virgin materials or through the cost of waste, and both are sensitive to how waste costs are assigned. The use of recycled materials responds far less to the subsidy under both alternatives, and the waste tax loses most of its effect when waste is not tied to material inputs.
+The last two assumptions also move the policy results, whereas the elasticities and the other assumptions of \aref{a:robust} do not. \Tref{t:results:robust:policy} applies the instruments at the intensities of \tref{t:results:policy}. No instrument changes sign, and the tax on virgin materials is nearly unaffected. The other instruments work through the price of recycled relative to virgin materials or through the cost of waste, and both are sensitive to how waste costs are assigned. The use of recycled materials responds less than a third as much to the subsidy under both alternatives, and the waste tax loses most of its effect when waste is not tied to material inputs.
 
 \begin{table}
   \centering
@@ -269,13 +261,13 @@ The last two assumptions also move the policy results, whereas the elasticities 
      & Recycled & $-7.73$ & $-3.50$ & $-0.22$ \\
     \ref{ex:results:policy:RCMandate} & Virgin & 0.002 & 0.005 & 0.002 \\
      & Recycled & 0.02 & 0.03 & 0.05 \\
-    \ref{ex:results:policy:SubsidyRecyc} & Virgin & 0.11 & 0.34 & 0.12 \\
-     & Recycled & 13.13 & 1.96 & 2.14 \\
+    \ref{ex:results:policy:SubsidyRecyc} & Virgin & 0.13 & 0.16 & 0.06 \\
+     & Recycled & 3.17 & 0.88 & 0.95 \\
     \bottomrule
     \end{tabular}
     \caption*{
       \footnotesize
-      Note: Changes relative to the corresponding baseline. The tax rates are those of \tref{t:results:policy} in all three columns. ``Tied waste service'' is the version of \aref{a:robust:wasteservice}, and ``Uniform waste intensities'' that of \tref{table:robust_WGI}. The subsidy that implements the mandate is 55, 172, and 53\% of the price of recycled textile in the three columns.
+      Note: Changes relative to the corresponding baseline. The intensities are those of \tref{t:results:policy} in all three columns. ``Tied waste service'' is the version of \aref{a:robust:wasteservice}, and ``Uniform waste intensities'' that of \tref{table:robust_WGI}. The subsidy that implements the mandate is 55, 172, and 53\% of the price of recycled textile in the three columns.
     }
   \end{threeparttable}
 \end{table}
