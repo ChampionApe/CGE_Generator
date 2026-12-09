@@ -60,6 +60,14 @@ if 'cost' in TASKS:
             log(f"cost {v} c={c}: virgin {rows[-1]['dQv_pct']:+.3f}% Rb={rows[-1]['Rb']:.3f}")
             pd.DataFrame(rows).to_csv(csv('cost'), index = False)
 
+if 'costB' in TASKS: # the same grid with uniform waste intensities, the lowest rebound rate among the checks
+    rows = []
+    M, Rep, d0 = load('vRbstB')
+    for c in (0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5):
+        rows.append(dict(version = 'vRbstB', c = c, **summ(metal(M, Rep, d0, c), d0)))
+        log(f"cost vRbstB c={c}: virgin {rows[-1]['dQv_pct']:+.3f}% Rb={rows[-1]['Rb']:.3f}")
+        pd.DataFrame(rows).to_csv(csv('costB'), index = False)
+
 # ------------------------------------------------------------------------------------------------------------
 if 'policy' in TASKS:
     TARGET, TOL, MAXIT = -1.0, 1e-4, 12

@@ -353,3 +353,19 @@ differences before pushing.
 
 **Next.** Go through the flagged language outside section 5 (abstract, introduction, conclusion, 3.x, appendices on
 shocks, benchmark, welfare and robustness tables); rerun `vRbstA_L` and `vRbstC_L`.
+
+### 2026-12-09: adjustments to section 5 after reading the first draft
+
+- Opening conclusions restored to the earlier five points; point 2 now reads that we generally find strong rebound
+  effects across several robustness checks. "Recovered in-house" replaced by internal recycling wording.
+- Experiment 5 keeps only the mandate with a subsidy; the variant where the cost passes into the price of waste
+  management services is a footnote. Opening of 5.2 shortened: matched 1% reduction where possible, experiments 5 and 6
+  at illustrative rates because they raise virgin material use.
+- 5.3 opens with robustness of the strong rebound effect and the range 0.84 to 1.76 (one assumption at a time).
+  Figure 6: panel (a) shows only the five assumptions that move the rate; panel (b) shows the baseline, the tied waste
+  service (highest) and uniform waste intensities (lowest at no cost).
+- New run (`sec5_runs.py costB`, `sec5_costB.csv`): cost share 0 to 1.5 with uniform waste intensities, rebound 1.00
+  to 0.91. The line is flatter than the baseline and crosses it at a cost share of about 0.85, so uniform intensities
+  give the lowest rate only for cheap improvements.
+
+**Next.** Language outside section 5 as flagged; appendix on the mandate still describes both forms.

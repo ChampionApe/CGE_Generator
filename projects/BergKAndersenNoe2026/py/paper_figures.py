@@ -126,11 +126,6 @@ def sigma_figures(sigmadir=os.path.join(PROJ, 'notes', 'stage2'), psidir=os.path
 # ----------------------------------------------------------------------------------------------------------
 # Robustness (section 5.3): what moves the results
 # ----------------------------------------------------------------------------------------------------------
-# Rebound rate of the metal experiment under assumptions that leave it nearly unchanged: (low, high). From the
-# robustness tables of 5_Robust, 5b_RobustMarkup and results/vRbstT_shocks (RESEARCH_LOG 2026-12-07, cont. 3).
-MINOR = (('Virgin against recycled', 1.07, 1.12), ('Across material groups', 1.09, 1.12), ('Domestic against foreign', 1.10, 1.10),
-		 ('Markups', 1.09, 1.10), ('Base year', 1.10, 1.10))
-
 def robust_rows(rundir=os.path.join(PROJ, 'notes', 'stage5')):
 	""" Rows of the range plot: (label, low, high, note at the low end, note at the high end). """
 	cost = pd.read_csv(os.path.join(rundir, 'sec5_cost.csv')); sig = pd.read_csv(os.path.join(rundir, 'sec5_sigma.csv'))
@@ -147,45 +142,33 @@ def robust_rows(rundir=os.path.join(PROJ, 'notes', 'stage5')):
 	return base, rows, s0('KELM')
 
 def robust_figures(rundir=os.path.join(PROJ, 'notes', 'stage5'), outdir=RESULTS_FIGS):
-	""" (a) Range of the rebound rate of the metal experiment by assumption; (b) virgin material use against the cost
-		share under the assumptions that move it most. """
+	""" (a) Range of the rebound rate of the metal experiment under the assumptions that move it; (b) virgin material
+		use against the cost share in the baseline and in the versions with the highest and the lowest rebound rate. """
 	os.makedirs(outdir, exist_ok=True)
 	base, rows, kelm = robust_rows(rundir)
-	minor = list(MINOR) + [('Materials against other factors', kelm.min(), kelm.max())]
-	fig, ax = plt.subplots(figsize=(0.57 * fs.TEXTWIDTH, 3.0))
-	y = 0
-	for label, lo, hi, nlo, nhi in rows:
+	fig, ax = plt.subplots(figsize=(0.57 * fs.TEXTWIDTH, 2.4))
+	for y, (label, lo, hi, nlo, nhi) in enumerate(rows):
 		ax.plot([lo, hi], [y, y], color=fs.VIRGIN, linewidth=3.2, solid_capstyle='butt', zorder=2)
 		ax.annotate(nlo, xy=(min(lo, hi), y), xytext=(-4, 0), textcoords='offset points', ha='right', va='center', fontsize=7, color=fs.MUTED)
 		ax.annotate(nhi, xy=(max(lo, hi), y), xytext=(6, 0), textcoords='offset points', ha='left', va='center', fontsize=7, color=fs.MUTED)
-		y += 1
-	y += 0.3; ysep = y - 0.65
-	for label, lo, hi in minor:
-		ax.plot([lo, hi], [y, y], color=fs.MUTED, linewidth=3.2, solid_capstyle='butt', zorder=2)
-		y += 0.8
-	labels = [r[0] for r in rows] + [r[0] for r in minor]
-	ypos = list(range(len(rows))) + [len(rows) + 0.3 + 0.8 * i for i in range(len(minor))]
-	ax.set_yticks(ypos, labels)
-	[t.set_color(fs.MUTED) for t in ax.get_yticklabels()[len(rows):]]
-	ax.axhline(ysep, color=fs.GRID, linewidth=0.6, zorder=1)
+	ypos = list(range(len(rows)))
+	ax.set_yticks(ypos, [r[0] for r in rows])
 	ax.plot([base] * len(ypos), ypos, linestyle='none', marker='o', markersize=3.2, markerfacecolor='white', markeredgecolor=fs.INK, markeredgewidth=0.8, zorder=4)
 	fs.reference(ax, x=1)
-	ax.set_ylim(y - 0.3, -0.75)
+	ax.set_ylim(len(rows) - 0.4, -0.6)
 	ax.xaxis.grid(True); ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
 	ax.set_xlim(0.5, 1.95); ax.set_xticks([0.75, 1.0, 1.25, 1.5, 1.75])
 	ax.set_xlabel('Rebound rate')
 	fs.save(fig, os.path.join(outdir, 'Robust_Range.pdf'))
 
-	cost = pd.read_csv(os.path.join(rundir, 'sec5_cost.csv')); sig = pd.read_csv(os.path.join(rundir, 'sec5_sigma.csv'))
-	fig, ax = plt.subplots(figsize=(0.42 * fs.TEXTWIDTH, 3.0))
-	g = cost[cost.version == 'vMain'].sort_values('c')
-	ax.plot(g.c, g.dQv_pct, label='Baseline', zorder=4, color=fs.INK, marker='o', markerfacecolor=fs.INK)
-	g = cost[cost.version == 'vTiedExt'].sort_values('c')
-	ax.plot(g.c, g.dQv_pct, label='Tied waste service', zorder=3, color=fs.VIRGIN, linestyle=(0, (4, 2)), marker='o', markerfacecolor='white', markeredgewidth=0.9)
-	r = sig[sig.nest == 'RxE']
-	for i, σ in enumerate(sorted(r.sigma.unique())):
-		g = r[r.sigma == σ].sort_values('c')
-		ax.plot(g.c, g.dQv_pct, label=rf'$\sigma={σ:g}$', zorder=2, color=fs.MUTED, linewidth=1.0, linestyle=((0, (1, 1.5)), '-')[i], marker=None)
+	cost = pd.concat([pd.read_csv(os.path.join(rundir, f)) for f in ('sec5_cost.csv', 'sec5_costB.csv')])
+	fig, ax = plt.subplots(figsize=(0.42 * fs.TEXTWIDTH, 2.4))
+	styles = (('vTiedExt', 'Tied waste service', dict(zorder=3, color=fs.VIRGIN, linestyle=(0, (4, 2)), marker='o', markerfacecolor='white', markeredgewidth=0.9)),
+			  ('vMain', 'Baseline', dict(zorder=4, color=fs.INK, marker='o', markerfacecolor=fs.INK)),
+			  ('vRbstB', 'Uniform waste intensities', dict(zorder=2, color=fs.MUTED, linestyle=(0, (1, 1.5)), marker='o', markerfacecolor='white', markeredgewidth=0.9)))
+	for v, label, kw in styles:
+		g = cost[cost.version == v].sort_values('c')
+		ax.plot(g.c, g.dQv_pct, label=label, **kw)
 	fs.reference(ax, y=0)
 	ax.yaxis.grid(True)
 	ax.set_xticks([0, 0.5, 1, 1.5])
