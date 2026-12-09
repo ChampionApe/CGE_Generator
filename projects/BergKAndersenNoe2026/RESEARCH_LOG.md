@@ -422,4 +422,7 @@ terms-of-trade check for the welfare appendix if we want the numbers back.
   6 / 12 / 20 (virgin use +0.23 / +0.36 / +0.47%). This is as large as the effect of the materials/services elasticity
   and is not among the checks in 5.3 or the appendix.
 
-**Next.** Decide whether the export demand elasticity belongs in 5.3 and the robustness appendix.
+- Decision (Rasmus): the export demand elasticity does not go into 5.3 or the robustness appendix. There is no reason
+  to expect an elasticity this high; it is only a check of the mechanism in the welfare appendix.
+
+**Next.** Push the welfare appendix to the shared project when asked.
