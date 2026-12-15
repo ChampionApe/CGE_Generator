@@ -10,10 +10,10 @@ EXPS = ['1a', '1b', '1c', '2', '3', '4', '5', '6']
 HEAD = {'1a': r'\ref{ex:results:technology:IRR}a', '1b': r'\ref{ex:results:technology:IRR}b', '1c': r'\ref{ex:results:technology:IRR}c',
         '2': r'\ref{ex:results:technology:RCEff}', '3': r'\ref{ex:results:policy:Vtax}', '4': r'\ref{ex:results:policy:WasteTax}',
         '5': r'\ref{ex:results:policy:RCMandate}', '6': r'\ref{ex:results:policy:SubsidyRecyc}'}
-REBOUND = ['1a', '1c', '2'] # 1b: the expected effect is close to zero; 3-6: no expected effect
+REBOUND = ['1a', '1b', '1c', '2'] # 3-6: no expected effect (1b added 2026-12-14: reported in section 5 as well)
 NOTE = (r"Changes relative to the corresponding baseline in 2030. Experiments \ref{ex:results:technology:IRR}a--c improve internal recycling of metal, plastic, and paper. "
         r"The policy instruments are applied at the intensities of \tref{t:results:policy} in every scenario. The rebound rate is reported for the experiments with an "
-        r"expected effect that is not close to zero.")
+        r"expected effect.")
 
 def key(s):
     try: return f'{float(s):g}'

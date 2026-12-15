@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 5 arguments and evidence</title>
+<meta name="claude:search" content="Working notes for the results section of a paper on recycling and the material rebound effect. One card per experiment lists the result, the arguments that explain it and the supporting numbers, each marked as already in the paper, in the notes, still to compute or to confirm. Reads like a slide deck with notes: six experiment cards, an overview table and a closing list of open points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one card per experiment; inside, each argument sits beside the numbers that support it */
+  --bg:#f1f4f3; --surface:#ffffff; --ink:#18272b; --muted:#56666b; --line:#d5dcda; --accent:#0d6661; --accent-soft:#e1efed;
+  --paper:#0d6661; --paper-bg:#e1efed; --notes:#2a5aa0; --notes-bg:#e4ecf7; --todo:#99590a; --todo-bg:#fbf0dc; --ask:#9b2f55; --ask-bg:#f9e6ed;
+  --display:"Source Serif 4",Georgia,"Times New Roman",serif; --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101819; --surface:#182325; --ink:#e4ecea; --muted:#9aaaad; --line:#2d3c3f; --accent:#5cc4bb; --accent-soft:#19393a;
+    --paper:#6fd0c7; --paper-bg:#173a3a; --notes:#8fb6ee; --notes-bg:#1c2f4b; --todo:#e8b45c; --todo-bg:#3d2e12; --ask:#ee93b2; --ask-bg:#42202e;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101819; --surface:#182325; --ink:#e4ecea; --muted:#9aaaad; --line:#2d3c3f; --accent:#5cc4bb; --accent-soft:#19393a;
+  --paper:#6fd0c7; --paper-bg:#173a3a; --notes:#8fb6ee; --notes-bg:#1c2f4b; --todo:#e8b45c; --todo-bg:#3d2e12; --ask:#ee93b2; --ask-bg:#42202e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 72px;display:flex;flex-direction:column;gap:26px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2rem}
+h2{font-size:1.45rem}
+h3{font-size:.8rem;font-family:var(--body);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.lede{color:var(--muted);max-width:68ch;margin-top:8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+nav a{text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:5px 11px;border-radius:999px;font-size:.87rem;font-weight:500}
+nav a:hover{border-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:.87rem;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px 26px;display:flex;flex-direction:column;gap:18px}
+.card>header{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.shock{color:var(--muted);max-width:80ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.tile b{display:block;font-family:var(--display);font-size:1.3rem;font-weight:600;line-height:1.2}
+.tile span{font-size:.82rem;color:var(--muted)}
+.result{border-left:3px solid var(--accent);padding:2px 0 2px 14px;max-width:86ch}
+.result strong{font-weight:600}
+.args{display:flex;flex-direction:column}
+.colhead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding-bottom:6px}
+.arg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:13px 0;border-top:1px solid var(--line)}
+.claim{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start}
+.claim .n{font-family:var(--display);font-weight:600;color:var(--accent);font-size:1.05rem;line-height:1.4}
+.claim p{font-weight:500}
+.claim small{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:4px}
+ul.ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+ul.ev li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:start;font-size:.94rem}
+.chip{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 0;border-radius:4px;text-align:center;line-height:1.5;border:1px solid transparent;white-space:nowrap;min-width:86px}
+.chip.p{background:var(--paper-bg);color:var(--paper)}
+.chip.n{background:var(--notes-bg);color:var(--notes)}
+.chip.c{background:transparent;color:var(--todo);border:1px dashed var(--todo)}
+.chip.q{background:var(--ask-bg);color:var(--ask);border:1px solid var(--ask)}
+.block{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.block .claim p{font-size:1.05rem}
+ul.read,ol.sug{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;max-width:92ch}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:640px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.l,th.l{text-align:left}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.two ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.note{font-size:.88rem;color:var(--muted)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--accent-soft);padding:1px 4px;border-radius:3px}
+@media (max-width:760px){
+  .arg,.colhead{grid-template-columns:minmax(0,1fr);gap:10px}
+  .colhead h3:last-child{display:none}
+  .card{padding:18px 16px}
+  h1{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Is Recycling Wasted? · working notes, 15 December 2026</div>
+  <h1>Section 5: what explains each result, and what shows it</h1>
+  <p class="lede">One card per experiment. The left column holds the arguments, the right column the numbers behind each of them. All numbers are for 2030 in the main version of the model unless a year is given.</p>
+  <nav aria-label="Experiments">
+    <a href="#overview">Overview</a><a href="#exp-1">1 Internal recycling</a><a href="#exp-2">2 Recycling technology</a><a href="#exp-3">3 Virgin tax</a><a href="#exp-4">4 Waste tax</a><a href="#exp-5">5 Mandate</a><a href="#exp-6">6 Subsidy</a><a href="#open">Open points</a>
+  </nav>
+  <div class="legend" aria-label="Status of each number">
+    <span><span class="chip p">Section 5</span> already in the paper (appendix where stated)</span>
+    <span><span class="chip n">Notes</span> computed, not in the paper</span>
+    <span><span class="chip c">To compute</span> not produced yet</span>
+    <span><span class="chip q">To confirm</span> my reading, needs a check</span>
+  </div>
+</header>
+
+<section class="card" id="overview">
+  <header><div class="eyebrow">Overview</div><h2>Four mechanisms recur across the six experiments</h2></header>
+  <div class="two">
+    <div>
+      <h3>Mechanisms</h3>
+      <ul>
+        <li><strong>Substitution.</strong> Cheaper or more plentiful recycled material replaces virgin material in the same material group.</li>
+        <li><strong>Scale.</strong> Anything that lowers the cost of using materials raises the use of all of them, virgin included. Material groups are complements.</li>
+        <li><strong>Trade.</strong> Recycled metal, paper and rubber are mostly exported, and recycled textile is mostly imported. Extra domestic supply then changes trade flows and little else. Recycled plastic stays at home.</li>
+        <li><strong>Location.</strong> The effect on virgin use depends on whether the shock lands in sectors that use much virgin material.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Baseline facts the arguments lean on</h3>
+      <div class="tablewrap"><table style="min-width:460px">
+        <thead><tr><th>Group</th><th>Virgin, kt</th><th>Recycled, kt</th><th>Price R / V</th><th>Recycled supply exported</th></tr></thead>
+        <tbody>
+          <tr><td>Metal</td><td>1,547</td><td>301</td><td>0.60</td><td>70%</td></tr>
+          <tr><td>Plastic</td><td>668</td><td>52</td><td>0.145</td><td>3%</td></tr>
+          <tr><td>Paper</td><td>48</td><td>72</td><td>0.14</td><td>58%</td></tr>
+          <tr><td>Rubber</td><td>21</td><td>7</td><td>0.035</td><td>83%</td></tr>
+          <tr><td>Textile</td><td>37</td><td>11</td><td>0.17</td><td>0% (90% of use is imported)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:6px">Use and prices are for 2030; the export share is for the base year 2019.</p>
+    </div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Experiment</th><th>Virgin use</th><th>Recycled use</th><th>Rebound rate</th><th>Real gross output</th><th class="l">Dominant mechanism</th></tr></thead>
+    <tbody>
+      <tr><td>1a Internal recycling, metal</td><td>+0.23%</td><td>+4.97%</td><td>1.10</td><td>+0.027%</td><td class="l">Scale; substitution leaks into exports</td></tr>
+      <tr><td>1b Internal recycling, plastic</td><td>+0.02%</td><td>+0.31%</td><td>3.65</td><td>+0.001%</td><td class="l">Scale, concentrated where virgin plastic is used</td></tr>
+      <tr><td>1c Internal recycling, paper</td><td>−0.00%</td><td>+0.14%</td><td>0.94</td><td>+0.001%</td><td class="l">Substitution and scale cancel</td></tr>
+      <tr><td>2 Recycling technology</td><td>−0.04%</td><td>+2.13%</td><td>0.87</td><td>+0.002%</td><td class="l">Trade for metal, substitution for plastic</td></tr>
+      <tr><td>3 Virgin tax, 1.08%</td><td>−1.00%</td><td>+0.65%</td><td></td><td>−0.014%</td><td class="l">Less material use; little substitution</td></tr>
+      <tr><td>4 Waste tax, 3.46%</td><td>−1.00%</td><td>−7.73%</td><td></td><td>−0.080%</td><td class="l">Less material use; substitution the wrong way</td></tr>
+      <tr><td>5 Textile mandate, 50%</td><td>+0.002%</td><td>+0.02%</td><td></td><td>0.000%</td><td class="l">Trade: displaces imported recycled textile</td></tr>
+      <tr><td>6 Subsidy, 5%</td><td>+0.13%</td><td>+3.17%</td><td></td><td>+0.012%</td><td class="l">Scale outweighs substitution</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- EXPERIMENT 1 -->
+<section class="card" id="exp-1">
+  <header>
+    <div class="eyebrow">Experiment 1 · technology</div>
+    <h2>Improved internal recycling of one material</h2>
+    <p class="shock">The share of generated waste that is recycled internally rises by 5 percentage points in every sector that recycles the material, at no cost. Applied to metal, plastic and paper in turn.</p>
+  </header>
+  <div class="tiles">
+    <div class="tile"><b>1.10</b><span>rebound, metal: +5.3 kt virgin against −54.6 expected</span></div>
+    <div class="tile"><b>3.65</b><span>rebound, plastic: +0.5 kt against −0.2 expected</span></div>
+    <div class="tile"><b>0.94</b><span>rebound, paper: −0.04 kt against −0.6 expected</span></div>
+  </div>
+  <p class="result"><strong>Results.</strong> (i) Strong rebound effects for all three materials. (ii) A much higher rate for plastic.</p>
+
+  <div class="block">
+    <div class="claim"><span class="n">1</span><p>More recycled material makes materials cheaper to use in the sectors that generate the scrap, and these sectors expand. When the scrap arises in sectors that also use much virgin material, virgin use rises and the rebound rate is high.</p></div>
+    <h3>Supporting data: where the scrap arises against where virgin material is used</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Material</th><th class="l">Sector with most of the extra scrap</th><th>Its share of the extra scrap</th><th>Its share of virgin use</th><th>Overlap</th><th>Virgin use per extra tonne recycled</th><th>Rebound rate</th></tr></thead>
+      <tbody>
+        <tr><td>Plastic</td><td class="l">Rubber and plastic manufacturing</td><td>85%</td><td>50%</td><td>43%</td><td>+0.38 t</td><td>3.65</td></tr>
+        <tr><td>Metal</td><td class="l">Sector <code>other</code></td><td>30%</td><td>0%</td><td>13%</td><td>+0.06 t</td><td>1.10</td></tr>
+        <tr><td>Paper</td><td class="l">Other manufacturing</td><td>100%</td><td>17%</td><td>17%</td><td>−0.01 t</td><td>0.94</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Overlap is the share of virgin use of a sector, averaged over sectors with their share of the extra scrap as weight. It is 100% if scrap arises exactly where virgin material is used. Baseline, 2030.</p>
+    <div class="tablewrap"><table>
+      <thead>
+        <tr><th rowspan="2">Sector</th><th colspan="3" style="text-align:center">Metal</th><th colspan="3" style="text-align:center">Plastic</th></tr>
+        <tr><th>Extra scrap</th><th>Virgin use</th><th>Change in virgin, kt</th><th>Extra scrap</th><th>Virgin use</th><th>Change in virgin, kt</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Metal manufacturing</td><td>13%</td><td>71%</td><td>+3.39</td><td>15%</td><td>4%</td><td>+0.01</td></tr>
+        <tr><td>Other manufacturing</td><td>12%</td><td>23%</td><td>+0.58</td><td>0%</td><td>36%</td><td>+0.00</td></tr>
+        <tr><td>Rubber and plastic manufacturing</td><td>0%</td><td>0%</td><td>−0.13</td><td>85%</td><td>50%</td><td>+0.30</td></tr>
+        <tr><td>Textile manufacturing</td><td>0%</td><td>0%</td><td>+0.00</td><td>0%</td><td>7%</td><td>+0.00</td></tr>
+        <tr><td>Construction</td><td>26%</td><td>3%</td><td>+0.92</td><td>0%</td><td>0%</td><td>0.00</td></tr>
+        <tr><td><code>other</code></td><td>30%</td><td>0%</td><td>−0.25</td><td>0%</td><td>2%</td><td>+0.01</td></tr>
+        <tr><td><code>sale</code></td><td>11%</td><td>1%</td><td>−0.51</td><td>0%</td><td>0%</td><td>0.00</td></tr>
+        <tr><td>Public sector</td><td>6%</td><td>0%</td><td>+0.20</td><td>0%</td><td>0%</td><td>0.00</td></tr>
+        <tr><td>Energy, investment</td><td>2%</td><td>2%</td><td>−0.14</td><td>0%</td><td>1%</td><td>+0.00</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Shares of the economy-wide total for each material. The change in virgin use is for the material that is shocked: +4.07 kt of virgin metal in 1a, +0.32 kt of virgin plastic in 1b.</p>
+    <ul class="read">
+      <li><strong>Plastic.</strong> The scrap arises almost entirely in the sector that uses half of the virgin plastic. Nearly all of the increase in virgin plastic is in that sector, whose output rises 0.07%.</li>
+      <li><strong>Metal.</strong> Two thirds of the scrap arises in construction, <code>other</code> and <code>sale</code>, which together use 3% of the virgin metal. In <code>other</code> and <code>sale</code> virgin metal use falls. The increase comes from metal manufacturing, with 13% of the scrap and 71% of the virgin metal; its output rises 0.18%.</li>
+      <li><strong>Paper.</strong> All scrap arises in other manufacturing, with 17% of the virgin paper. Virgin paper use falls slightly.</li>
+      <li>Real gross output rises in all three experiments and is already in the results table.</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <div class="claim"><span class="n">2</span><p>The additional recycled material replaces virgin material only where it is used at home. Recycled materials that are traded leave as exports at a nearly unchanged price, so the substitution effect is weak.</p></div>
+    <h3>Supporting data: where recycled materials come from and where they go</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Material</th><th>Domestic supply of recycled, kt</th><th>From internal recycling</th><th>Exported</th><th>Imported share of recycled use</th><th>Extra recycled that is used at home</th><th>Price of recycled</th></tr></thead>
+      <tbody>
+        <tr><td>Metal</td><td>980</td><td>85%</td><td>70%</td><td>6%</td><td>24%</td><td>−1.7%</td></tr>
+        <tr><td>Plastic</td><td>45</td><td>6%</td><td>3%</td><td>19%</td><td>95%</td><td>−0.2%</td></tr>
+        <tr><td>Paper</td><td>182</td><td>1%</td><td>58%</td><td>4%</td><td>13%</td><td>−0.4%</td></tr>
+        <tr><td>Rubber</td><td>49</td><td>0%</td><td>83%</td><td>0%</td><td></td><td></td></tr>
+        <tr><td>Textile</td><td>1</td><td>0%</td><td>0%</td><td>90%</td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The first four columns are the base year 2019. The last two are the response in experiments 1a, 1b and 1c in 2030; rubber and textile are not recycled internally.</p>
+    <ul class="read">
+      <li><strong>Metal and paper.</strong> Most of the domestic supply is exported, and so is most of the additional supply. Of 90.5 kt extra metal recycled internally, 21.6 kt ends as recycled metal use at home.</li>
+      <li><strong>Plastic.</strong> Almost all of the additional recycled plastic is used at home, so substitution works at full strength. The rate is still the highest of the three, which is the overlap of argument 1 and not trade.</li>
+      <li>The same table explains experiment 2 (metal, paper and rubber exported) and experiment 5 (recycled textile imported).</li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <h3>Tables and figures we could add</h3>
+    <ol class="sug">
+      <li><strong>Opening of section 5: extend the table of material use with trade.</strong> Add two columns to the table by material group: the share of the domestic supply of recycled material that is exported, and the imported share of recycled use (the second is already there as a source). The reader then knows before 5.1 which recycled materials are traded. This supports argument 2 here and experiments 2 and 5.</li>
+      <li><strong>Opening of section 5: one figure of scrap against virgin use.</strong> For metal, plastic and paper, paired bars by sector: the share of virgin use and the share of internally recycled waste. Three small panels with the same sector order. It shows at a glance that plastic scrap and virgin plastic meet in one sector and that metal scrap and virgin metal do not.</li>
+      <li><strong>Section 5.1 or appendix: a short table of the response.</strong> One row per material with the overlap, the share of the extra recycled material used at home, the change in virgin use per extra tonne recycled and the rebound rate, as in the first table above. It would replace the numbers now given in the plastic paragraph of 5.1.</li>
+      <li><strong>Appendix: the full sector table.</strong> Extra scrap, virgin use and the change in virgin use by sector for the three experiments, for readers who want to see where the aggregate comes from.</li>
+    </ol>
+    <p class="note">Items 1 and 2 describe the baseline, so they fit beside the existing table of material use and need no model solve. The numbers for item 2 are in <code>notes/stage6/sector_shares.csv</code>.</p>
+  </div>
+</section>
+
+<!-- EXPERIMENT 2 -->
+<section class="card" id="exp-2">
+  <header>
+    <div class="eyebrow">Experiment 2 · technology</div>
+    <h2>Improved recycling technology for primary waste</h2>
+    <p class="shock">The lower bound of the recycling efficiency in solid waste management rises by 0.1 for all material groups at once, at no cost.</p>
+  </header>
+  <div class="tiles">
+    <div class="tile"><b>0.87</b><span>rebound: −0.8 kt virgin against −6.4 expected</span></div>
+    <div class="tile"><b>+2.13%</b><span>recycled use, +9.4 kt</span></div>
+    <div class="tile"><b>7.9 of 9.4 kt</b><span>of the extra recycled use is plastic</span></div>
+    <div class="tile"><b>0.45</b><span>rebound for plastic alone; 0.96 to 1.04 for the others</span></div>
+  </div>
+  <p class="result"><strong>Results.</strong> (i) A rebound rate close to one. (ii) The aggregate hides two cases: plastic, where recycling replaces virgin material, and the other groups, where almost nothing happens to virgin use.</p>
+  <div class="args">
+    <div class="colhead"><h3>Argument</h3><h3>Supporting data</h3></div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">1</span><p>The same shock is much larger for plastic than for the other groups.<small>Plastic has the lowest yield in the baseline, so 0.1 is a large relative change.</small></p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Average yield of solid waste management: plastic 0.27 to 0.30 (+14%); paper +5.5%, rubber +5.1%, textile +3.1%, metal +1.6%.</span></li>
+        <li><span class="chip n">Notes</span><span>Recycled supply from solid waste management: plastic +8.7 kt (+21%), metal +9.2 kt (+6.5%), paper +2.0 kt.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">2</span><p>Extra recycled metal, paper and rubber is exported; extra recycled plastic stays at home and its price falls.</p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Share of the extra supply used at home: plastic 92%, paper 18%, metal 11%, rubber 8%.</span></li>
+        <li><span class="chip n">Notes</span><span>Price of recycled plastic −6.1%; metal −0.2%, paper −0.2%, rubber −0.9%.</span></li>
+        <li><span class="chip p">Section 5</span><span>The text states the export and domestic use pattern without numbers.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">3</span><p>Metal dominates the expected effect and delivers almost none of it.<small>This is what keeps the aggregate rate close to one.</small></p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Metal is 63% of the expected effect (−4.0 of −6.4 kt) and −0.16 kt of the actual change. Plastic is 20% of the expected effect and −0.69 of the −0.84 kt.</span></li>
+        <li><span class="chip n">Notes</span><span>Rebound by own material: plastic 0.45, metal 0.96, rubber 1.00, paper 1.02, textile 1.04.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">4</span><p>Even for plastic, less than the expected amount is displaced, because cheaper recycled plastic lowers the cost of materials for its main user.</p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>7.9 kt extra recycled plastic lowers virgin plastic by 0.69 kt, against 1.26 kt expected at the price ratio of 0.145.</span></li>
+        <li><span class="chip n">Notes</span><span>Rubber and plastic manufacturing takes 7.3 of the 7.9 kt and its output rises 0.07%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">5</span><p>The general waste management service becomes slightly cheaper for all sectors, which adds a small scale effect.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Stated in the text without a number.</span></li>
+        <li><span class="chip n">Notes</span><span>Output of the waste sector +0.07%; treatment fees rise for four of the five groups.</span></li>
+        <li><span class="chip c">To compute</span><span>The change in the price of the general service and in treatment fees by material, as one small table.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">6</span><p>Two side effects are not explained yet.</p></div>
+      <ul class="ev">
+        <li><span class="chip q">To confirm</span><span>The share of paper waste sent to recycling falls from 99.9% to 95.9%, and the price of energy from waste rises 11%. The price of recycled textile rises 1.3%. Seen on 14 December, not followed up.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIMENT 3 -->
+<section class="card" id="exp-3">
+  <header>
+    <div class="eyebrow">Experiment 3 · policy</div>
+    <h2>Tax on virgin material use</h2>
+    <p class="shock">An ad valorem tax of 1.08% on all domestic use of virgin materials, the rate that lowers virgin use by 1%.</p>
+  </header>
+  <div class="tiles">
+    <div class="tile"><b>−1.00%</b><span>virgin use, −23.2 kt</span></div>
+    <div class="tile"><b>+0.65%</b><span>recycled use, +2.9 kt</span></div>
+    <div class="tile"><b>−0.74%</b><span>total material use</span></div>
+    <div class="tile"><b>−0.014%</b><span>real gross output; welfare +0.006%</span></div>
+  </div>
+  <p class="result"><strong>Results.</strong> (i) The tax lowers virgin use in every group by about the same percentage. (ii) It does so at the lowest cost of the four instruments. (iii) Most of the reduction is lower material use, and a small part is substitution towards recycled materials.</p>
+  <div class="args">
+    <div class="colhead"><h3>Argument</h3><h3>Supporting data</h3></div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">1</span><p>The tax changes the one price that matters for the target, so the response is even across material groups.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Panel (a) of the policy figure. Virgin use by group: metal −0.98%, plastic −1.02%, textile −1.01%, rubber −0.93%, paper −1.57%.</span></li>
+        <li><span class="chip n">Notes</span><span>The implied elasticity of virgin use with respect to its price is about −0.9 (a 1.08% tax for a 1% reduction).</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">2</span><p>Substitution towards recycled materials is a small part of the adjustment.<small>Section 5 says the target is partly met by substitution. In tonnes the part is about one eighth.</small></p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Recycled use rises 2.9 kt while virgin use falls 23.2 kt. Total material use falls 0.74%.</span></li>
+        <li><span class="chip n">Notes</span><span>The circular rate rises from 16.0% to 16.2%.</span></li>
+        <li><span class="chip n">Notes</span><span>Recycled prices rise: plastic +0.7%, paper +0.1%, metal +0.1%. The supply of recycled material is tied to waste, which falls with material use.</span></li>
+        <li><span class="chip c">To compute</span><span>Where the extra recycled use comes from: lower exports, higher imports or more recycling. Not in the stored results.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">3</span><p>The cost falls on a few material-intensive sectors and is small in aggregate.</p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Output: textile manufacturing −0.77%, rubber and plastic −0.55%, metal manufacturing −0.31%, other manufacturing −0.05%. All other sectors within ±0.01%, apart from the waste sector at −0.08%.</span></li>
+        <li><span class="chip p">Section 5</span><span>Real gross output −0.014%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">4</span><p>Welfare rises slightly, through the terms of trade.<small>Section 5.2 does not refer to the welfare appendix.</small></p></div>
+      <ul class="ev">
+        <li><span class="chip p">Appendix</span><span>Welfare +0.006% at an export demand elasticity of 6; +0.004% at 12 and +0.002% at 20.</span></li>
+        <li><span class="chip n">Notes</span><span>The same tax rate lowers virgin use by 1.18% and 1.39% at the two higher elasticities.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">5</span><p>Part of the tax may be borne by domestic suppliers of virgin materials.</p></div>
+      <ul class="ev">
+        <li><span class="chip q">To confirm</span><span>The stored price of domestically supplied virgin material falls 0.6% (metal, plastic), 0.7% (rubber) and 1.0% (textile); the import price does not move. The report stores <code>p</code> deflated by the consumer price index, which I read as the price before tax.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">6</span><p>The tax applies to domestic use only, so material embodied in imported goods is not covered.</p></div>
+      <ul class="ev">
+        <li><span class="chip c">To compute</span><span>Change in imports of manufactured goods, or virgin use including the material content of imports. The fall in manufacturing output suggests some relocation.</span></li>
+        <li><span class="chip q">To confirm</span><span>How the tax revenue is returned. Section 5.2 does not say, and it matters for the output and welfare numbers.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">7</span><p>The result does not depend on how waste costs are modelled.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Virgin use −0.85% with the tied waste service and −0.98% with uniform waste intensities, at the same tax rate.</span></li>
+        <li><span class="chip q">To confirm</span><span>Why recycled textile falls 0.1% when all other recycled groups rise. Textile is the one group where recycled material is mostly imported.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIMENT 4 -->
+<section class="card" id="exp-4">
+  <header>
+    <div class="eyebrow">Experiment 4 · policy</div>
+    <h2>Tax on waste generation</h2>
+    <p class="shock">A tax on all domestic inputs in proportion to the waste they generate. A rate of 3.46% lowers virgin use by 1%.</p>
+  </header>
+  <div class="tiles">
+    <div class="tile"><b>−1.00%</b><span>virgin use, −23.2 kt</span></div>
+    <div class="tile"><b>−7.73%</b><span>recycled use, −34.2 kt</span></div>
+    <div class="tile"><b>−2.08%</b><span>total material use</span></div>
+    <div class="tile"><b>−0.080%</b><span>real gross output; welfare +0.003%</span></div>
+  </div>
+  <p class="result"><strong>Results.</strong> (i) The tax reaches the same target as the virgin tax at nearly six times the output cost. (ii) Recycled use falls much more than virgin use. (iii) Virgin paper use rises.</p>
+  <div class="args">
+    <div class="colhead"><h3>Argument</h3><h3>Supporting data</h3></div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">1</span><p>Within a group, virgin and recycled material carry the same tax per tonne, and recycled material is cheaper, so its price rises relatively more.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>The argument is in the text. Recycled use falls in every group and by more than virgin use.</span></li>
+        <li><span class="chip n">Notes</span><span>Price of recycled relative to virgin: metal 0.60, textile 0.17, plastic 0.145, paper 0.14, rubber 0.035.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">2</span><p>The price ratio alone does not explain the pattern across groups. The size of the tax per tonne differs across groups with the waste intensity.<small>Metal has the smallest price twist and one of the largest falls. Plastic has a large twist and the smallest fall.</small></p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Recycled use by group: paper −12.7%, metal −8.1%, rubber −2.4%, textile −1.2%, plastic −0.9%. Virgin: metal −1.3%, rubber −0.7%, plastic −0.6%, textile −0.2%, paper +2.0%.</span></li>
+        <li><span class="chip n">Notes</span><span>A rough indicator of waste intensity, waste generated in production per tonne of the material used in 2019: paper 3.0, rubber 1.3, metal 1.0, plastic 0.12, textile 0.01. The ranking matches the falls in recycled use.</span></li>
+        <li><span class="chip c">To compute</span><span>The tax per tonne as a share of the user price, by material group and for virgin and recycled inputs. This one table would carry arguments 1 and 2.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">3</span><p>Paper combines a high waste intensity with a low price of recycled paper, and more than half of its use is recycled. Virgin paper gains from the substitution.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Virgin paper +2.0%.</span></li>
+        <li><span class="chip n">Notes</span><span>Recycled paper −9.1 kt, virgin paper +1.0 kt, total paper use −6.8%. Paper is 60% recycled in the baseline, against 16% for all materials.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">4</span><p>The target is met by using fewer inputs of all kinds, which is why it costs more.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Real gross output −0.080% against −0.014% for the virgin tax.</span></li>
+        <li><span class="chip n">Notes</span><span>Output falls in every sector, by 0.05 to 0.13%, and by 0.44% in metal manufacturing and 0.21% in rubber and plastic. The circular rate falls from 16.0% to 15.1%.</span></li>
+        <li><span class="chip c">To compute</span><span>The tax revenue of the two taxes. The waste tax has a much broader base, so it raises more revenue per tonne of virgin material saved.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">5</span><p>The welfare ranking of the two taxes is clear, but the sign for the waste tax is not robust.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Appendix</span><span>Welfare +0.003%, −0.003% and −0.007% at an export demand elasticity of 6, 12 and 20.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">6</span><p>The effect depends on waste being assigned to the material inputs that generate it.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>With uniform waste intensities the same rate lowers virgin use by 0.39% and recycled use by 0.22%. With the tied waste service: −0.89% and −3.50%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">7</span><p>The tax is on waste generated, so it gives no reason to recycle more of it.</p></div>
+      <ul class="ev">
+        <li><span class="chip q">To confirm</span><span>In the code the tax is added to the tax on each input in proportion to <code>uWS / p</code> (<code>experimentTaxWasteGen</code>), and does not depend on how much of the waste is recycled internally. A tax on waste sent to treatment would work differently.</span></li>
+        <li><span class="chip q">To confirm</span><span>What 3.46% is a percentage of. The experiment text calls the tax ad valorem, the next sentence calls it a charge per tonne of waste.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIMENT 5 -->
+<section class="card" id="exp-5">
+  <header>
+    <div class="eyebrow">Experiment 5 · policy</div>
+    <h2>Mandate to increase the recycling rate of primary textile waste</h2>
+    <p class="shock">Solid waste management must recycle 50% of primary textile waste, up from 26%. A subsidy on its recycled textile adjusts until the target is met.</p>
+  </header>
+  <div class="tiles">
+    <div class="tile"><b>+0.002%</b><span>virgin use, +0.05 kt</span></div>
+    <div class="tile"><b>+77%</b><span>domestic supply of recycled textile</span></div>
+    <div class="tile"><b>+1.3%</b><span>use of recycled textile, +0.15 kt</span></div>
+    <div class="tile"><b>55%</b><span>subsidy needed, of the price of recycled textile</span></div>
+  </div>
+  <p class="result"><strong>Results.</strong> (i) The mandate has no effect on virgin material use. (ii) It is costly to meet. The opening of 5.2 says the mandate backfires, which overstates +0.05 kt.</p>
+  <div class="args">
+    <div class="colhead"><h3>Argument</h3><h3>Supporting data</h3></div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">1</span><p>Textile is the only group where a mandate can bind.<small>This motivates the choice of textile, which the section does not explain.</small></p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Share of primary waste sent to recycling in the base year: paper and rubber 99.9%, metal 97%, plastic 94%, textile 27%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">2</span><p>The flow is very small, so the mandate could not move virgin use much even with full displacement.</p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Solid waste management receives 8.7 kt of textile waste and supplies 1.1 kt of recycled textile. Virgin textile use is 37 kt, and all virgin use 2,320 kt.</span></li>
+        <li><span class="chip n">Notes</span><span>A 77% rise in supply is about 0.8 kt. The expected effect is −0.35 kt of virgin use.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">3</span><p>The extra recycled textile replaces imported recycled textile, and virgin textile is left alone.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>82% of the additional domestic supply displaces imports. Recycled textile use +1.3%.</span></li>
+        <li><span class="chip n">Notes</span><span>90% of the recycled textile used is imported. The price of domestic recycled textile falls 20%; the import price is fixed.</span></li>
+        <li><span class="chip n">Notes</span><span>Virgin textile +0.003%. The +0.05 kt of virgin use is almost all metal (+0.04 kt).</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">4</span><p>How the mandate is financed does not change the result.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Appendix</span><span>Without a subsidy, the shadow value is 1.4 DKK per kg, the textile treatment fee rises 0.7%, and virgin use rises 0.001%.</span></li>
+        <li><span class="chip n">Notes</span><span>The subsidy rate rises steadily with the target: 11% at a rate of 31%, 31% at 40%, 55% at 50%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">5</span><p>The cost of the mandate depends strongly on the waste service assumption; the effect on virgin use does not.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Subsidy of 55%, 172% and 53% in the baseline, tied waste service and uniform intensities. Virgin use +0.002%, +0.005%, +0.002%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">6</span><p>The contrast with life cycle studies rests on one material in a small open economy.<small>If all trading partners impose the mandate, there are no imports to displace.</small></p></div>
+      <ul class="ev">
+        <li><span class="chip c">To compute</span><span>The mandate with a fixed quantity of imported recycled textile, or with a rising import price, as the counterpart of the upward-sloping virgin supply check in 5.3.</span></li>
+        <li><span class="chip n">Notes</span><span>Experiment 2 is the closest evidence for the other groups: more recycling of metal, paper and rubber goes to exports, and for plastic about half of the expected displacement occurs.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIMENT 6 -->
+<section class="card" id="exp-6">
+  <header>
+    <div class="eyebrow">Experiment 6 · policy</div>
+    <h2>Subsidy on recycled material use</h2>
+    <p class="shock">A subsidy that lowers the price of all domestic use of recycled materials by 5%.</p>
+  </header>
+  <div class="tiles">
+    <div class="tile"><b>+0.13%</b><span>virgin use, +3.0 kt</span></div>
+    <div class="tile"><b>+3.17%</b><span>recycled use, +14.0 kt</span></div>
+    <div class="tile"><b>+0.62%</b><span>total material use</span></div>
+    <div class="tile"><b>−0.043%</b><span>welfare; real gross output +0.012%</span></div>
+  </div>
+  <p class="result"><strong>Results.</strong> (i) The subsidy raises recycled use and also virgin use. (ii) It is the only instrument that lowers welfare. (iii) The response is strongly convex and the model has no solution at 10%.</p>
+  <div class="args">
+    <div class="colhead"><h3>Argument</h3><h3>Supporting data</h3></div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">1</span><p>The subsidy lowers the cost of the material aggregate, and the scale effect outweighs the substitution away from virgin materials.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Total material use rises in every group; virgin use +0.13%.</span></li>
+        <li><span class="chip n">Notes</span><span>Virgin use rises in every group: metal +0.17%, rubber +0.13%, plastic +0.07%, textile +0.04%, paper +0.00%. Output of metal manufacturing +0.14%.</span></li>
+        <li><span class="chip c">To compute</span><span>The same split into substitution and scale as for experiment 1.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">2</span><p>The result is a metal result.</p></div>
+      <ul class="ev">
+        <li><span class="chip n">Notes</span><span>Recycled metal +12.4 kt of the +14.0 kt; virgin metal +2.6 kt of the +3.0 kt. Recycled use by group: metal +4.1%, plastic +2.4%, textile +1.3%, paper +0.4%, rubber −0.3%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">3</span><p>Sectors that recycle their own metal waste earn back most of what they pay for recycled metal, so a subsidy on the price is a much larger cut in their net cost.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>In the footnote, without numbers.</span></li>
+        <li><span class="chip n">Notes</span><span>The price of recycled metal net of scrap revenue is 13% of the market price in the sector <code>other</code> and 25% in energy. A 10% subsidy cuts that net cost by about 80%, and a 5% subsidy by about 40%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">4</span><p>The subsidy may pass almost fully to the sellers of recycled material. It would then work like experiment 1: scrap becomes more valuable and material use cheaper where scrap arises.</p></div>
+      <ul class="ev">
+        <li><span class="chip q">To confirm</span><span>The stored price of domestic recycled material rises 5.0% for metal, 5.2% for plastic, 5.3% for paper and 5.4% for rubber, and 1.4% for textile. If this is the price before the subsidy, users pay almost the same as before.</span></li>
+        <li><span class="chip c">To compute</span><span>User price and seller price of recycled material by group, and the fiscal cost of the subsidy.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">5</span><p>The subsidy costs welfare because it pays for material use that has no social value in the model.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Appendix</span><span>Welfare −0.043% (−0.41 bn DKK); −0.040% and −0.039% at export demand elasticities of 12 and 20.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">6</span><p>The sign is robust; the size of the response in recycled use is not.</p></div>
+      <ul class="ev">
+        <li><span class="chip p">Section 5</span><span>Recycled use +3.17%, +0.88% and +0.95% in the baseline, tied waste service and uniform intensities. Virgin use +0.13%, +0.16%, +0.06%.</span></li>
+      </ul>
+    </div>
+
+    <div class="arg">
+      <div class="claim"><span class="n">7</span><p>The stored runs at different rates do not line up, which should be settled before we defend the 5% numbers.</p></div>
+      <ul class="ev">
+        <li><span class="chip q">To confirm</span><span>Recycled use: +0.75% at a rate of 2% and +7.44% at 4% (<code>check_subsidy_vMain.csv</code>, both marked as solved), against +3.17% at 5% in the run used in the paper. The 5% run in the first file failed. Either the model has more than one solution in this range or one of the runs is not a solution.</span></li>
+        <li><span class="chip p">Section 5</span><span>The footnote states that the model has no solution at 10%.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="open">
+  <header><div class="eyebrow">Open points</div><h2>What the list above asks of us</h2></header>
+  <div class="two">
+    <div>
+      <h3>To settle first</h3>
+      <ul>
+        <li><strong>Experiment 6.</strong> The runs at 2%, 4% and 5% are not monotone. Rerun a fine grid of rates from the baseline, with the solver check, before the numbers are discussed further.</li>
+        <li><strong>Experiment 4.</strong> The explanation in the text covers only half of the pattern across groups. The other half is the waste intensity.</li>
+        <li><strong>Experiments 3 and 6.</strong> Whether the stored material price is before or after the tax, since it decides who bears the tax and who receives the subsidy.</li>
+        <li><strong>Experiment 5.</strong> "No effect" in place of "backfire".</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Supporting data to produce</h3>
+      <ul>
+        <li>The figure of scrap against virgin use by sector and the trade columns for the table of material use (experiment 1; numbers are ready).</li>
+        <li>Substitution and scale parts, from runs with output held fixed (experiment 6).</li>
+        <li>Tax per tonne as a share of the user price, by group and by virgin and recycled (experiment 4).</li>
+        <li>Revenue of the two taxes and fiscal cost of the two subsidies (experiments 3 to 6).</li>
+        <li>Trade in recycled materials under the virgin tax (experiment 3) and a mandate with imports held fixed (experiment 5).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Sources: <code>results/vMain_shocks_checked</code>, <code>notes/stage5/sec5_*.csv</code>, <code>check_subsidy_vMain.csv</code>, <code>exp_new_mandate.csv</code>, <code>welfare_tot.csv</code>, <code>notes/stage6/*.csv</code>, <code>RESEARCH_LOG.md</code>. No model was solved for this page.</p>
+</section>
+
+</div>
+</body>
+</html>

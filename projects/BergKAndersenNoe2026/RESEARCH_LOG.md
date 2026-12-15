@@ -434,3 +434,78 @@ terms-of-trade check for the welfare appendix if we want the numbers back.
 - The separate `paper` Overleaf project still holds the version from before the rewrite of section 5.
 
 **Next.** Co-author reactions to the new section 5; sync the `paper` project if it is still in use.
+
+### 2026-12-14: plastic rebound rate in the results table; table of material use and recycling in the base year
+
+- `sections/results.tex`: the rebound rate of experiment 1b (plastic), 3.65, is now reported in the technology table,
+  with one sentence in the text and the table note (the expected change is close to zero). The robustness tables in
+  the appendix still show a dash for 1b.
+- New table by material group from the stored baseline (`notes/stage6/baseline_materials.py`, no solve; csv beside it
+  -> `1_tables/tab_baseline_materials.tex`): use in tonnes, virgin and recycled shares, source of recycled use (imports,
+  internal recycling, solid waste management), internal recycling rate and recycling rate of solid waste management.
+  Base year 2019, added as subsection D.3 of `app_calibration.tex` with a short description.
+- Choices: domestic recycled use is divided between internal recycling and solid waste management in proportion to
+  supply (part of the supply is exported); the internal rate is weighted by generated waste over production sectors;
+  the rate of solid waste management is recycled output per tonne received (A/W), not the share sent to recycling
+  (R/R-bar, near 100% outside textile).
+- Shared Overleaf project: edits made online on 14 December pulled (results, acknowledgments, bibliography) and merged
+  with the local changes by a three-way merge. Carried over unchanged from online: a paragraph break after
+  "Table 4" in 5.1 (an unfinished edit) and the removal of `Brookes1990` from the bibliography, still cited in the
+  introduction (undefined citation).
+- Total material use in the baseline falls from 2,905 kt in 2019 to 2,764 kt in 2030; not looked into.
+
+**Next.** Push to the shared project (refused without `--force` because `results.tex` was edited online; the local
+file holds all online edits). Reference the new table from the main text if wanted.
+
+### 2026-12-14 (cont.): recycling table in appendix D; why the plastic rebound rate is 3.65
+
+- Shared Overleaf project: Rasmus moved the table of material use into section 5 (pulled). New table of recycling
+  rates, share recycled, average and marginal efficiency for internal recycling and solid waste management, 2019
+  (`1_tables/tab_baseline_recycling.tex`, same script), as subsection D.3 of `app_calibration.tex`; pushed (forced, the
+  local file held the online edits).
+- Plastic rebound (`notes/stage6/plastic_rebound.py`, `plastic_rebound_cost.py`, csv files beside them; all solves
+  checked; 2030). The rate is 1 + (change in virgin use per extra tonne recycled) / (p_R/p_V), and it does not depend on
+  the size of the shock, so "a small change divided by a smaller one" is not the reason.
+  Per extra tonne recycled internally, virgin use changes by +0.058 t (metal), +0.38 t (plastic), -0.009 t (paper);
+  p_R/p_V is 0.60 / 0.145 / 0.14.
+  (1) Benchmark: the low price ratio of plastic and paper magnifies any deviation from one about four times relative
+  to metal (one-for-one benchmark: 1.06 / 1.38 / 0.99).
+  (2) Where the gain falls: 85% of the extra recycled plastic arises in rubber and plastics manufacturing, which uses
+  50% of the virgin and 92% of the recycled plastic; for metal 13% arises in metal manufacturing (71% of virgin
+  metal), for paper all of it in other manufacturing (17% of virgin paper).
+  (3) Size of the gain: the avoided treatment cost of plastic (0.30) exceeds the price of recycled plastic (0.19), so
+  the private gain is 2.6 times the value of the recycled material; metal 1.2, paper 1.6.
+  (4) Trade: 95% of the extra recycled plastic is used at home (metal 24%, paper 13%), so substitution is at full
+  strength for plastic and the rate is still high: the scale effect is what drives it.
+  Check: at break-even (c = 1) the plastic rate is 0.32 (virgin -0.12 kt against -0.18 expected), metal 0.92, paper
+  0.84; plastic is one at c of about 0.8.
+
+**Next.** Rewrite the plastic sentence in 5.1 and the table note if the explanation is accepted.
+
+### 2026-12-14 (cont. 2): experiment 2 by material group
+
+- `notes/stage6/rceff_decomp.py` (csv files beside it; solve checked; 2030). Rebound 0.87 overall; by own material:
+  plastic 0.45, metal 0.96, paper 1.02, rubber 1.00, textile 1.04. Plastic is 7.9 of the 9.4 kt of additional recycled
+  use and -0.69 of the -0.84 kt of virgin use.
+- Reasons: (1) the shock (alpha_l + 0.1) raises the average yield by 14% for plastic (lowest yield in the baseline),
+  2 to 5% for the others; (2) recycled plastic is hardly traded: solid waste management supplies +8.7 kt plastic and
+  +9.2 kt metal, 92% of the plastic stays at home against 11% (metal), 18% (paper), 8% (rubber); the price of recycled
+  plastic falls 6.1%, the others below 1%. Metal carries 63% of the expected effect but delivers almost none of it.
+- Side observations, not followed up: the share of paper waste sent to recycling falls from 99.9 to 95.9% and the
+  price of energy from waste rises 11%.
+- Paragraph added to 5.1 in `results.tex` (local, not pushed).
+- Later the same day: Rasmus finished editing 5.1 online; the local `results.tex` was overwritten with the version
+  from the shared project (no merge), so the paragraph on experiment 2 by material group above is no longer in the
+  draft. Local folder and shared project are identical.
+- Three small corrections to the new 5.1 pushed to the shared project (forced; the online file was unchanged since
+  the pull): two typos; the plastic explanation now refers to where the additional recycling arises (85% in rubber and
+  plastic manufacturing; 87% of the metal outside metal manufacturing); experiment 2 now says that the additional
+  recycled metal, paper and rubber is mostly exported and that the general waste service becomes slightly cheaper
+  (treatment fees rise for four of the five groups).
+
+**Next.** Robustness tables in the appendix still show a dash for the rebound rate of 1b; `Brookes1990` is cited in
+the introduction but no longer in the bibliography; nothing from today is committed.
+- Robustness appendix: the rebound rate of 1b (plastic) is now reported in all ten tables (`REBOUND` in
+  `notes/stage5/robust_tables.py`, regenerated from `robust_runs.csv`, no new runs); table notes and the opening of
+  `app_robust.tex` adjusted. Range of the 1b rate: 2.50 (uniform waste intensities) to 4.50 (materials/services
+  elasticity 0.95) across the parameter checks, and 37.08 with the tied waste service. Local, not pushed.

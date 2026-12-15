@@ -30,6 +30,12 @@ Our numerical analysis leads to the following overall conclusions: (1) improveme
   \end{threeparttable}
 \end{table}
 
+Before we present results, \Tref{t:calibration:materials} shows how the five material groups enter the economy in our baseline calibration. It shows that metal and plastics account for most (93\%) of the materials and that most materials are still virgin (84\%). It also shows that the source of the recycled materials differ a lot: For rubber and paper almost everything comes from SWM, most recycled textile is imported, and internal recycling is primarily relevant for metal.
+\input{1_tables/tab_baseline_materials} 
+
+
+
+
 \subsection{Technology shocks}
 \label{s:results:technology}
 We first consider technological improvements that come at no cost. One can think of knowledge spillovers from abroad or knowledge obtained from a past R\&D project. Such shocks are easy to grasp and implement, but they might exaggerate the rebound effect as the gains are obtained costlessly. \Sref{s:results:robust} makes them costly.
@@ -40,9 +46,14 @@ We first consider technological improvements that come at no cost. One can think
   Considering \eqref{eq:WGD:YR}, we increase the share of generated waste that is recycled internally, $\kappa_m\xi_m$, by 5 percentage points in every sector that recycles the material internally. We apply the shock to one material group at a time: (a) metal, (b) plastic, and (c) paper.
 \end{experiment}
 \noindent
-Since rubber and textile are exclusively recycled through external waste management, they are only affected via general equilibrium dynamics. Rebound rates compare the change in virgin material use with the expected effect of \sref{s:intro:rebound}.\footnote{
+
+
+Of the five material groups, only three are recycled internally, and of these metal is by far the most important one (see \tref{t:calibration:materials}). \Tref{t:results:technology} summarizes how the improved internal recycling changes use of virgin and recycled materials and measures the expected effects and rebound rates as defined in \sref{s:intro:rebound}.\footnote{
   The expected effect assumes that the additional recycled material replaces virgin material at the rate at which the two substitute in production, which at the calibrated optimum is their relative price (\aref{a:shocks:technology:IRR}). Whether a shock backfires does not depend on this choice: the expected effect is negative whichever displacement rate is used, so $\mathcal{R}_m$ exceeds unity if and only if virgin material use rises (\aref{a:benchmark}).
 }
+It shows that improved internal recycling naturally increases the use of recycled materials, but also that it backfires for metal with a rebound rate of 1.10 and thus a small increase in virgin use of 5.3 kt instead of the expected reduction of 54.6.\footnote{
+  The rebound rate is 1.09 in the first year and 1.10 in 2050, so the result does not hinge on the dynamics of capital accumulation.
+} 
 
 \begin{table}
   \centering
@@ -57,24 +68,24 @@ Since rubber and textile are exclusively recycled through external waste managem
     Experiment & Expected (kt) & Change (kt) & Change (\%) & use (\%) & rate & output (\%) \\
     \midrule
     \ref{ex:results:technology:IRR}a, metal & $-54.6$ & 5.3 & 0.23 & 4.97 & 1.10 & 0.027 \\
-    \ref{ex:results:technology:IRR}b, plastic & $-0.2$ & 0.5 & 0.02 & 0.31 & -- & 0.001 \\
+    \ref{ex:results:technology:IRR}b, plastic & $-0.2$ & 0.5 & 0.02 & 0.31 & 3.65 & 0.001 \\
     \ref{ex:results:technology:IRR}c, paper & $-0.6$ & $-0.0$ & $-0.00$ & 0.14 & 0.94 & 0.001 \\
     \ref{ex:results:technology:RCEff} & $-6.4$ & $-0.8$ & $-0.04$ & 2.13 & 0.87 & 0.002 \\
     \bottomrule
     \end{tabular}
     \caption*{
       \footnotesize
-      Note: Changes in economy-wide use relative to the baseline, summed over material groups. The expected change is the ceteris paribus change in virgin material use (\aref{a:shocks}), and the rebound rate is \eqref{eq:Rebound}. The rebound rate of \exref{ex:results:technology:IRR}b is not reported because its expected change is close to zero.
+      Note: Changes in economy-wide use relative to the baseline, summed over material groups. The expected change is the ceteris paribus change in virgin material use (\aref{a:shocks}), and the rebound rate is \eqref{eq:Rebound}.
     }
   \end{threeparttable}
 \end{table}
 
-\Tref{t:results:technology} shows that the rebound rate of improved internal recycling of metal is 1.10. The use of recycled materials rises by 5.0\%, but virgin material use rises by 0.23\% where a fall of 54.6 kilotonnes was expected.\footnote{
-  The rate is 1.09 in the first year and 1.10 in 2050, so the result does not hinge on the dynamics of capital accumulation.
-}
-The improvement is thus fully offset, and by a small margin it backfires.
 
-Intuitively, the improvement does two things. It raises the supply of recycled materials, which in isolation replaces virgin materials: the substitution effect. It also lowers the cost of using materials in the sectors that generate the scrap, because each tonne of material input now leaves behind more scrap to sell and less waste to pay for treating, cf. \eqref{eq:WGD:pWn}. These sectors expand and use more of all materials: the scale effect. The scale effect is concentrated where the scrap arises. Real gross output rises by only 0.03\%, but the production of metal products, which uses 71\% of the virgin metal, rises by 0.17\%, and its use of virgin metal by 0.3\%. The substitution effect is weak because recycled metal is traded. In the baseline, 71\% of the domestic supply of recycled metal is exported, and exports absorb 77\% of the additional supply at a price that falls by 1.7\%, so only a minor part of it replaces virgin metal at home. A rebound rate of around one reflects that the two effects are of similar size.
+Intuitively, the improvement does two things. It raises the supply of recycled materials, which in isolation replaces virgin materials. It also lowers the cost of using materials in the sectors that generate the scrap, because each tonne of material input now leaves behind more scrap to sell and less waste to pay for treating, cf. \eqref{eq:WGD:pWn}. These sectors expand and use more of all materials. This scale effect is concentrated where the scrap arises, with real output growing by 0.03\% and the production of metal products increases by 0.17\%. 
+
+The internal recycling improvements of plastic and paper similarly both give strong rebound effects, only the rebound rate for plastic is much higher at 3.65. This difference in the rebound rates can be explained by where the internal recycling takes place: the additional recycled plastic mainly arises in rubber and plastic manufacturing (85\%), which also uses a large share of virgin plastic (50\%). In comparison, most of the additional recycled metal arises outside metal manufacturing (87\%), where most virgin metals are used (71\%). This means that the scale effect from the plastic improvement is concentrated in an industry that also uses a lot of virgin material.
+
+% The substitution effect is weak because recycled metal is traded. In the baseline, 71\% of the domestic supply of recycled metal is exported, and exports absorb 77\% of the additional supply at a price that falls by 1.7\%, so only a minor part of it replaces virgin metal at home. A rebound rate of around one reflects that the two effects are of similar size.
 
 \begin{figure}
   \centering
@@ -94,21 +105,16 @@ Intuitively, the improvement does two things. It raises the supply of recycled m
   }
 \end{figure}
 
-Panel (a) of \fref{fig:results:technology} shows the changes by material group. The use of recycled metal rises by 7.2\% and the use of virgin metal by 0.26\%. Virgin material use also rises for the four other groups, by between 0.01 and 0.24\%, although they are not directly affected by the shock: material groups are gross complements, so the sectors that expand use more of all of them.
-
-Internal recycling of plastic and paper is close to zero in the data (\tref{t:data:PSUT:plastic} and \aref{a:data:PSUTs}), so the same improvement has small effects for these materials. For plastic, the expected saving is 0.2 kilotonnes, and virgin material use rises by 0.5 kilotonnes across the material groups. The rebound rate then divides a small change by a smaller one and is not informative. For paper, the rebound rate is 0.94: the use of virgin paper falls by 0.15\%, which is nearly offset by small increases for the other groups.
+Next, panel (a) of \fref{fig:results:technology} shows how the improvement in internal recycling of metal affects the five material groups. Naturally, the biggest impact is on metal itself, but because material groups are gross complements in the production structure, the use of all other material groups increase as well. 
 
 % EXPERIMENT 2
 \begin{experiment}[Improved recycling technology for primary waste]
   \label{ex:results:technology:RCEff}
-  We improve the recycling technology of the solid waste management sector. Specifically, we increase the parameter $\underline{\alpha}_{m}$ of \eqref{eq:WTD:Technology:A} by 0.1 for all materials simultaneously.
+  We improve the recycling technology of the solid waste management sector. Specifically, we increase the parameter $\underline{\alpha}_{m}$ of \eqref{eq:WTD:Technology:A} by 0.1 for all materials simultaneously.\footnote{The expected effect is computed as for \exref{ex:results:technology:IRR} (\aref{a:shocks:technology:RCEff}).}
 \end{experiment}
-\noindent
-The expected effect is computed as for \exref{ex:results:technology:IRR} (\aref{a:shocks:technology:RCEff}).
 
-The rebound rate of this experiment is 0.87 (\tref{t:results:technology}): the use of recycled materials rises by 2.1\%, while the use of virgin materials falls only marginally. Panel (b) of \fref{fig:results:technology} shows that the improvement raises recycled material use for all material groups, most of all for plastic, where the use of virgin material falls by 0.10\%.
+This technology shock increases the recycling efficiency for all material groups, but in the solid waste management sector instead of for internal recycling. Again, we find a rebound rate close to one, 0.87 specifically, meaning that virgin material use only falls marginally. Panel (b) of \fref{fig:results:technology} shows that the improvement raises recycled material use for all material groups, mainly for plastic, while virgin materials barely move. When technology improves in the SWM industry, it becomes more cost-effective to increase recycling. This increases the supply of recycled materials, but most of the additional recycled metal, paper, and rubber is exported and does not replace virgin materials at home, whereas recycled plastic is mainly used domestically. The improvement also makes the general waste management service slightly cheaper for other industries. This lowers the effective cost of using inputs, including virgin materials, in other industries, which offsets part of the substitution effect. 
 
-The rebound effect in \exref{ex:results:technology:RCEff} is weaker than for internal recycling of metal. This is due to a weaker scale effect, as the shock does not directly affect productivity outside the solid waste management sector. There is an indirect effect, as the increase in the supply of recycled materials reduces the cost of the aggregate material input. In addition, the cost of waste management services decreases, as the shock creates additional income for solid waste management firms through sales of recycled materials, which lowers their unit costs. Yet, this effect is dampened by foreign competition in waste management.
 
 \subsection{Policy instruments}
 \label{s:results:policy}
@@ -186,7 +192,7 @@ The tax amounts to a charge per tonne of waste that an input generates. It disco
 
 Panel (b) of \fref{fig:results:policy} shows that total material use declines in every material group, as the waste tax raises the cost of these inputs. But the tax also shifts demand from recycled towards virgin materials. Within a material group, virgin and recycled materials generate the same waste per tonne and therefore carry the same tax per tonne. Since recycled materials are cheaper per tonne, the tax raises their price relatively more. The use of recycled materials therefore declines in every material group and by more than the use of virgin materials, and for paper the use of virgin material rises by 2.0\%.
 
-The two taxes thus reach the same target at very different cost. The waste tax lowers real gross output by 0.080\%, nearly six times as much as the tax on virgin materials, and the reason is in the recycled material column of \tref{t:results:policy}: the use of recycled materials falls by 7.7\%, so the target is met by contraction and not by substitution. A waste tax is an imprecise instrument if the objective is to reduce virgin material use, since it discourages the recycled materials that could replace it.
+The two taxes thus reach the same target at very different costs. The waste tax lowers real gross output by 0.080\%, nearly six times as much as the tax on virgin materials, and the reason is in the recycled material column of \tref{t:results:policy}: the use of recycled materials falls by 7.7\%, so the target is met by contraction and not by substitution. A waste tax is an imprecise instrument if the objective is to reduce virgin material use, since it discourages the recycled materials that could replace it.
 
 % EXPERIMENT 5
 \begin{experiment}[Mandate to increase recycling rate of primary waste]

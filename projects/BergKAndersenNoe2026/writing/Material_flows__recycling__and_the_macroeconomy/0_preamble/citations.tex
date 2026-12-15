@@ -9,12 +9,6 @@
   isbn=false % whether isbn/issn/isrn are printed
 ]{biblatex} % see package documentation, "3. User Guide": ctan.org/pkg/BibLaTeX
 
-% Suppress pages when printing the bibliography
-\renewbibmacro*{note+pages}{
-  \printfield{note}
-  \newunit
-}
-
 %%% QUOTES
 \usepackage{csquotes} % e.g.:
   % \begin{quote}
