@@ -26,7 +26,7 @@ EXPS = {'IRRmetal': '1a Recovered share, metal', 'IRRplastic': '1b Recovered sha
 		'RCEff': '2 Recycling efficiency', 'taxVirgin': '3 Virgin material tax', 'taxWasteGen': '4 Waste tax',
 		'RCmandate': '5 Recycling mandate', 'subsidyRecycledInputs': '6 Recycled input subsidy'}
 REBOUND = ['IRRmetal', 'IRRpaper', 'RCEff'] # 1b (IRRplastic) is reported in the text: the expected effect is close to zero, so the rate is large
-SECTORS = {'man_met': 'Metal products', 'man_rub_pla': 'Rubber and plastic', 'man_tex': 'Textiles', 'man_oth': 'Other manufacturing'}
+SECTORS = {'man_met': 'Metal products', 'man_rub_pla': 'Paper, rubber and plastic', 'man_tex': 'Textiles', 'man_oth': 'Other manufacturing'}
 OUTDIR_NOTES = os.path.join(PROJ, 'notes', 'stage4')
 
 

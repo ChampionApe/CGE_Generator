@@ -509,3 +509,147 @@ the introduction but no longer in the bibliography; nothing from today is commit
   `notes/stage5/robust_tables.py`, regenerated from `robust_runs.csv`, no new runs); table notes and the opening of
   `app_robust.tex` adjusted. Range of the 1b rate: 2.50 (uniform waste intensities) to 4.50 (materials/services
   elasticity 0.95) across the parameter checks, and 37.08 with the tied waste service. Local, not pushed.
+
+### 2026-12-15: arguments and evidence for section 5; supporting tables and figure for 5.1
+
+- Shared Overleaf project pulled twice (bibliography clean-up and `citations.tex` from 14 December; one wording edit in
+  5.1 from this morning). `app_robust.tex` was left alone both times: the local file holds the unpushed sentence on the
+  plastic rate.
+- Went through all six experiments: arguments and supporting numbers, from the stored results only (no solve). Notes
+  page `notes/stage6/section5_arguments.html` and a slide deck, both published privately.
+- Table 4 (`tab_baseline_materials.tex`, `baseline_materials.py`) is transposed, with material groups as columns, and
+  extended with the domestic supply of recycled material, the share from internal recycling and the share exported.
+  One sentence added to the opening of section 5.
+- Experiment 1: `notes/stage6/sector_shares.py` (baseline 2030, no solve) gives the share of virgin use and of the
+  additional internally recycled material by sector. `notes/stage6/sec51_support.py` writes `Scrap_vs_Virgin.pdf`,
+  `tab_exp1_sectors.tex` and `tab_exp1_response.tex`, shown in appendix F.1 and referred to from 5.1. New paragraph in
+  5.1 on where the additional recycled material goes (24% of the metal and 13% of the paper is used at home, 95% of
+  the plastic).
+- Experiment 2: `tab_exp2_materials.tex` (same script, from `rceff_decomp.csv`) in appendix F.4; the paragraph in 5.1
+  now gives the numbers by material group (plastic 7.9 of 9.4 kt, 92% used at home, rebound 0.45; metal 63% of the
+  expected effect).
+- The paper compiles; the only undefined reference is `Brookes1990`.
+- Found while collecting numbers, not acted on:
+  (1) subsidy on recycled inputs: recycled use +0.75% at a rate of 2% and +7.44% at 4% (`check_subsidy_vMain.csv`, both
+  marked as solved) against +3.17% at 5% in the paper, so the runs are not monotone;
+  (2) waste tax: the fall in recycled use across groups follows waste intensity (paper, metal high; plastic low) and
+  not the price ratio that the text uses;
+  (3) virgin tax: recycled use +2.9 kt against -23.2 kt virgin, total material use -0.74%;
+  (4) the stored price of domestic recycled material rises about 5% under the 5% subsidy, and the domestic virgin
+  price falls 0.6 to 1.0% under the virgin tax; whether the stored price is before tax is not confirmed.
+
+**Next.** Discuss 5.2. Push to the shared project when asked. Changes after commit bb29ac6 are not committed.
+
+### 2026-12-15 (cont.): tables 6 and 7; the subsidy runs of experiment 6 checked
+
+- Tables 6 and 7 in `results.tex`: the short description of each instrument is in the experiment column, the
+  intensities of table 6 are in its note. Three slips in 5.1 corrected. Pushed to the shared project (forced each time
+  after checking that only the edited lines differed from the online file).
+- Experiment 6 (`notes/stage6/check_subsidy_grid.py`, `check_subsidy_grid.csv`, `check_subsidy_grid_steps.csv`; vMain,
+  2030; solver status checked and the effective subsidy read back from each solution):
+  the numbers in the paper at 5% are right (virgin +0.131%, recycled +3.17%, real gross output +0.012%), identical from
+  the baseline and from the previous rate.
+- The non-monotone numbers came from `notes/stage5/check_subsidy2.py`: its warm start copied the tax rate of the
+  previous solution, and the shock was applied on top of it, so the row labelled 4% in `check_subsidy_vMain.csv` is a
+  6% subsidy (2 + 4) and the failed row labelled 5% is 11%. `robust_runs.py` resets the rate and is not affected.
+- Recycled use by rate, 1 to 8%: +0.36, +0.75, +1.21, +1.85, +3.17, +7.44, +18.3, +42.7% (monotone, strongly convex;
+  recycled metal +62% at 8%).
+- New: virgin use is not monotone in the rate: +0.028, +0.057, +0.085, +0.112, +0.131, +0.124, +0.071% at 1 to 7%,
+  +0.023% at 7.5% and -0.062% at 8%. The sign of the result in 5.2 therefore holds up to about 7.5%.
+- The model solves up to 8% when stepped from the previous rate; 8% from the baseline and 8.5% from 8% fail (model
+  status 6 and 5). "No solution at 10%" in the footnote of 5.2 is correct but the limit is just above 8%.
+
+**Next.** Decide how 5.2 presents experiment 6 given that virgin use falls at 8%; discuss 5.2.
+
+### 2026-12-15 (cont. 2): read-through of the appendices before resubmission
+- Read appendices A to I against the main text, the generated tables and the calibration notes. Nothing edited.
+- Main errors found: appendix A (proofs) omits the waste handling cost omega that section 2 now carries (first-order
+  condition, the bound on mu, the closed form with psi, the planner problem); definition 2 in appendix C does not
+  imply definition 1 without a condition that the marginal yield G is decreasing; `tab_exp1_sectors` has no paper
+  manufacturing row and shows 82% of virgin paper under "Rubber and plastic manuf."; the text says xi is 10 points
+  below the SWM efficiency but table D.2 has 84.1 against 80.4 for metal; the calibrated beta is 2.54/2.46/0.96/
+  1.73/1.00, not the target of 1; the shocks appendix defines the rebound numerator for material m, but the
+  reported rates sum virgin use over all material groups.
+- Smaller: sigma_z row quoted as 1.10 in all cases (1.09 at the low value), markup cross-reference, paper row sum in
+  table D.1 (4.49 against 4.51), `Brookes1990` undefined in main.log.
+
+**Next.** Decide which of the flagged items to fix, then fix appendix A first.
+
+### 2026-12-15 (cont. 3): note on omega in the proofs; the model has no paper manufacturing sector
+- `notes/omega_in_proofs/omega_in_proofs.tex` (and .pdf): what the missing omega changes in appendix A, for coauthors.
+- Definition 2 of the recycling appendix: agreed to add the condition that G is strictly decreasing (rF(r) strictly
+  concave). Smooth counterexample without it: F(r) = 1 - r/2 + r^2/4.
+- Sector check: sheet `s2025` of `data/WasteDataMapping.xlsx` (read through `wasteSheet` in `py/loadIO.py`) maps
+  170000 (paper) and 220000 (rubber and plastic) to `man_rub_pla`. The model has 9 production sectors plus `Waste`.
+  The PSUT tables in the paper come from `writing/.../python/Mapping.py`, which keeps a separate `man_pap`, so the
+  paper shows 10.
+
+**Next.** Decide between relabelling to "paper, rubber and plastic manufacturing" with 9 sectors in the text and
+tables, or splitting the sector in the model.
+
+### 2026-12-15 (cont. 4): paper sector relabelled
+- Decision (Rasmus): keep the model as is and relabel. The sector is "paper, rubber and plastic manufacturing" and
+  the paper says 9 production sectors.
+- Text: `data.tex` (count, two mentions of the plastic manufacturing sector), `app_data.tex` (count, rule i names
+  the three sectors), `results.tex`, `app_shocks.tex`, `app_robust.tex`; "paper sector" is now "paper industry" in
+  `intro.tex` and `numerical.tex`, where the 120-industry level is meant.
+- Tables: the paper row and the rubber and plastic row are merged by hand in `PSUT_*.tex` and `Balance_*.tex`
+  (sums of the printed, rounded cells). `python/Mapping.py` in the writing folder still keeps `man_pap` apart, so
+  regenerating those tables from it would undo the merge.
+- Label changed in `notes/stage6/sec51_support.py` (tables and figure regenerated) and `py/robust_baseyear.py`.
+- `main.tex` compiles; only `Brookes1990` is undefined. Not committed, not pushed to Overleaf.
+
+**Next.** Error 5 (how xi is set), then appendix A with omega, the G condition in appendix C, the calibrated beta.
+
+### 2026-12-15 (cont. 5): why the internal recycling efficiency is not 10 points below the SWM efficiency
+- `1_Data.ipynb` cell 184: `internRCEff = (rates['A/R'] - 0.1).clip(bound, 1)` with `bound = Y_R/(W + Y_R)`, the
+  observed recycled share. Where that share exceeds A/R - 0.1, xi is the share itself and kappa = 1.
+- vMain 2019: the bound binds for metal in Energy, man_tex, other and pub (73.5% of internally recycled metal;
+  xi 0.79 to 0.95 against a target of 0.704) and for plastic in man_met (76%; 0.507 against 0.167). Paper: no bound.
+  Averages weighted by waste sent to internal recycling give the 84.1 / 34.0 / 71.0 of the recycling table.
+- Why these sectors: cells 35 and 41 map the recycled material supplied by "changes in physical assets stock"
+  (693.5 kt of recycled metal in the PSUT) to sectors by capital stock, where it counts as internal recycling.
+  `other` recycles 490 kt of metal in the model against 0.1 kt in the PSUT. The paper does not say this.
+- Results do not depend on it: only kappa*xi enters, and experiment 1 shocks the product.
+
+**Next.** Reword the xi sentence in Section 3.5 and appendix D; decide whether to document the capital stock mapping.
+
+### 2026-12-15 (cont. 6): xi wording, capital stock sentence, and the calibrated beta (errors 5 and 6)
+- Error 5 applied: Section 3.5 and appendix D now say xi is 10 points below the SWM average efficiency or at the
+  observed recycled share where that is higher (kappa = 1); appendix D gains two sentences on recycled material from
+  changes in physical assets being assigned to sectors by capital stock; the note of the recycling table states the
+  weights (also in `notes/stage6/baseline_materials.py`).
+- Error 6, vMain: beta 2.54/2.46/0.96/1.73/1.00 (Metal/Paper/Plastic/Rubber/Textile). The upper yield is at its bound
+  of 1 for metal, paper and rubber; the lower yield is at 0 for plastic. Marginal yield against target
+  (`targetRates` in `data/wasteDataFull.xlsx`): 30.4/24.0, 34.2/26.6, 3.2/1.5, 22.5/20.0, 42.9/42.9. The rubber
+  target of 0.2 is set by hand in `1_Data.ipynb` cell 152.
+- Robustness to the beta target (vRbstC_L/H, targets 0.5 and 1.5): beta moves with the target for plastic (0.48 to
+  1.45) and textile, little for metal (2.45 to 2.63), paper (2.35 to 2.57) and rubber (1.67 to 1.78).
+- Text: Section 3.5, appendix D ("this is not a problem" replaced by the facts) and appendix I.2 reworded.
+- Seen on the way, not changed: `dmin = 0` in cell 65, so landfill is zero, while the text says landfill is fixed
+  at its observed level.
+
+**Next.** omega in appendix A; the G condition in appendix C; then the smaller errors.
+
+### 2026-12-15 (cont. 7): the missed marginal yield targets are not from the waste service update
+- `data/published_dec2025/vMain2019CGE_db` has the same recycling parameters as the current vMain to four decimals
+  (beta 2.5432/2.4598/0.9645/1.7258/1.0000). The calibration (`CalibToGR` in `py/WasteFiles/estTreatCosts.py`) uses
+  only A/R, dA/dR and R/W for these parameters; the treatment fee only sets the level of the gammas.
+- Cause: with alpha_u <= 1, hitting both yields needs beta >= (1-g)/(1-a) - 1 = 2.87 (metal), 2.86 (paper), 1.81
+  (rubber). The weight of 1/100 on (beta - 1)^2 is not small enough, so the optimum gives up part of the marginal
+  yield. Reproduced outside GAMS to the printed digits (scratch script, scipy).
+- With a weight of 1e-4: metal 24.0, paper 26.6, rubber 20.0, all on target. Plastic cannot reach 1.5% with this
+  functional form: the lowest feasible marginal yield is 2.2% (alpha_l = 0, alpha_u = 1, beta = 0.33).
+
+**Next.** Rasmus to choose: keep and describe (done in the text), a robustness variant with the targets matched, or
+recalibrate the main version.
+
+### 2026-12-15 (cont. 8): check variant vRbstM, marginal recycling yields matched to their targets
+- `1_Data.ipynb` cell 149 takes an optional `parBetaW` (weight on the beta target by material); unset, nothing
+  changes. `M1_Data`/`M2_CGE` build `vRbstM` with 1e-4 for metal, paper and rubber. Chain and runs:
+  `notes/stage6/match_targets_chain.py`, `match_targets_runs.py` -> `match_targets_runs.csv` (all eight solves ok).
+- Calibrated: beta 2.87/2.86/0.96/1.81/1.00; marginal yield 24.1/26.7/3.2/20.0/42.9, on target except plastic.
+- 2030, main -> vRbstM: experiment 2 rebound 0.868 -> 0.858, virgin -0.036 -> -0.035%, recycled +2.13 -> +2.12%;
+  mandate subsidy 54.5 -> 54.6%; experiments 1a-c, 3, 4 and 6 identical to three decimals.
+
+**Next.** Decide whether the variant goes into the robustness appendix (a row in table RT or a sentence).

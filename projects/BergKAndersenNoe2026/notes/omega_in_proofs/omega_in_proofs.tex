@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\vspace{-1.5cm}\large\textbf{The waste handling cost $\omega$ in the proofs of propositions 1 and 2}}
+\author{}
+\date{\normalsize 15 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.6cm}
+
+\section*{Summary}
+Section 2 of the paper includes a cost $\omega$ per unit of non-recyclable waste, both in the first-order
+conditions (2c) and (3d) and in the definition of $\mu$ in proposition 1. Appendix A derives the propositions
+from the same first-order conditions but leaves $\omega$ out. Both propositions hold as stated. Seven
+places in appendix A are wrong when $\omega>0$, and the closed form (A.1i) changes in
+substance. All of them reduce to the current text at $\omega=0$.
+
+\section*{The corrected equilibrium condition}
+The first-order condition of the final goods firm (2c) is $f'_R+\kappa(p^R-\zeta)=p+(1-\kappa)\omega$. The
+first-order conditions of the material goods sector (3d) give $p=p^V$ and
+$p^R=\phi p-\xi-(1-\phi)\omega$, and (4b) gives $p^V=\Gamma(R^V)$. Inserting these and $L=\bar{L}$ yields
+\begin{equation}\label{eq:foc}
+  f'_R(\bar{L},R)=(1-\kappa\phi)\bigl(\Gamma(R^V)+\omega\bigr)+\kappa(\xi+\zeta).
+\end{equation}
+Equation (A.1a) has $\Gamma(R^V)$ in place of $\Gamma(R^V)+\omega$. Condition \eqref{eq:foc} agrees with the
+denominator of $\mu$ in proposition 1.
+
+\section*{What does not change}
+Differentiating \eqref{eq:foc} and $R^V=(1-\kappa\phi)R$ with respect to $\phi$ gives
+\begin{equation*}
+  \frac{\dd R^V}{\dd\phi}
+  =\kappa\,\frac{(1-\kappa\phi)(\Gamma+\omega)+f''_{RR}R}{(1-\kappa\phi)^2\Gamma'-f''_{RR}}
+  =\kappa\,\frac{f'_R+f''_{RR}R-\kappa(\xi+\zeta)}{(1-\kappa\phi)^2\Gamma'-f''_{RR}},
+\end{equation*}
+where the second equality uses \eqref{eq:foc}. This is (A.1f). The same steps for $\kappa$ reproduce (A.1h).
+The cost $\omega$ enters only through $f'_R$, so the thresholds $1-\mu$ and $1-\mu/(\kappa\phi)$, the
+definition of $\mu$, and proposition 2 are unaffected. The CES derivatives (A.2a) to (A.2d) do not involve
+$\omega$.
+
+\section*{What changes}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{3.3cm}p{5.5cm}p{6.2cm}@{}}
+\toprule
+Place & Current text & Corrected \\
+\midrule
+(A.1a), (A.2e) & $(1-\kappa\phi)\Gamma+\kappa(\xi+\zeta)$ & $(1-\kappa\phi)(\Gamma+\omega)+\kappa(\xi+\zeta)$ \\
+(A.1c) & $-\kappa\Gamma+\dots$ & $-\kappa(\Gamma+\omega)+\dots$ \\
+(A.1e), numerator & $\Gamma+(1-\kappa\phi)\Gamma'R$ & $\Gamma+\omega+(1-\kappa\phi)\Gamma'R$ \\
+(A.1g), numerator & $\phi\Gamma-\xi-\zeta+\dots$ & $\phi(\Gamma+\omega)-\xi-\zeta+\dots$ \\
+Sign of (A.1g) & $\phi\Gamma-\xi-\zeta=p^R-\zeta>0$ & $\phi(\Gamma+\omega)-\xi-\zeta=p^R+\omega-\zeta>0$ \\
+Bound $\mu<\kappa\phi$ & from $\xi+\zeta<\phi p^V$ & from $\xi+\zeta<\phi(p^V+\omega)$ \\
+(A.2f), (A.2g) & $(1-\phi\kappa)p^V+\kappa(\xi+\zeta)$ & $(1-\phi\kappa)(p^V+\omega)+\kappa(\xi+\zeta)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The two corrected inequalities are the conditions that section 2 already imposes: $p^R+\omega>\zeta$ for
+recycling to occur (section 2.2) and $\xi+\zeta<\phi(p+\omega)$ for an interior solution (section 2.3). The
+cost of the material input in the first of the ``two further results'' becomes
+$(1-\kappa\phi)(p^V+\omega)+\kappa(\xi+\zeta)$, as in section 2.7.
+
+\paragraph{The closed form (A.1i).} With $\psi\equiv\Gamma'R^V/\Gamma$ and $R^V=(1-\kappa\phi)R$, we have
+$(1-\kappa\phi)^2\Gamma'=(1-\kappa\phi)\Gamma\,\psi/R$. By \eqref{eq:foc},
+$(1-\kappa\phi)(\Gamma+\omega)=(1-\mu)f'_R$, so
+\begin{equation*}
+  (1-\kappa\phi)^2\Gamma'=(1-\mu)\,\theta\,\psi\,\frac{f'_R}{R},
+  \qquad \theta\equiv\frac{p^V}{p^V+\omega}\in(0,1],
+\end{equation*}
+and the closed form becomes
+\begin{equation*}
+  \frac{\dd R^V}{\dd\phi}=\kappa R\,\frac{1-\varepsilon-\mu}{\varepsilon+(1-\mu)\theta\psi}
+  \qquad\text{and}\qquad
+  \frac{\dd R^V}{\dd\kappa}=\phi R\,\frac{1-\varepsilon-\frac{\mu}{\kappa\phi}}{\varepsilon+(1-\mu)\theta\psi}.
+\end{equation*}
+The current text has $\theta=1$. The signs and the statement that the effect falls in absolute value with
+$\psi$ are unchanged. The new factor has a reading. An increasing extraction cost dampens the response
+through the price of virgin materials. With a waste handling cost, that price is only the share $\theta$
+of what a unit of virgin material costs the economy. A higher $\omega$ therefore weakens the dampening.
+
+\paragraph{The intuition paragraphs.} All non-recyclable waste originates as virgin material, since
+$W+W^M=(1-\kappa)R+(1-\phi)\kappa R=R^V$. Consumption is therefore
+$C=f(\bar{L},R)-\chi(R^V)R^V-\omega R^V-(\xi+\zeta)R^R$, and the marginal cost of the material input is
+$(\Gamma+\omega)(1-\phi\kappa)+\kappa(\xi+\zeta)$. Holding $R^V$ fixed, an increase in $\phi$ lowers this
+cost by $\kappa(\Gamma+\omega)$. The relative decline is still $(1-\mu)\kappa/(1-\phi\kappa)$, so the
+argument goes through with $\Gamma+\omega$ in place of $\Gamma$. For an increase in $\kappa$, the cost
+declines by $\phi(\Gamma+\omega)-\xi-\zeta=p^R+\omega-\zeta$: the net value of the additional scrap plus the
+waste handling cost that it avoids.
+
+\end{document}

@@ -20,6 +20,25 @@ where $p_{m,R}/p_{m,V}$ is the baseline price ratio for material group $m$, comp
 
 Letting $\Delta_m^{\text{T}}$ denote the economy-wide reduction in use of virgin materials of type $m$, the rebound rate is found by inserting \eqref{eq:shocks:technology:IRR:YR} and \eqref{eq:shocks:technology:IRR:expected} in \eqref{eq:Rebound}. \Aref{a:benchmark} reports the rebound rates obtained under the alternative convention $\Delta_m^{\text{exp}} = -\Delta Y_{m,R}$, in which one tonne of recycled material is assumed to displace one tonne of virgin material.
 
+\paragraph{Where the additional recycled material arises and where it goes.}
+\Fref{fig:shocks:IRR:sectors} compares, for each of the three material groups, the sectors in which the additional internally recycled material arises with the sectors that use the virgin material. For plastic the two coincide: 85\% of the additional recycled plastic arises in paper, rubber and plastic manufacturing, which uses 50\% of the virgin plastic. For metal they mostly do not: construction, sale, and other production account for 67\% of the additional recycled metal and 3\% of the virgin metal use, while metal manufacturing accounts for 13\% and 71\%. For paper, all of the additional recycled material arises in other manufacturing, which uses 17\% of the virgin paper.
+
+\begin{figure}
+  \centering
+  \caption{Virgin material use and additional internal recycling by sector [\exref{ex:results:technology:IRR}]}
+  \label{fig:shocks:IRR:sectors}
+  \includegraphics[width=\textwidth]{1_figures/Results_Nov26/Scrap_vs_Virgin.pdf}
+  \caption*{
+    \footnotesize
+    Note: Results for 2030. The sector's share of the economy-wide use of the virgin material in the baseline, and its share of the additional internally recycled material in the experiment for that material group.
+  }
+\end{figure}
+
+\Tref{t:shocks:IRR:sectors} adds the change in virgin material use by sector. Virgin metal use rises in metal manufacturing, other manufacturing, and construction, and it falls in sale and other production, where scrap arises but little virgin metal is used. \Tref{t:shocks:IRR:response} summarizes the two patterns behind the rebound rates: whether the additional recycled material arises in a sector that uses the virgin material, and how much of it is used at home.
+
+\input{1_tables/tab_exp1_sectors}
+\input{1_tables/tab_exp1_response}
+
 \subsection{Costly internal recycling}
 \label{a:shocks:technology:IRRcost}
 In \sref{s:results:robust}, the improvement of \exref{ex:results:technology:IRR}a is made costly. Each additional tonne recycled internally costs the firm $\gamma_{i,m}$ in value. The cost is deducted from the firm's result, so the improvement absorbs resources, and the firm's marginal cost of waste generation, \eqref{eq:WGD:pWn}, gains the term
@@ -73,6 +92,10 @@ The same price enters foreign demand for the corresponding domestic material, so
 In \exref{ex:results:technology:RCEff}, a technological shock causes a 0.1 increase in $\underline{\alpha}_{m}$ of \eqref{eq:WTD:Technology:A}. The expected effect is measured by assuming that all relative prices remain constant, as does the scale of the economy. The only thing that changes is that the solid waste management sector is able to produce more recycled material from primary waste, which displaces virgin material at the relative price of the two, as in \eqref{eq:shocks:technology:IRR:expected}.
 
 Specifically, take $\overline{R}_m$ and $\zeta_m$ as given, and use equations \eqref{eq:WTD:Technology:A}, \eqref{eq:WTD:opt:r} to compute changes in $R_m$ and $A_m$ by changing $\underline{\alpha}_m$. $\Delta_m^{\text{exp}}$ is then defined as minus the change in $A_m$, valued at the relative price $p_{m,R}/p_{m,V}$ as in \eqref{eq:shocks:technology:IRR:expected}.
+
+\Tref{t:shocks:RCEff:materials} reports the experiment by material group. The same increase in $\underline{\alpha}_m$ raises the yield by 14\% for plastic, which has the lowest yield in the baseline (\tref{t:calibration:recycling}), and by 2 to 5\% for the other groups. The additional supply of recycled plastic is used at home and lowers its price by 6.1\%, whereas the additional supply of recycled metal, paper, and rubber is mostly exported at nearly unchanged prices. Metal accounts for 63\% of the expected effect and for a fifth of the actual reduction in virgin material use.
+
+\input{1_tables/tab_exp2_materials}
 
 \subsection{Mandate to increase recycling rate of primary waste}
 \label{a:shocks:policy:RCMandate}
