@@ -23,7 +23,7 @@ Consider the static problem of a solid waste management firm that treats $W$ ton
   \end{enumerate}
 \end{definition}
 \noindent
-Requirement \textit{i.} in \dref{def:WTD:UMTCR} requires mass preservation (law of entropy). Requirement \textit{ii.} states that each additional tonne of waste that goes to recycling, a part of this returns productive new materials $A$ and partly residual emissions. The independence assumption ensures monotonicity in the sense that increasing $R$ marginally does not change the recycling quality of the rest of the recycled waste. Similarly, $\partial A/\partial W\in[0,1]$ represents independence in waste quality: if we add an additional tonne of waste, $W$, then for a given level of $R$ the average quality now goes up, but by less than one. 
+Requirement \textit{i.} in \dref{def:WTD:UMTCR} requires mass preservation (conservation of mass). Requirement \textit{ii.} states that each additional tonne of waste that goes to recycling, a part of this returns productive new materials $A$ and partly residual emissions. The independence assumption ensures monotonicity in the sense that increasing $R$ marginally does not change the recycling quality of the rest of the recycled waste. Similarly, $\partial A/\partial W\in[0,1]$ represents independence in waste quality: if we add an additional tonne of waste, $W$, then for a given level of $R$ the average quality now goes up, but by less than one. 
 
 In the following, we will generally adopt a stricter assumption that essentially enables us to model production of waste treatment services with constant returns to scale:
 
@@ -37,6 +37,7 @@ In the following, we will generally adopt a stricter assumption that essentially
     \begin{align}
       \sigma \equiv - \frac{\partial F}{\partial (R/W)}\frac{R/W}{F(R/W)}\in[0,1).
     \end{align}
+    \item The marginal yield $G(r)\equiv F(r)+rF'(r)$ is strictly decreasing in $r\equiv R/W$, i.e. $rF(r)$ is strictly concave.
   \end{enumerate}
 \end{definition}
 \noindent
@@ -126,7 +127,7 @@ When this is the case, the shadow value on the waste constraint is indeed zero a
 
 
 \smalltitle{Optimal waste with waste incineration}
-Now, assume that waste can go to incineration $(E)$, $(R)$, or landfill ($D$). Like recycling, waste incineration creates a value $p_e$, but also requires inputs. The solid waste management firm now faces the problem:
+Now, assume that waste can go to incineration ($E$), recycling ($R$), or landfill ($D$). Like recycling, waste incineration creates a value $p_e$, but also requires inputs. The solid waste management firm now faces the problem:
 \begin{subequations} \label{eq:WTD:model4}
   \begin{align}
     \max\mbox{ }\Pi &= W\left[p_{wt}+p_ee+(1-\underline{d})p_aar-p_zz-\mu p_w z\right] \\
@@ -151,7 +152,7 @@ We now have two potential outcomes:
     r_d^*(\zeta_d) = \left\lbrace\begin{array}{ll}
       0, & G(0) \leq \zeta_d \\
       1, & G(1) \geq \zeta_d \\ 
-      G^{-1}(\zeta_d), & \zeta_d \in[G(0), G(1)] 
+      G^{-1}(\zeta_d), & \zeta_d \in[G(1), G(0)] 
     \end{array}\right.
   \end{align}
   \item If $\zeta_d \leq \zeta_e$: The revenue from waste incineration exceeds any potential additional costs relative to landfill ($p_e\geq (p_z+\mu p_w)(\gamma_e-\gamma_d)$) and optimal recycling follows:
@@ -159,7 +160,7 @@ We now have two potential outcomes:
     r_e^*(\zeta_e) = \left\lbrace \begin{array}{ll}
       0, & G(0) \leq \zeta_e \\
       1, & G(1) \geq \zeta_e \\
-      G^{-1}(\zeta_e), & \zeta_e \in[G(0), G(1)] 
+      G^{-1}(\zeta_e), & \zeta_e \in[G(1), G(0)] 
     \end{array}\right.
   \end{align}
 \end{enumerate}

@@ -653,3 +653,56 @@ recalibrate the main version.
   mandate subsidy 54.5 -> 54.6%; experiments 1a-c, 3, 4 and 6 identical to three decimals.
 
 **Next.** Decide whether the variant goes into the robustness appendix (a row in table RT or a sentence).
+
+### 2026-12-15 (cont. 9): main version switched to matched marginal recycling yields
+- Decision (Rasmus): the check variant becomes the main version. `1_Data`, `B1_Data`, `C1_Data` set the weight on the
+  beta target to 1e-4 for metal, paper and rubber (`parBeta`; 1/100 for plastic and textile as before). State before
+  the switch: commit 52fb8bb; result files from before in `notes/stage6/before_matched`.
+- Rebuilt with `notes/stage6/chain6.py`: data and models (vMain, vRbstB, vRbstC_H/L, vRbstT, vTiedExt), `3_Shocks` and
+  the B/T/X versions, `5b_RobustMarkup`, `sec5_runs.py` (all tasks), `sec5_other.py`, `robust_runs.py` (152 rows, all
+  pass the status check), `robust_tables.py`, `welfare_tot.py`, the stage 6 scripts and `paper_figures.py results robust`.
+  `robust_tables.py` needs the base python (f-string syntax), not GAMS46; the chain stops there and is resumed with
+  `chain6.py welfare_tot`. Not rebuilt (not in the paper): vRbstA_L/H, vTiedGen, vTiedOth; they still have the old weight.
+- Calibrated: beta 2.87/2.86/0.96/1.81/1.00 (metal/paper/plastic/rubber/textile), marginal yield 24.1/26.7/3.2/20.0/42.9.
+  Identical in all rebuilt variants except the two beta-target variants, where only plastic and textile move.
+- What moved (`notes/stage6/compare_matched.py`), 2030: experiment 2 expected effect -6.4 -> -5.7 kt (one-to-one
+  benchmark -24.7 -> -23.1), recycled +2.13 -> +2.12%, rebound 0.87 -> 0.86 (benchmark 0.97 -> 0.96); by material:
+  metal 63 -> 61% of the expected effect and a fifth -> a sixth of the fall in virgin use. Mandate subsidy 54.5 -> 54.6%.
+  Experiment 2 in the checks: beta target 0.85 to 0.87, tied service 0.88, base year 2020 0.85. Tax rates, experiments
+  1a-c, 3, 4, 6, cost, psi and sigma runs, welfare check: unchanged at the printed precision.
+- Text: `results.tex` (table and 5.1), `app_benchmark.tex`, `app_shocks.tex`, `numerical.tex`, `app_robust.tex`,
+  `app_calibration.tex` (weights, the lower bound on beta where the upper yield is one, new values; plastic cannot go
+  below 2.2%). Generated tables and figures rewritten by the chain. Compiles, 91 pages, only `Brookes1990` undefined.
+- `vRbstM` and its runner notebooks removed (identical to the new vMain).
+
+**Next.** Commit and push to Overleaf when asked. Still open from the appendix read-through: omega in `app_proof.tex`,
+the condition on G in `app_recycling.tex`, the smaller errors, the review deck (not updated for today's decisions).
+- `app_recycling.tex`: the definition of constant-distribution-of-quality recycling gains the condition that the marginal
+  yield G(r) = F(r) + rF'(r) is strictly decreasing (rF(r) strictly concave), as agreed earlier today; "law of entropy"
+  replaced by conservation of mass. Compiles.
+
+### 2026-12-15 (cont. 10): small errors from the appendix read-through, checked against the rebuilt results
+- Corrected: "1.10 in all cases" -> "1.09 to 1.10" (`app_robust.tex`; the low elasticity between the material-service
+  aggregate and other factors gives 1.090); the markup paragraph now refers to `s:CGE:overview`; `Brookes1990` added to
+  the bibliography (Energy Policy 18(2), 199-201, metadata from Crossref). No undefined citations or references.
+- Checked and not errors: subsidy "0.9" (0.947 and 0.883 at one decimal); textile "26%" (2030 baseline 26.1; the base
+  year is 26.8); "22.9 billion" (25.07 - 2.13 = 22.94); "around 40 DKK per kg" (25.07 bn over 660 kt = 38); markups
+  12.7% output and 23% material use (log of `robust_runs.py`); household paper cost sum 4.49 is the data value
+  (4489.5 DKK/t in `wasteDataFull.xlsx`), but the two printed components (5.09 and -0.58) add to 4.51 and their source
+  is not in the repository.
+- Awaiting decision: "1.5 million tonnes not treated at home" in the waste service subsection (the tied service is
+  per tonne treated at home, 0.66 Mt; 1.5 Mt is the tracked waste treated abroad); benchmark, recycling and
+  calibration appendix items.
+- Decisions (Rasmus) applied: waste service subsection now says the 22.9 billion DKK pay for the 0.7 million tonnes
+  treated at home; recycling appendix: interval [G(1), G(0)] (two places), "recycling" added; calibration appendix:
+  recycled supply "from sector i", W^G in the footnote, the feasibility condition as a sum over the material inputs,
+  "third and fourth conditions", subscript on beta in three formulas. Benchmark appendix left as it is. Compiles.
+
+**Next.** Omega in `app_proof.tex`; unclear passages and removal candidates from the deck; the paper cost components in
+table D.1 against the source; commit and push to Overleaf when asked.
+
+### 2026-12-15 (cont. 11): household paper cost in table D.1 against the source
+- Source (Copenhagen, bilag 5, table 2, read from the pdf at the url in the bibliography): paper 3,755 - 844 = 2,911 and
+  cardboard 6,419 - 311 = 6,108 DKK/tonne, average 4,509.5. The printed components (5.09 and -0.58) are right. The
+  `pWTD` tab of `data/wasteDataFull.xlsx` has 4,489.5 for paper, 20 DKK/tonne (0.4%) too low. Metal, plastic, rubber
+  and textile agree with the source. Not changed; awaiting decision (correct the data and rebuild, or leave).
