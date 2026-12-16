@@ -735,3 +735,11 @@ table D.1 against the source; commit and push to Overleaf when asked.
 - No online edits in either Overleaf project since the last syncs (paper: 16 Nov; shared: 15 Dec). Pushed to `paper` (61 files updated). Not pushed to `shared`.
 - Next: push to the shared project when asked (the coauthor's omega edit then starts from the shortened proofs text); `dmin = 0` against the text; update the review deck.
 - Shared project checked again (no online edits since 15 Dec 13:48) and pushed.
+
+## 2026-12-16 (cont.): coarse review of the current draft
+- coarse 1.9.6 (Opus 5.5, high) on the flattened draft at 51dc80e; review in `localcoarse/BergKAndersenNoe2026_material_flows/coarse-output/`. Major revision; 12 overall and 21 detailed comments, about half repeating September referee points. Literature search fell back to arXiv.
+- Checked comment by comment against the paper and `notes/stage5`, `notes/stage6`: `notes/reviewResponse_2026-12-16.md`, with three pages for the coauthors (full review, simple fixes, decisions and plan; private claude.ai artifacts, responses export to JSON).
+- Found while checking: model SWM intake of plastic 171 kt against 77.6 kt in the PSUT (textile 8.8 against 3.6); subsidy sign reverses at 8%; metal price ratio 0.98 in 2019 against 0.60 in 2020. Nothing changed in the paper.
+- Next: the eight decisions on the plan page; verify the SWM intake before any rerun.
+- Simple fixes decided (responses in `notes/reviewResponse_2026-12-16.md`): 22 dropped; applied 14 (energy rebound sentence, `intro.tex:11`), 5 (subsidy footnote deleted, `results.tex`), O7 (0.84 -> 0.92 and 0.91 -> 0.94, the c = 1 values). Compiles, 87 pages. Not pushed to Overleaf.
+- Pushed to the shared Overleaf project (intro.tex, results.tex); no online edits since the last push.
