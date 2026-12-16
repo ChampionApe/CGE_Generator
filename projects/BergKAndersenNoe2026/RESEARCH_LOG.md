@@ -729,3 +729,9 @@ table D.1 against the source; commit and push to Overleaf when asked.
 - Compared with `notes/stage6/before_papercost`: nothing moves beyond 0.2% except the recycled-input subsidy at intensity 0.1 in `sec5_policy.csv`/`sec5_other.csv` (not used in the paper).
 - Hand-typed numbers updated: subsidy on recycled material use, recycled use 3.17 -> 3.18 (two tables in `results.tex`); cost table in the calibration appendix, paper household sum 4.49 -> 4.51 and model mean payment 2.14 -> 2.15. Paper compiles (90 pages, 0 undefined).
 - Next: decide whether the short recycling appendix replaces the current one; merge the shortened proofs text with the coauthor's omega edit; `dmin = 0` against the text; update the review deck; commit and push to Overleaf when asked.
+
+## 2026-12-16
+- The short recycling appendix replaces `sections/app_recycling.tex` (paper now 87 pages, 0 undefined references); commit `51dc80e`.
+- No online edits in either Overleaf project since the last syncs (paper: 16 Nov; shared: 15 Dec). Pushed to `paper` (61 files updated). Not pushed to `shared`.
+- Next: push to the shared project when asked (the coauthor's omega edit then starts from the shortened proofs text); `dmin = 0` against the text; update the review deck.
+- Shared project checked again (no online edits since 15 Dec 13:48) and pushed.
