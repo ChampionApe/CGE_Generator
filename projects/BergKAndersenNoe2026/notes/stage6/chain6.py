@@ -12,6 +12,7 @@ Log: notes/stage6/logs/chain6.log (ends with DONE or FAILED)."""
 import os, sys, subprocess, time
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.abspath(os.path.join(HERE, '..', '..'))
 PY = sys.executable; JUP = os.path.join(os.path.dirname(PY), 'Scripts', 'jupyter.exe')
+BASEPY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(PY))), 'python.exe') # robust_tables.py needs python 3.12
 LOGS = os.path.join(HERE, 'logs'); os.makedirs(LOGS, exist_ok = True)
 LOG = os.path.join(LOGS, 'chain6.log'); ENV = dict(os.environ, PYTHONUTF8 = '1'); t0 = time.time()
 def log(msg):
@@ -35,7 +36,7 @@ STEPS = [nb(n) for n in ('1_Data', 'B1_Data', 'C1_Data', 'CL1_Data', 'T1_Data', 
                          '2_CGE', 'B2_CGE', 'C2_CGE', 'CL2_CGE', 'T2_CGE', 'X2_CGE',
                          '3_Shocks', 'B3_shocks', 'T3_shocks', 'X3_shocks', '5b_RobustMarkup')] + [
          py('notes/stage5/sec5_runs.py', 'policy', name = 'sec5_policy'), py('notes/stage5/sec5_runs.py', 'cost', 'costB', 'psi', 'sigma'),
-         py('notes/stage5/sec5_other.py'), py('notes/stage5/robust_runs.py'), py('notes/stage5/robust_tables.py'),
+         py('notes/stage5/sec5_other.py'), py('notes/stage5/robust_runs.py'), ('robust_tables', [BASEPY, os.path.join(PROJ, 'notes/stage5/robust_tables.py')]),
          py('notes/stage5/welfare_tot.py'), py('notes/stage6/baseline_materials.py'), py('notes/stage6/plastic_rebound.py'),
          py('notes/stage6/sector_shares.py'), py('notes/stage6/plastic_rebound_cost.py'), py('notes/stage6/rceff_decomp.py'),
          py('notes/stage6/sec51_support.py'), py('py/paper_figures.py', 'results', 'robust')]

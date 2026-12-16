@@ -706,3 +706,26 @@ table D.1 against the source; commit and push to Overleaf when asked.
   cardboard 6,419 - 311 = 6,108 DKK/tonne, average 4,509.5. The printed components (5.09 and -0.58) are right. The
   `pWTD` tab of `data/wasteDataFull.xlsx` has 4,489.5 for paper, 20 DKK/tonne (0.4%) too low. Metal, plastic, rubber
   and textile agree with the source. Not changed; awaiting decision (correct the data and rebuild, or leave).
+
+### 2026-12-15 (cont. 12): paper cost corrected, unclear passages, shorter proofs text, draft of a shorter recycling appendix
+- `data/wasteDataFull.xlsx`, tab `pWTD`: paper 4,489.5 -> 4,509.5 (copy of the old file in
+  `notes/stage6/before_matched`). State before: commit 0bf6092. `chain6.py` rerun in full (robust_tables now runs on the
+  base python inside the chain); results before in `notes/stage6/before_papercost`
+  (`compare_matched.py 2e-3 before_papercost`).
+- Unclear passages (decisions by Rasmus): welfare appendix says how s* is computed; calibration appendix says the energy
+  content per tonne is the same for all groups, household costs are 2023 prices and not deflated, draft wording removed;
+  shock appendix: "firm's profit", Denmark's world market share renamed lambda_m (omega is the waste handling cost);
+  recycling appendix: "can only go to landfill"; base year check: "all elasticities"; data appendix: footnote line on
+  waste fractions removed. Commented-out blocks stay. The paragraph on kappa and xi in the robustness appendix stays.
+- `app_proof.tex`: the psi = 0 special case removed and the intuition paragraph shortened (490 -> 166 words) with a
+  reference to section 2.7. The shared Overleaf project has the same `app_proof.tex` as before this edit; the coauthor
+  is adding omega there, so the two edits must be merged by hand.
+- Draft of a shorter recycling appendix: `notes/recycling_appendix_short/app_recycling_short.tex` (1,090 words against
+  1,730; one general problem, the special cases in a sentence each) and `paper_with_short_appendix.pdf` (appendix C,
+  pages 53 to 55). Not in the paper yet.
+
+## 2026-12-15 (cont. 13)
+- Rebuild with the corrected household cost of paper waste (4,509.5 DKK/t in `data/wasteDataFull.xlsx`) finished: `chain6.log` ends DONE, all 152 robustness rows solve.
+- Compared with `notes/stage6/before_papercost`: nothing moves beyond 0.2% except the recycled-input subsidy at intensity 0.1 in `sec5_policy.csv`/`sec5_other.csv` (not used in the paper).
+- Hand-typed numbers updated: subsidy on recycled material use, recycled use 3.17 -> 3.18 (two tables in `results.tex`); cost table in the calibration appendix, paper household sum 4.49 -> 4.51 and model mean payment 2.14 -> 2.15. Paper compiles (90 pages, 0 undefined).
+- Next: decide whether the short recycling appendix replaces the current one; merge the shortened proofs text with the coauthor's omega edit; `dmin = 0` against the text; update the review deck; commit and push to Overleaf when asked.
