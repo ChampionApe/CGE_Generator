@@ -1,11 +1,9 @@
 \section{Thermodynamic-consistent recycling}
 \label{a:recycling}
-The full model of waste treatment features a lot of complexity: the solid waste management firm treats $m$ different waste types, it has three levers to pull (landfill, waste incineration, recycling), boundary conditions to deal with (mass preservation and lower bounds), a production structure with accumulation of durables subject to installation costs, and it generates waste to be treated itself.
+This appendix states the conditions that we impose on the recycling function of the solid waste management firm and derives the optimal recycling choice in a static version of the firm's problem. The full model adds several material groups, durables with installation costs, and regulation, none of which changes the recycling choice (\aref{app:WT:extensions}).
 
-To simplify the exposition, the following initially presents a highly simplified model of the solid waste management firm that explains the main mechanism that guides the optimal recycling choice even in the most complicated model. We then gradually add complexity.
-
-\subsection{Monotonic, thermodynamic-consistent recycling}\label{app:WT:U}
-Consider the static problem of a solid waste management firm that treats $W$ tonnes of waste by either depositing it as landfill $D$ or recycling it $R$. Recycling is imperfect and returns $A$ tonnes of new, productive materials and $Q$ residual, unproductive emissions.
+\subsection{Recycling functions}\label{app:WT:U}
+A solid waste management firm treats $W$ tonnes of waste. Recycling $R$ tonnes returns $A$ tonnes of new, productive materials and $Q$ tonnes of residual, unproductive emissions.
 
 \begin{definition}[Univariate, monotonic, thermodynamic-consistent recycling]
   \label{def:WTD:UMTCR}
@@ -13,19 +11,19 @@ Consider the static problem of a solid waste management firm that treats $W$ ton
   \begin{enumerate}[i.]
     \item Thermodynamic consistency in total:
     \begin{align}
-      R &= Q+A 
+      R &= Q+A
     \end{align}
     \item Independent of waste quality, thermodynamic consistency on the margin:
     \begin{align}
       \dfrac{\partial A}{\partial R}+\dfrac{\partial Q}{\partial R} = 1, \qquad \dfrac{\partial A}{\partial R}, \dfrac{\partial Q}{\partial R} \geq 0, \qquad \dfrac{\partial A}{\partial W} \in[0,1].
     \end{align}
-    \item Decreasing quality of primary waste: $\partial^2A/\partial R^2 \leq 0$. 
+    \item Decreasing quality of primary waste: $\partial^2A/\partial R^2 \leq 0$.
   \end{enumerate}
 \end{definition}
 \noindent
-Requirement \textit{i.} in \dref{def:WTD:UMTCR} requires mass preservation (conservation of mass). Requirement \textit{ii.} states that each additional tonne of waste that goes to recycling, a part of this returns productive new materials $A$ and partly residual emissions. The independence assumption ensures monotonicity in the sense that increasing $R$ marginally does not change the recycling quality of the rest of the recycled waste. Similarly, $\partial A/\partial W\in[0,1]$ represents independence in waste quality: if we add an additional tonne of waste, $W$, then for a given level of $R$ the average quality now goes up, but by less than one. 
+Requirement \textit{i.} is conservation of mass. Requirement \textit{ii.} states that each additional tonne of waste that goes to recycling returns partly new materials and partly residual emissions, and that an additional tonne of available waste raises the output of recycled materials for a given $R$, but by less than one tonne. Requirement \textit{iii.} states that the firm recycles the waste of the highest quality first.
 
-In the following, we will generally adopt a stricter assumption that essentially enables us to model production of waste treatment services with constant returns to scale:
+We adopt a stricter assumption, which allows us to model waste treatment services with constant returns to scale:
 
 \begin{definition}[Constant-distribution-of-quality UMTCR functions]
   \label{def:WTD:CDQ_UMTCR}
@@ -41,148 +39,47 @@ In the following, we will generally adopt a stricter assumption that essentially
   \end{enumerate}
 \end{definition}
 \noindent
-It is straightforward to show that \dref{def:WTD:CDQ_UMTCR} is a subset of the functions that adhere to \dref{def:WTD:UMTCR}. 
+The functions of \dref{def:WTD:CDQ_UMTCR} are a subset of those of \dref{def:WTD:UMTCR}: with $A = F(R/W)R$, the marginal yield is $\partial A/\partial R = G(r) = F(r)(1-\sigma)\in[0,1]$, $\partial A/\partial W = \sigma F(r) r\in[0,1]$, and $\partial^2 A/\partial R^2 = G'(r)/W < 0$. The function \eqref{eq:WTD:Technology:A} of the numerical model has $G(r) = \overline{\alpha}-(\overline{\alpha}-\underline{\alpha})r^{\beta}$ and satisfies the conditions for $0\leq\underline{\alpha}<\overline{\alpha}\leq 1$ and $\beta>0$; with $\underline{\alpha}=0$, the elasticity reaches one at $r=1$ only.
 
-\smalltitle{Optimization without waste generation}
-To begin, consider a solid waste management firm that uses a single aggregate input $Z$ to produce landfill and recycling services at constant marginal productivities $1/\gamma_d, 1/\gamma_r$, respectively. The firm then solves:
-\begin{align*}
-  \max\mbox{ }\Pi &= p_{wt} W  + p_a A - p_zZ \\ 
-  \text{s.t. }W &= R+D \\ 
-  Z &= \gamma_r R + \gamma_d D \\ 
-  A &= F(R/W) R \\ 
-  R&\geq0, D\geq 0,
-\end{align*}
-where all prices $p_{wt}, p_a, p_z>0$. Let $x \equiv X/W$, with the exception that $a \equiv A/R$, and rewrite the problem per $W$:
-\begin{subequations}\label{eq:WTD:model1}
-  \begin{align}
-    \max\mbox{ }\pi &= p_{wt}  + p_a a r - p_zz \\ 
-    \text{s.t. } 1 &= r+d \\ 
-    z &= \gamma_r r + \gamma_d d \\ 
-    a &= F(r) \\ 
-    r&\geq0, d\geq 0,
-  \end{align} 
-\end{subequations}
-Let $\rho_r, \rho_d$ denote the shadow variables on the inequality constraints on $r,d$, respectively. The optimal share of waste going to recycling, $r$, is then characterized by:
-\begin{align*}
-  G(r) \equiv F(r) +rF'(r) = \underbrace{\frac{p_z(\gamma_r-\gamma_d)}{p_a}}_{\equiv \zeta} + \frac{\rho_d-\rho_r}{p_a}.
-\end{align*}
-Importantly, we can show that, when recycling follows \dref{def:WTD:CDQ_UMTCR}, the optimal $r$ can be written as:
-\begin{align}\label{eq:WTD:sol1:r}
-  r^*(\zeta) = \left\lbrace \begin{array}{ll}
-    0, & G(0) \leq \zeta \\
-    1, & G(1) \geq \zeta \\ 
-    G^{-1}(\zeta), & \text{else.} 
-  \end{array}\right.
-\end{align}
-Furthermore, we have that (i) $r^*(\zeta)$ is unique in the sense that any $\zeta \in \mathbb{R}$ maps to a unique $r^*$ and (ii) $r^*(\zeta)$ is continuous and monotonically decreasing in $\zeta$. Given this, the rest of the problem solves trivially with $a=F(r^*)$, $d=1-r^*$, and $z = \gamma_d+(\gamma_r-\gamma_d)r^*$. The price of waste treatment ensuring zero profits is now simply $p_{wt} = p_zz-p_aar$ such that it exactly covers the costs of waste treatment net of other revenues from recycling.
-
-\smalltitle{Optimization with waste generation}
-We again consider the model from \eqref{eq:WTD:model1}, but now add that use of the input $Z$ is associated with new waste in intensity $\mu$. This waste is added to the firm's waste treatment. The marginal cost related to waste generation is $p_w$ and may differ from the price of treatment $p_{wt}$, because other services may be involved (e.g., waste collection and foreign treatment of part of the waste as in the main model). The solid waste management firm's problem is now:
-\begin{subequations} \label{eq:WTD:model2}
-  \begin{align}
-    \max\mbox{ }\Pi &= W\left[p_{wt} +p_aar-p_zz-\mu p_w z\right] \\
-    \text{s.t. }1 &= r+d \\
-    z&=\gamma_rr+\gamma_dd \\
-    a &= F(r) \\ 
-    1 &= \frac{\underline{W}}{W}+\mu z, \\ 
-    r&\geq0, d\geq 0,
-  \end{align}
-  where $\underline{W}$ is waste for treatment that does not originate from the solid waste management firm itself.
-\end{subequations}
-
-First, conjecture that the shadow cost of the final constraint is zero. In this case, this model yields an almost identical solution for the optimal share of waste going towards recycling:
-\begin{align}\label{eq:WTD:sol2:zeta}
-  G(r) = \underbrace{\frac{(p_z+\mu p_w)\left(\gamma_r- \gamma_d\right)}{p_a}}_{\equiv \zeta} + \frac{\rho_d-\rho_r}{W p_a}.
-\end{align}
-Note that the exact same result for optimal recycling holds in this case: $r^*(\zeta)$ follows from \eqref{eq:WTD:sol1:r}.\footnote{
-  This is simply because the order of magnitude for $\rho_d, \rho_r$ is inconsequential here. They are only included to indicate when boundaries are reached.
+\subsection{The optimal recycling choice}\label{app:WT:choice}
+The firm treats waste by landfill $D$, incineration $E$, or recycling $R$. A share $\underline{d}$ of the waste can only go to landfill, so the recyclable waste is $\overline{R} = (1-\underline{d})W$, and the recycling function applies to it: $A = F(r)R$ with $r\equiv R/\overline{R}$. Each treatment requires an aggregate input $Z$ at the constant rates $\gamma_d$, $\gamma_e$, and $\gamma_r$ per tonne. Recycled materials sell at the price $p_a$, and incineration yields a value $p_e$ per tonne. The use of $Z$ generates new waste with the intensity $\mu$, which the firm treats itself, and waste generation costs $p_w$ per tonne.\footnote{
+  The cost $p_w$ may differ from the price of treatment $p_{wt}$, because other services are involved, e.g., collection and the treatment of part of the waste abroad, as in the main model.
 }
-The only extension in this regard is that the price of inputs now include cost of waste management, $\mu p_w$.
-
-We can now confirm our conjecture that the shadow value on the final constraint on the size of $W$ is zero, as long as the price on waste treatment follows from
-\begin{align*}
-  p_{wt} = z\left(p_z+\mu p_w\right) - p_a ar.
-\end{align*}
-
-\smalltitle{Optimal waste with lower bound on landfill}
-Now, consider the model from \eqref{eq:WTD:model2}, but add that a share of waste, $\underline{d}$, can only go to landfill. Let $\overline{R} = W(1-\underline{d})$ denote recyclable waste and adjust the \dref{def:WTD:CDQ_UMTCR} to handle recyclable waste instead (replace $W$ with $\overline{R}$). The solid waste management firm now solves:
-\begin{subequations} \label{eq:WTD:model3}
+Per tonne of waste treated, with $e\equiv E/W$, $d\equiv D/W$, $z\equiv Z/W$, and $a \equiv A/R$, the firm solves
+\begin{subequations} \label{eq:WTD:model}
   \begin{align}
-    \max\mbox{ }\Pi &= W\left[p_{wt} +(1-\underline{d})p_aar-p_zz-\mu p_w z\right] \\
-    \text{s.t. }1 &= r(1-\underline{d})+d \\
-    z&=\gamma_rr(1-\underline{d})+\gamma_dd \\
-    a &= F(r) \\ 
-    1 &= \frac{\underline{W}}{W}+\mu z, \\ 
-    r(1-\underline{d})&\geq0, d\geq \underline{d},
-  \end{align}
-  where $r \equiv R/\overline{R}$ now (instead of $R/W$ in the previous model).
-\end{subequations}
-
-Going through the same steps as above, we can verify that the solution in \eqref{eq:WTD:sol1:r} is exactly the same here except with our new definition of $r^* = R/\overline{R}$ and the definition of $\zeta$ from \eqref{eq:WTD:sol2:zeta}. As above, the rest of the model now follows trivially from the choice of $r^*(\zeta)$, namely: $a = F(r^*)$, $d = 1-r^*(1-\underline{d})$, $z = \gamma_d +(\gamma_r-\gamma_d)(1-\underline{d})r^*$. The cost of waste treatment that ensures zero profits is now simply:
-\begin{align*}
-  p_{wt} = z(p_z+\mu p_w)- (1-\underline{d})p_a a r.
-\end{align*}
-When this is the case, the shadow value on the waste constraint is indeed zero as conjectured.
-
-
-
-\smalltitle{Optimal waste with waste incineration}
-Now, assume that waste can go to incineration ($E$), recycling ($R$), or landfill ($D$). Like recycling, waste incineration creates a value $p_e$, but also requires inputs. The solid waste management firm now faces the problem:
-\begin{subequations} \label{eq:WTD:model4}
-  \begin{align}
-    \max\mbox{ }\Pi &= W\left[p_{wt}+p_ee+(1-\underline{d})p_aar-p_zz-\mu p_w z\right] \\
+    \max\mbox{ }\Pi &= W\left[p_{wt}+p_ee+(1-\underline{d})p_aar-(p_z+\mu p_w) z\right] \\
     \text{s.t. }1 &= r(1-\underline{d})+e+d \\
     z&=\gamma_rr(1-\underline{d})+\gamma_e e+ \gamma_dd \\
-    a &= F(r) \\ 
-    1 &= \frac{\underline{W}}{W}+\mu z, \\ 
-    r(1-\underline{d})&\geq0, d\geq \underline{d}, e\geq 0,
+    a &= F(r) \\
+    1 &= \frac{\underline{W}}{W}+\mu z, \label{eq:WTD:model:W}\\
+    r&\geq0, \quad d\geq \underline{d}, \quad e\geq 0,
   \end{align}
-  where $e \equiv E/W$.
 \end{subequations}
+where all prices are positive, and $\underline{W}$ is the waste that does not originate from the firm itself.
 
-Once again, we can go through the same steps as above, we now have two conditions for optimal recycling:
-\begin{align*}
-  G(r) =& \underbrace{\frac{(p_z+\mu p_w)\left(\gamma_r- \gamma_d\right)}{p_a}}_{\equiv \zeta_d} + \frac{\rho_d-\rho_r}{W p_a} \\ 
-  G(r) =& \underbrace{\frac{(p_z+\mu p_w)\left(\gamma_r- \gamma_e\right)+p_e}{p_a}}_{\equiv \zeta_e} + \frac{\rho_e-\rho_r}{W p_a}
-\end{align*}
-We now have two potential outcomes:
-\begin{enumerate}
-  \item If $\zeta_d>\zeta_e$: The cost of waste incineration relative to landfill exceeds revenue ($(p_z+\mu p_w)(\gamma_e-\gamma_d)>p_e$) and optimal recycling follows:
-  \begin{align}\label{eq:WTD:sol4:rd}
-    r_d^*(\zeta_d) = \left\lbrace\begin{array}{ll}
-      0, & G(0) \leq \zeta_d \\
-      1, & G(1) \geq \zeta_d \\ 
-      G^{-1}(\zeta_d), & \zeta_d \in[G(1), G(0)] 
-    \end{array}\right.
-  \end{align}
-  \item If $\zeta_d \leq \zeta_e$: The revenue from waste incineration exceeds any potential additional costs relative to landfill ($p_e\geq (p_z+\mu p_w)(\gamma_e-\gamma_d)$) and optimal recycling follows:
-  \begin{align}\label{eq:WTD:sol4:re}
-    r_e^*(\zeta_e) = \left\lbrace \begin{array}{ll}
-      0, & G(0) \leq \zeta_e \\
-      1, & G(1) \geq \zeta_e \\
-      G^{-1}(\zeta_e), & \zeta_e \in[G(1), G(0)] 
-    \end{array}\right.
-  \end{align}
-\end{enumerate}
-We can combine the conditions as follows:
-\begin{align}\label{eq:WTD:sol4:r}
-  r^*(\zeta_d, \zeta_e) = \left\lbrace \begin{array}{ll}
-    0, & G(0) \leq \max(\zeta_d, \zeta_e) \\
-    1, & G(1) \geq \max(\zeta_d, \zeta_e) \\ 
-    G^{-1}\left(\max(\zeta_d, \zeta_e)\right), & \text{else.}
+A tonne of recyclable waste that is not recycled goes to the cheaper of the two alternatives. Relative to landfill and to incineration, respectively, recycling one more tonne costs
+\begin{align}\label{eq:WTD:zeta}
+  \zeta_d \equiv \frac{(p_z+\mu p_w)\left(\gamma_r- \gamma_d\right)}{p_a}, \qquad
+  \zeta_e \equiv \frac{(p_z+\mu p_w)\left(\gamma_r- \gamma_e\right)+p_e}{p_a},
+\end{align}
+measured in units of the recycled material, and it returns the marginal yield $G(r)$. Incineration is the relevant alternative if $\zeta_e \geq \zeta_d$, i.e., if its revenue covers its additional input cost, $p_e\geq (p_z+\mu p_w)(\gamma_e-\gamma_d)$. With $\zeta\equiv\max(\zeta_d, \zeta_e)$, the first-order condition for $r$ is $G(r) = \zeta$ at an interior solution. Because $G$ is continuous and strictly decreasing, the optimal recycling rate is
+\begin{align}\label{eq:WTD:sol:r}
+  r^*(\zeta) = \left\lbrace \begin{array}{ll}
+    0, & \zeta \geq G(0) \\
+    1, & \zeta \leq G(1) \\
+    G^{-1}(\zeta), & \zeta \in \left(G(1), G(0)\right),
   \end{array}\right.
 \end{align}
-As above, the rest of the model follows trivially from the choice $r^*$: $a = F(r^*)$, $e = 0$ if $\zeta_e<\zeta_d$ else $e=1-r^*(1-\underline{d})-\underline{d}$, $d = \underline{d}$ if $\zeta_e\geq \zeta_d$ else $d = 1-r^*(1-\underline{d})$, $z = \gamma_r r^*(1-\underline{d})+\gamma_e e + \gamma_d d$. The cost of waste treatment that ensures zero profits is now simply:
-\begin{align*}
-  p_{wt} = z(p_z+\mu p_w) - (1-\underline{d})p_a a r - p_e e. 
-\end{align*}
+which is unique, continuous, and decreasing in $\zeta$. The rest of the solution follows from $r^*$: $a = F(r^*)$, and the waste that is not recycled goes to incineration if $\zeta_e\geq \zeta_d$ ($d = \underline{d}$, $e = (1-\underline{d})(1-r^*)$) and to landfill otherwise ($e = 0$, $d = 1-(1-\underline{d})r^*$). The input requirement is $z = \gamma_r r^*(1-\underline{d})+\gamma_e e + \gamma_d d$.
 
+The technology has constant returns to scale in $W$, so the firm earns zero profits when the price of treatment covers the cost net of the revenues from recycled materials and energy:
+\begin{align}\label{eq:WTD:sol:pwt}
+  p_{wt} = z(p_z+\mu p_w) - (1-\underline{d})p_a a r - p_e e.
+\end{align}
+At this price, the firm is indifferent about the scale of its activity, and the constraint \eqref{eq:WTD:model:W} has a shadow value of zero. This confirms the first-order condition above, which is derived without it.
 
+The simpler cases are nested. Without waste generation in the firm itself, $\mu = 0$, and only $p_z$ enters \eqref{eq:WTD:zeta} and \eqref{eq:WTD:sol:pwt}. Without a lower bound on landfill, $\underline{d}=0$ and $r = R/W$. Without incineration, $e = 0$ and $\zeta = \zeta_d$. In the numerical model, landfill is a last resort, so that $\zeta = \zeta_e$, which gives \eqref{eq:WTD:opt:r}.
 
-\subsection{Simple extensions}
-Consider the models from \aref{app:WT:U}. It is straightforward to show that the following yields the simple modifications of the results above: 
-\begin{itemize}
-  \item Multiple waste materials, $m$. All models above extend with simple modifications if we assume that: (1) We repeat the recycling function from \dref{def:WTD:CDQ_UMTCR} to each type $m$, (2) assume that the input $Z$ generates waste types in intensities $\mu_m$, and (3) assume that the solid waste management firm can charge separate prices on each waste type $m$.
-  \item Include "linear" regulation. All models extend with simple modifications if we assume regulation that is proportional to some activity such as the different waste treatment services $E, R, D$, residual emissions $Q$, or waste generation.
-  \item Elaborate cost of waste generation. As long as the price per generated waste is considered constant, we can include demand for different waste management services that are proportional to $Z$, which would simply be absorbed by the price index of $Z$.
-\end{itemize}
+\subsection{Extensions}\label{app:WT:extensions}
+The numerical model extends the problem in three ways that leave \eqref{eq:WTD:sol:r} unchanged. First, there are several material groups $m$: each has its own recycling function from \dref{def:WTD:CDQ_UMTCR}, the input $Z$ generates waste of each group with the intensity $\mu_m$, and the firm charges a separate price for each group. The problem is then separable in $m$ given the prices. Second, regulation that is proportional to a treatment activity ($E$, $R$, or $D$), to the residual emissions $Q$, or to waste generation adds a constant to the corresponding unit cost in \eqref{eq:WTD:zeta}. Third, other waste management services that are demanded in proportion to $Z$ enter the price index of $Z$.
